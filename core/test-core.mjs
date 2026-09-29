@@ -1130,6 +1130,44 @@ section("MOUSE CAPTURE -- the imitation stays deleted");
      /requestPointerLock/.test(proto), "requestPointerLock");
 }
 
+/* `npx github:davidreyburn/library-of-babel <command>` is the route an agent
+   takes when it was handed a link and has no checkout, and it is the one route
+   nothing else here exercises: the test suite always runs from a checkout, so a
+   bin that pointed at a moved file would fail only for the people least able to
+   diagnose it. These are the three things npm needs to be true. */
+section("THE npx ROUTE -- the one an agent with no checkout takes");
+{
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const bins = Object.entries(pkg.bin ?? {});
+
+  ok("package.json declares exactly one bin", bins.length === 1,
+     bins.map(([n, t]) => `${n} -> ${t}`).join(", ") || "none");
+
+  if (bins.length === 1){
+    const [name, target] = bins[0];
+    /* `babel` is the JavaScript compiler. A reader who types it expecting this
+       gets that, so the name is deliberately the long one. */
+    ok("and it is not named `babel`, which is someone else's command",
+       name !== "babel", name);
+
+    const path = new URL("../" + target, import.meta.url);
+    ok("and the file it points at exists", existsSync(path), target);
+
+    if (existsSync(path)){
+      /* Without this npm installs a bin the shell cannot run. */
+      const first = readFileSync(path, "utf8").split("\n")[0];
+      ok("and that file starts with a shebang", first.startsWith("#!"), first);
+    }
+  }
+
+  /* `files` decides what an npm tarball carries. core/ and tools/ are what the
+     CLI needs to run at all. */
+  const files = pkg.files ?? [];
+  ok("and the package ships the core and the CLI",
+     ["core/", "tools/"].every(d => files.includes(d)),
+     files.join(", ") || "no files field");
+}
+
 section("THE LANDING PAGE -- every link it makes must resolve");
 {
   const idx = readFileSync(new URL("../index.html", import.meta.url), "utf8");

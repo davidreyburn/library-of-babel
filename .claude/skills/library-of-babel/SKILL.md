@@ -15,8 +15,31 @@ report — see "Do not claim a walkable shelf holds a chosen phrase" below.
 
 ## Before anything else
 
-Work from the repository root — every command below is relative to it. If you
-were given a link rather than a checkout:
+**If you were given a link rather than a checkout, you do not need one.** Three
+ways in, cheapest first. All three compute the same Library from the same
+addresses, so a citation made through any of them verifies through the others.
+
+**1. One command, nothing installed.** Any machine with Node:
+
+```sh
+npx github:davidreyburn/library-of-babel here 0,0
+```
+
+**2. A URL, no clone at all.** The core is served as ES modules, so a runtime
+that imports over HTTP can read the Library directly:
+
+```js
+const BASE = "https://davidreyburn.github.io/library-of-babel/core";
+const core = await import(`${BASE}/babel-core.mjs`);
+const text = await import(`${BASE}/babel-text.mjs`);
+core.describeCell(15, 94, 0);
+```
+
+Deno needs both flags — `deno run --allow-net --allow-import=davidreyburn.github.io`
+— and `--allow-net` alone fails. **Node cannot do this at all**: network imports
+were experimental and are gone, so on Node use route 1 or 3.
+
+**3. A checkout, if you want the tests and the browser gates:**
 
 ```sh
 git clone https://github.com/davidreyburn/library-of-babel
@@ -24,9 +47,15 @@ cd library-of-babel
 node tools/babel.mjs here 0,0
 ```
 
-That last line is the readiness check: if it prints a room and its exits, you are
-ready. Node 18 or newer, no dependencies, nothing to build. If it fails, nothing
-else here will work and the problem is Node, not the Library.
+Whichever you take, that last command is the readiness check: if it prints a
+room and its exits, you are ready. Node 18 or newer, no dependencies, nothing to
+build. If it fails, nothing else here will work and the problem is your runtime,
+not the Library.
+
+**The rest of this page writes commands as `node tools/babel.mjs <command>`**,
+which assumes route 3. On route 1, substitute
+`npx github:davidreyburn/library-of-babel <command>` — the arguments are
+identical.
 
 **Quote your arguments.** A phrase or a quote containing spaces must be quoted,
 or the shell splits it and you will get a confident answer to a different

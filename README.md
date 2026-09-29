@@ -27,13 +27,32 @@ bit, and a bug log mostly about the times they did not.
 [davidreyburn.github.io/library-of-babel](https://davidreyburn.github.io/library-of-babel/)**
 — the simulator, the atlas, and the conformance harness running on your own GPU.
 
-## Three commands, no install, nothing to build
+## One command, no install, nothing to build
+
+```sh
+npx github:davidreyburn/library-of-babel here -3,0   # prints a gallery? you are ready
+```
+
+Or clone it, if you want the tests and the browser gates too:
 
 ```sh
 git clone https://github.com/davidreyburn/library-of-babel
 cd library-of-babel
-node tools/babel.mjs here -3,0         # if this prints a gallery, you are ready
+node tools/babel.mjs here -3,0
 ```
+
+**Or skip both and read the Library straight off this site.** The core is served
+as ES modules, so a runtime that imports over HTTP needs no copy of anything:
+
+```js
+const BASE = "https://davidreyburn.github.io/library-of-babel/core";
+const core = await import(`${BASE}/babel-core.mjs`);
+const text = await import(`${BASE}/babel-text.mjs`);
+```
+
+That is enough to walk to a room, open a volume and produce a citation another
+machine can check. Deno needs `--allow-net --allow-import=davidreyburn.github.io`;
+Node cannot do network imports at all, so on Node use one of the two above.
 
 Node 18 or newer, no dependencies at all. Then read
 [`.claude/skills/library-of-babel/SKILL.md`](.claude/skills/library-of-babel/SKILL.md) —
