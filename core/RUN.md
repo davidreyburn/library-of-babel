@@ -323,6 +323,35 @@ disagrees with itself on a third of them, so Sonnet's 4 against Opus's 10 is
 not evidence about Sonnet. The route task without a map measures how a blind
 walk falls out, and the tiers cannot be ranked on it at any affordable volume.
 
+#### The survey (0.8.1): something to plan with, built and not yet measured
+
+An excursion started with `survey: true` (`--survey` on either runner) has
+one more action. `{"kind":"survey"}` costs a step and moves nothing; the next
+observation lists, for each way out of the room, how many walks it is to the
+nearest shelved room on another floor if you leave that way, looking eight
+walks out:
+
+```
+SURVEY: walks from here to the nearest shelved room on another floor, by the way out you take first (looking 8 walks out):
+  wall 1  5 walks, to floor 0
+```
+
+The distances are counted with the moves `apply()` allows, so a dead-end stair
+and a shaft are not on any path. "Another floor" means another than the one
+you are standing on, so a survey taken after climbing points back down. The
+task sentence says the action exists and what it costs, and the tool is in
+the list only when the excursion allows it. Without `survey: true` nothing
+changes: the action is refused in the words it always was, and all 396 saved
+excursions replay to the same result under 0.8.1 as under 0.8.0.
+
+The comparison it exists for is the same eighteen far-stair routes at
+eighteen steps, with and without. **No reader has been run on it yet.**
+
+```
+node core/run-model.mjs --rooms 3 --floors 2 --budget 18 --survey \
+  --routes 101,102,109,110,112,116,121,138,141,147,155,165,168,180,185,224,233,242
+```
+
 **A search that cannot succeed.** `--find book --need 1` on route 7: the four
 Claude tiers each read pages 0–38 of one volume, where the word does not
 occur, and none cited anything. Opus, Fable and Sonnet reported with the task

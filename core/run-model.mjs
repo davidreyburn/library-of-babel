@@ -12,6 +12,7 @@
  *   ... --recall         cite only from a volume shelved before the last one opened
  *   ... --find the --need 2   the search task: cite places where those letters occur
  *   ... --rooms 3 --floors 2  the route task: true citations from that many rooms and floors
+ *   ... --survey         allow the survey action: one step for the distance to the stairs
  *   ... --min-quote 40   the shortest quote a citation may make
  *   ... --first 7        which route to start from (routes first..first+n-1)
  *   ... --routes 3,9,12  exactly these routes, instead of --first and --n
@@ -62,7 +63,10 @@ const GOAL     = FIND ? { claims: parseInt(arg("need", "2"), 10), find: FIND }
                : (ROOMS || FLOORS) ? { claims: parseInt(arg("need", String(Math.max(ROOMS, FLOORS))), 10),
                                        ...(ROOMS ? { rooms: ROOMS } : {}), ...(FLOORS ? { floors: FLOORS } : {}) }
                : has("task") ? null : DEFAULT_GOAL;
-const TASK     = arg("task", taskFor(GOAL));
+/* --survey allows the survey action (a step for the distance to the stairs);
+   it is recorded in each transcript's run, and stated in the task. */
+const SURVEY   = has("survey");
+const TASK     = arg("task", taskFor(GOAL, { survey: SURVEY }));
 const MODEL    = arg("model", LOCAL ? "qwen" : BASE_URL ? null : "claude-opus-5-5");
 if (BASE_URL && !MODEL) die("--base-url needs --model: name one the server lists at /models");
 const RECALL   = has("recall");
@@ -104,14 +108,14 @@ let tokensIn = 0, tokensOut = 0, cacheRead = 0, cacheWrite = 0;
 for (let e = 0; e < N; e++){
   const at = startPoint(routeOf(e));
   const policy = (LOCAL ? localPolicy : BASE_URL ? chatPolicy : modelPolicy)({
-    model: MODEL, task: TASK, effort: EFFORT, baseURL: BASE_URL, baseUrl: BASE_URL,
+    model: MODEL, task: TASK, effort: EFFORT, survey: SURVEY, baseURL: BASE_URL, baseUrl: BASE_URL,
     apiKey: BASE_URL ? (process.env.BABEL_API_KEY || null) : null,
     onStep: QUIET ? null : ({ step, action }) => {
       if (action) process.stderr.write(`  ${String(e + 1).padStart(3)}.${String(step).padStart(2)} ${action.kind}\n`);
     }
   });
   let t;
-  try { t = await runEpisodeAsync(policy, { ...at, budget: BUDGET, minQuote: MINQ, recall: RECALL, goal: GOAL }); }
+  try { t = await runEpisodeAsync(policy, { ...at, budget: BUDGET, minQuote: MINQ, recall: RECALL, goal: GOAL, survey: SURVEY }); }
   catch (err){
     /* A missing dependency or a missing credential is a setup problem and
        deserves the one line that fixes it, not a stack trace through the
@@ -190,6 +194,7 @@ if (SAVE){
   mkdirSync(dirname(SAVE), { recursive: true });
   writeFileSync(SAVE, JSON.stringify({ version: CORE_VERSION, saved: new Date().toISOString(), model: MODEL,
                                        reader: BASE_URL ? `local:${BASE_URL}` : "anthropic", effort: EFFORT, task: TASK,
+                                       ...(SURVEY ? { survey: true } : {}),
                                        episodes: kept }, null, 1) + "\n");
   console.log(`  ${kept.length} transcripts written to ${SAVE}`);
 }

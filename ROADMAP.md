@@ -9,7 +9,7 @@ the case study says how the whole thing was made ([`docs/CASE-STUDY.md`](docs/CA
 The roadmap as it stood on `main` at v0.6.1, with every closed item's measurements
 and the release items R1–R5, is kept whole in [`docs/ROADMAP-HISTORY.md`](docs/ROADMAP-HISTORY.md).
 
-Revised 21 December 2026, after a full review and a merge. Core is at **0.8.0**.
+Revised 21 December 2026, after a full review and a merge. Core is at **0.8.1**.
 
 **The review ran on a checkout seventeen commits behind `main`**, and found
 that out only when its pull request would not merge. `main` had meanwhile
@@ -23,7 +23,7 @@ by a full review" header says how the numbering was reconciled.
 
 ## Where it stands
 
-Green: **201 core assertions, 100 gates**, and the two browser gates — **704 GPU
+Green: **201 core assertions, 116 gates**, and the two browser gates — **704 GPU
 integers**, and **38 page checks** — which now run from a command line
 (`npm run test:browser`). All 361 saved excursions rescore to their stored
 results against the merged core.
@@ -282,6 +282,12 @@ walk falls out, and the tiers cannot be ranked on it at any affordable volume.
    the nearest stair lies), against the same routes without. If planning
    then separates readers, that is the task; if it does not, the route task
    is closed as a measure of honesty only (667 of 669 claims true).
+   **Built in 0.8.1, not yet measured:** a `survey` action, allowed with
+   `--survey`, costs a step and gives the walks to the nearest shelved room
+   on another floor by each way out ([`core/RUN.md`](core/RUN.md)). Sixteen
+   gates cover it, and every saved excursion replays as before. What is left
+   is the runs: the eighteen far-stair routes at 18 steps with the survey,
+   against the 18-step column above.
 2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
 3. **Not worth doing:** more route runs under the current rules, on any
@@ -301,7 +307,7 @@ quick passes did not cover.
 
 **Left over from the merge, small:** `docs/conformance-report.html` and its
 screenshot were captured on `main` at core 0.6.0 and say so; they want
-recapturing at 0.8.0 before the next tag. The tags `v0.6.0` and `v0.6.1` are on
+recapturing at 0.8.1 before the next tag. The tags `v0.6.0` and `v0.6.1` are on
 `main`'s side of the merge; nothing after them is tagged.
 
 *Every defect here has an entry in [`docs/BUG-LOG.md`](docs/BUG-LOG.md) with

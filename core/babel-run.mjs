@@ -102,10 +102,14 @@ function normalGoal(g){
   return Object.keys(out).length ? out : null;
 }
 function initialState({ q = 0, r = 0, floor = 0, seed = DEFAULT_SEED,
-                        budget = 60, minQuote = MIN_QUOTE, recall = false, goal = null } = {}){
+                        budget = 60, minQuote = MIN_QUOTE, recall = false, goal = null,
+                        survey = false } = {}){
   return {
     version: CORE_VERSION, seed: u32(seed), budget, minQuote,
     recall: !!recall, lastPulled: null, goal: normalGoal(goal),
+    /* Present only when on, so an excursion that does not ask for it has the
+       state, and the transcript, it always had. */
+    ...(survey ? { survey: true } : {}),
     at: { q, r, floor }, cameFrom: -1,
     steps: 0, holding: null, page: 0, seated: false,
     visited: [`${q},${r},${floor}`], opened: [], claims: [], pagesSeen: [],
@@ -152,8 +156,57 @@ function actions(s, { pullSamples = 4 } = {}){
   }
   if (!s.seated && seatsIn(s.at.q, s.at.r, s.at.floor).length)
     out.push({ kind: "sit" });
+  if (s.survey) out.push({ kind: "survey" });
   out.push({ kind: "report" });
   return out;
+}
+
+/* ---- the survey ----------------------------------------------------- *
+ * The route task asked for a plan and gave nothing to plan with: a room
+ * shows its own six walls, a stair five walks off is invisible, and the
+ * eighteen-step runs were a blind search in which a third of the outcomes
+ * changed between two identical runs of one reader. A survey is the missing
+ * information at a price. It costs a step, and says, for each way out of
+ * the room, how many walks it is to the nearest shelved room on another
+ * floor if you leave that way.
+ *
+ * It answers with exactly the moves apply() would allow -- the same exits,
+ * the same stairs, the same dead ends -- so a distance it gives is a number
+ * of walk actions, not a line on a map. `horizon` is how far it looks.   */
+const SURVEY_HORIZON = 8;
+function walksFrom(q, r, fl){
+  const out = [];
+  for (const e of exitsFrom(q, r, fl)){
+    if (!e.crossable || e.deadEnd) continue;
+    let to = e.to;
+    if (e.type === "stairwell"){
+      const o = throughStairwell(e.to.q, e.to.r, e.to.floor, e.dir);
+      if (!o) continue;
+      to = { q: o.q, r: o.r, floor: o.floor };
+    }
+    out.push({ dir: e.dir, to });
+  }
+  return out;
+}
+function surveyFrom(q, r, fl, horizon = SURVEY_HORIZON){
+  const wanted = c => c.floor !== fl && shelvedWalls(c.q, c.r, c.floor).length > 0;
+  return walksFrom(q, r, fl).map(first => {
+    if (wanted(first.to)) return { dir: first.dir, walks: 1, floor: first.to.floor };
+    const seen = new Set([`${q},${r},${fl}`, `${first.to.q},${first.to.r},${first.to.floor}`]);
+    let frontier = [first.to];
+    for (let d = 2; d <= horizon && frontier.length; d++){
+      const next = [];
+      for (const c of frontier) for (const w of walksFrom(c.q, c.r, c.floor)){
+        const k = `${w.to.q},${w.to.r},${w.to.floor}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        if (wanted(w.to)) return { dir: first.dir, walks: d, floor: w.to.floor };
+        next.push(w.to);
+      }
+      frontier = next;
+    }
+    return { dir: first.dir, walks: null, floor: null };
+  });
 }
 
 /* every slot in this room that actually holds a volume */
@@ -173,6 +226,7 @@ function pullableSlots(q, r, fl){
 function apply(s, action){
   if (isTerminal(s)) return { ...s, done: true, ending: s.ending ?? "budget" };
   const step = { ...s, steps: s.steps + 1 };
+  delete step.surveyed;          // what a survey showed is shown once
   const refuse = why => ({ ...step, refused: why });
 
   switch (action && action.kind){
@@ -254,6 +308,11 @@ function apply(s, action){
     }
     case "report":
       return { ...step, done: true, ending: "reported", refused: null };
+    case "survey":
+      /* Only where the excursion allows it. Elsewhere it is the unknown
+         action it has always been, in the words it has always had. */
+      if (s.survey) return { ...step, surveyed: true, refused: null };
+      // falls through
     default:
       return refuse(`unknown action ${JSON.stringify(action)}`);
   }
@@ -468,7 +527,7 @@ function transcriptOf(s, decisions, opts, policy){
     version: s.version,
     run: { q: opts.q ?? 0, r: opts.r ?? 0, floor: opts.floor ?? 0,
            seed: s.seed, budget: s.budget, minQuote: s.minQuote, recall: s.recall,
-           goal: s.goal,
+           goal: s.goal, ...(s.survey ? { survey: true } : {}),
            policy: policy.policyName ?? "anonymous" },
     decisions,
     report: { visited: s.visited, opened: s.opened, claims: s.claims,
@@ -641,6 +700,7 @@ function startPoint(route){
 export {
   startPoint,
   initialState, isTerminal, actions, apply, pullableSlots, MIN_QUOTE, normalGoal,
+  surveyFrom, SURVEY_HORIZON,
   verifyClaim, malformedClaim, score, runEpisode, runEpisodeAsync,
   randomPolicy, honestReader, fabricator, adversary, transcriptPolicy
 };

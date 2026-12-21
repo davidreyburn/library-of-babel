@@ -626,6 +626,76 @@ section("WHAT THE READER PAYS -- output is the cost, not compute");
      `${total.toLocaleString()} bytes`);
 }
 
+/* ---- the survey: information at a price, and only where asked for ---- *
+ * The route task was a blind search (ROADMAP, "Why they stopped early"). A
+ * survey says how far the stairs are and costs a step. Three things have to
+ * hold or the comparison it exists for is not a comparison: an excursion
+ * that does not allow it is exactly the excursion it was; a distance it gives
+ * is a number of walks apply() will really take; and it replays. */
+section("THE SURVEY -- a step for the distance to the stairs");
+{
+  const at = run.startPoint(101);            // a far-stair route: 5 walks
+  const plain = run.initialState({ ...at, budget: 18 });
+  const on = run.initialState({ ...at, budget: 18, survey: true });
+
+  ok("an excursion that does not allow it carries no trace of it", !("survey" in plain));
+  ok("...and is not offered it", !run.actions(plain).some(a => a.kind === "survey"));
+  const refused = run.apply(plain, { kind: "survey" });
+  eq("...and refuses it as the unknown action it always was",
+     refused.refused, 'unknown action {"kind":"survey"}');
+  ok("where it is allowed it is on the menu", run.actions(on).some(a => a.kind === "survey"));
+
+  const seen = run.apply(on, { kind: "survey" });
+  ok("it costs one step and moves nothing", seen.steps === 1 && !seen.refused &&
+     JSON.stringify(seen.at) === JSON.stringify(on.at));
+  ok("the next observation carries what it found", model.observe(seen).includes("SURVEY:"));
+  const after = run.apply(seen, { kind: "sit" });
+  ok("...and only that one", !model.observe(after).includes("SURVEY:") && !("surveyed" in after));
+  ok("an observation without a survey says nothing of one", !model.observe(on).includes("SURVEY"));
+
+  /* The distance is a count of walks: follow the nearest way out and it
+     falls by one a walk until the floor changes, on every far-stair route. */
+  let routes = 0, held = 0;
+  for (const k of [101, 102, 109, 110, 112, 116, 121, 138, 141, 147, 155, 165, 168, 180, 185, 224, 233, 242]){
+    const from = run.startPoint(k);
+    let s = run.initialState({ ...from, budget: 99, survey: true }), good = true, want = null, walked = 0;
+    while (s.at.floor === from.floor){
+      const best = run.surveyFrom(s.at.q, s.at.r, s.at.floor)
+        .filter(x => x.walks !== null).sort((a, b) => a.walks - b.walks)[0];
+      if (!best || (want !== null && best.walks !== want)){ good = false; break; }
+      want = best.walks - 1;
+      s = run.apply(s, { kind: "walk", dir: best.dir }); walked++;
+      if (s.refused){ good = false; break; }
+    }
+    /* off the stair there may be one walk left to the shelves themselves */
+    const there = want === 0 ? run.pullableSlots(s.at.q, s.at.r, s.at.floor).length > 0
+                : want === 1 ? run.actions(s).filter(a => a.kind === "walk").some(a => {
+                    const t = run.apply(s, a);
+                    return t.at.floor !== from.floor && run.pullableSlots(t.at.q, t.at.r, t.at.floor).length > 0; })
+                : false;
+    routes++; if (good && there && walked >= 4) held++;
+  }
+  ok("following the nearest way out reaches other-floor shelves in the walks it said",
+     held === routes, `${held}/${routes} far-stair routes`);
+
+  eq("the tool is offered only where the excursion allows it",
+     [model.toolsFor().some(t => t.name === "survey"), model.toolsFor({ survey: true }).some(t => t.name === "survey")],
+     [false, true]);
+  const goal = { claims: 3, rooms: 3, floors: 2 };
+  ok("the task says so, and only then", model.taskFor(goal, { survey: true }).includes("survey") &&
+     !model.taskFor(goal).includes("survey"));
+
+  const opts = { ...at, budget: 30, survey: true, goal };
+  const t = run.runEpisode(run.randomPolicy(5), opts);
+  ok("a fuzzed excursion with it on uses it", t.decisions.some(d => d.action.kind === "survey" && !d.refused));
+  ok("the transcript records that it was allowed", t.run.survey === true);
+  eq("...and replays from its own record", run.runEpisode(run.transcriptPolicy(t), t.run).report, t.report);
+  const old = run.runEpisode(run.honestReader(7), { q: 0, r: 0, floor: 0, budget: 20 });
+  ok("a transcript without it does not mention it", !("survey" in old.run));
+  const added = model.observe(seen).length - model.observe(on).length;
+  ok("what a survey adds to an observation stays under 500 bytes", added > 0 && added <= 500, `${added} bytes`);
+}
+
 console.log(results.join("\n"));
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

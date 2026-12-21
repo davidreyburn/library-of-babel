@@ -122,7 +122,7 @@ justified the departure.
 ## Checking it
 
 ```sh
-npm test                  # 201 assertions and 100 gates, no browser needed
+npm test                  # 201 assertions and 116 gates, no browser needed
 npm run test:browser      # the two gates that need one, headless
 npm run test:all          # both
 ```
@@ -221,7 +221,7 @@ reporting it, and say what you went looking for.
 ## Test it
 
 ```sh
-npm test          # 201 core assertions + 100 gates
+npm test          # 201 core assertions + 116 gates
 npm run check     # non-zero if app/ is stale relative to core/
 npm run harness   # run policies over a corpus of episodes, print the readout
 ```

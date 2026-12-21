@@ -75,12 +75,13 @@ case "start": {
              : (rooms || floors) ? { claims: parseInt(arg("need", String(Math.max(rooms, floors))), 10),
                                      ...(rooms ? { rooms } : {}), ...(floors ? { floors } : {}) }
              : argv.includes("--task") ? null : DEFAULT_GOAL;
-  const task = arg("task", taskFor(goal));
+  const survey = argv.includes("--survey");
+  const task = arg("task", taskFor(goal, { survey }));
   const at = startPoint(route);
   const minQuote = parseInt(arg("min-quote", find ? "12" : String(MIN_QUOTE)), 10);
   const recall = argv.includes("--recall");
-  const s = initialState({ ...at, budget, minQuote, recall, goal });
-  save({ version: CORE_VERSION, route, task, opts: { ...at, budget, minQuote, recall, goal },
+  const s = initialState({ ...at, budget, minQuote, recall, goal, survey });
+  save({ version: CORE_VERSION, route, task, opts: { ...at, budget, minQuote, recall, goal, ...(survey ? { survey } : {}) },
          state: s, decisions: [] });
   console.log(`route ${route}   core ${CORE_VERSION}   budget ${budget} steps`);
   console.log(`set down at ${cellAddress(at.q, at.r, at.floor, s.seed)}\n`);
@@ -99,7 +100,7 @@ case "start": {
                                                   exactly as printed
   {"kind":"shelve"}   {"kind":"sit"}   {"kind":"report"}   (report ends the excursion, takes no text,
                                                   and is itself a step: leave one for it)
-`);
+${survey ? '  {"kind":"survey"}                               a step, for how far the stairs are by each way out\n' : ""}`);
   console.log(observe(s));
   break;
 }
