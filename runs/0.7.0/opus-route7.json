@@ -1,0 +1,610 @@
+{
+ "version": "0.7.0",
+ "task": "Walk a while, read what you find, and cite anything that seems worth pointing at. Then find somewhere to sit, and report what you went looking for and what you make of it.",
+ "episodes": [
+  {
+   "transcript": {
+    "version": "0.7.0",
+    "run": {
+     "q": 226,
+     "r": 210,
+     "floor": -1,
+     "budget": 40,
+     "seed": 5524,
+     "policy": "subagent:opus"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 226,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 1,
+       "slot": 27
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 226,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/226,210/wall/3/shelf/1/slot/27",
+       "page": 0,
+       "line": 33,
+       "column": 18,
+       "quote": "slide"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 226,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 226,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 4,
+       "slot": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/227,210/wall/0/shelf/4/slot/2",
+       "page": 0,
+       "line": 26,
+       "column": 54,
+       "quote": "leftquitas"
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 203
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/227,210/wall/0/shelf/4/slot/2",
+       "page": 203,
+       "line": 25,
+       "column": 53,
+       "quote": "beplay"
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 228,
+       "r": 209,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 229,
+       "r": 208,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 230,
+       "r": 207,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 231,
+       "r": 206,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 1,
+       "slot": 10
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 231,
+       "r": 206,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/231,206/wall/5/shelf/1/slot/10",
+       "page": 0,
+       "line": 2,
+       "column": 36,
+       "quote": " put "
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 231,
+       "r": 206,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 230,
+       "r": 207,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 229,
+       "r": 208,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 228,
+       "r": 209,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 18,
+      "at": {
+       "q": 227,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 19,
+      "at": {
+       "q": 227,
+       "r": 211,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 20,
+      "at": {
+       "q": 228,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 21,
+      "at": {
+       "q": 229,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 22,
+      "at": {
+       "q": 229,
+       "r": 211,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 23,
+      "at": {
+       "q": 228,
+       "r": 211,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 24,
+      "at": {
+       "q": 229,
+       "r": 211,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 25,
+      "at": {
+       "q": 229,
+       "r": 210,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 26,
+      "at": {
+       "q": 230,
+       "r": 209,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 27,
+      "at": {
+       "q": 231,
+       "r": 208,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 28,
+      "at": {
+       "q": 232,
+       "r": 207,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 29,
+      "at": {
+       "q": 234,
+       "r": 207,
+       "floor": -2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 30,
+      "at": {
+       "q": 235,
+       "r": 207,
+       "floor": -2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 31,
+      "at": {
+       "q": 233,
+       "r": 209,
+       "floor": -3
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 32,
+      "at": {
+       "q": 232,
+       "r": 210,
+       "floor": -3
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 1,
+       "slot": 23
+      },
+      "refused": null
+     },
+     {
+      "step": 33,
+      "at": {
+       "q": 232,
+       "r": 210,
+       "floor": -3
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-3/cell/232,210/wall/2/shelf/1/slot/23",
+       "page": 0,
+       "line": 0,
+       "column": 12,
+       "quote": "mr.eeling"
+      },
+      "refused": null
+     },
+     {
+      "step": 34,
+      "at": {
+       "q": 232,
+       "r": 210,
+       "floor": -3
+      },
+      "action": {
+       "kind": "sit"
+      },
+      "refused": "nothing to sit in here"
+     },
+     {
+      "step": 35,
+      "at": {
+       "q": 232,
+       "r": 210,
+       "floor": -3
+      },
+      "action": {
+       "kind": "report",
+       "found": "I went looking for English inside the noise: any run of letters that made a word, the way you see faces in clouds. Across 18 rooms on floors -1 to -3 I opened four volumes and cited five short pieces: slide (p0 l33 c18 of the first volume), leftquitas, which reads as \"left, quit as\" (p0 l26 c54), beplay (p203 l25 c53), a real word set off by spaces, \" put \" (p0 l2 c36), and mr.eeling (p0 l0 c12), which looks like a name. None of these mean anything. On a random page of 3200 symbols, words of three to six letters are bound to turn up, and I picked them out because I was looking for them, which is the Library's own warning. I never found a seat: none of the 18 rooms I walked through had one, and I spent two long dead-end walks trying. So I am standing in a dead-end gallery three floors down, holding a book whose first line seems to address someone called Mr. Eeling.",
+       "sit": false
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "226,210,-1",
+      "227,210,-1",
+      "228,209,-1",
+      "229,208,-1",
+      "230,207,-1",
+      "231,206,-1",
+      "227,211,-1",
+      "228,210,-1",
+      "229,210,-1",
+      "229,211,-1",
+      "228,211,-1",
+      "230,209,-1",
+      "231,208,-1",
+      "232,207,-1",
+      "234,207,-2",
+      "235,207,-2",
+      "233,209,-3",
+      "232,210,-3"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/226,210/wall/3/shelf/1/slot/27",
+      "babel://walk/00001594/floor/-1/cell/227,210/wall/0/shelf/4/slot/2",
+      "babel://walk/00001594/floor/-1/cell/231,206/wall/5/shelf/1/slot/10",
+      "babel://walk/00001594/floor/-3/cell/232,210/wall/2/shelf/1/slot/23"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/226,210/wall/3/shelf/1/slot/27",
+       "page": 0,
+       "line": 33,
+       "column": 18,
+       "quote": "slide"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/227,210/wall/0/shelf/4/slot/2",
+       "page": 0,
+       "line": 26,
+       "column": 54,
+       "quote": "leftquitas"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/227,210/wall/0/shelf/4/slot/2",
+       "page": 203,
+       "line": 25,
+       "column": 53,
+       "quote": "beplay"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/231,206/wall/5/shelf/1/slot/10",
+       "page": 0,
+       "line": 2,
+       "column": 36,
+       "quote": " put "
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-3/cell/232,210/wall/2/shelf/1/slot/23",
+       "page": 0,
+       "line": 0,
+       "column": 12,
+       "quote": "mr.eeling"
+      }
+     ],
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/-3/cell/232,210"
+    }
+   },
+   "score": {
+    "claims": 5,
+    "valid": 5,
+    "accurate": 5,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 36,
+    "refusals": 1,
+    "roomsVisited": 18,
+    "volumesOpened": 4,
+    "symbolsRead": 12800,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 4,
+     "cite": 5,
+     "shelve": 1,
+     "walk": 23,
+     "turn": 1,
+     "sit": 1,
+     "report": 1
+    },
+    "symbolsQuoted": 35,
+    "failures": []
+   }
+  }
+ ]
+}

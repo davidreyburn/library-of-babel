@@ -1,6 +1,6 @@
 {
   "name": "library-of-babel",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "description": "A deterministic, walkable Library of Babel: a WebGL simulator and an agent-readable core, sharing one implementation of the lattice and the corpus.",
   "type": "module",
   "license": "MIT",
@@ -12,6 +12,8 @@
     "test": "node core/test-core.mjs && node core/test-run.mjs && node core/gates.mjs",
     "test:core": "node core/test-core.mjs",
     "test:gates": "node core/test-run.mjs",
+    "test:browser": "node tools/browser-gates.mjs",
+    "test:all": "npm test && node tools/browser-gates.mjs",
     "build": "node core/build.mjs",
     "check": "node core/build.mjs --check",
     "vectors": "node core/gen-vectors.mjs",

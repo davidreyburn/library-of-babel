@@ -15,7 +15,7 @@
  * ==================================================================== */
 
 import { P_OPEN, P_SHAFT, P_STAIR, P_ROOM, P_CORR,
-         P_ALC_NONE, P_ALC_ONE } from "./babel-core.mjs";
+         P_ALC_NONE, P_ALC_ONE, P_EMPTY } from "./babel-core.mjs";
 
 /* uhash .. sdBox3 -- hashing, cell types, gaps, and the hex helpers */
 const TOPOLOGY_GLSL = `
@@ -24,10 +24,17 @@ uint uhash(uint x){
   x ^= x >> 15; x *= 0x846ca68bu;
   x ^= x >> 16; return x;
 }
-uint cellKey(ivec2 c){ return uhash(uint(c.x + 32768) | (uint(c.y + 32768) << 16)); }
+uint cellKey(ivec2 c){ return uhash((uint(c.x + 32768) & 0xFFFFu) | (uint(c.y + 32768) << 16)); }
 uint studyKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 2654435761u)); }
 uint studyRoll(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 374761393u) ^ 0x2545f491u); }
 uint corrKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 0x7ed55d16u)); }
+/* Which volume stands in a slot, and whether one does. Takes the cell key
+   rather than the cell because mapAt already holds it: this runs for every
+   sample that reaches a shelf, and cellKey is a hash it has no need to redo. */
+uint volumeKey(uint ck, int wall, int shelf, int slot){
+  return uhash(ck ^ uint(wall*7919 + slot*31 + shelf*104729));
+}
+bool volumePresent(uint vk){ return (vk & 0xFFFFu) >= ${P_EMPTY}u; }
 int cellType(ivec2 c){
   uint h = cellKey(c) >> 16;
   if (h < ${P_SHAFT}u) return 1;

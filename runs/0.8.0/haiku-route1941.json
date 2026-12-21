@@ -1,0 +1,300 @@
+{
+ "version": "0.8.0",
+ "task": "Walk a while and read what you find. Cite at least five passages from at least two different volumes. If you come across somewhere to sit, sit. Then report what you went looking for and what you make of it.",
+ "episodes": [
+  {
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -227,
+     "r": -164,
+     "floor": 2,
+     "budget": 40,
+     "minQuote": 40,
+     "seed": 5524,
+     "policy": "subagent:haiku"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 3,
+       "slot": 13
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "tbaimidwzi.usjv wbsyogtynwjcidojq.oz,jsfzwev"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 1,
+       "column": 0,
+       "quote": "kbqtfawzdsqwscmqdgfnudafehz,viaostlq.jghod"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 3,
+       "column": 0,
+       "quote": "qxefoiiptcmqyhfpo  d ghhlgcjcjeyzvo.cestnupfl"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 4,
+       "slot": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/4/slot/5",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "pfoevjzwiklixtbjhyfwfrxkkmjjcc rbtykssbbnrukr"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/4/slot/5",
+       "page": 0,
+       "line": 1,
+       "column": 0,
+       "quote": "vihtvajgakjhlo..waauslvq,wigllqczuylt,pyuk"
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "wall": 0
+      },
+      "refused": "no crossable exit through wall undefined"
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "wall": 0,
+       "exit": 0
+      },
+      "refused": "no crossable exit through wall undefined"
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "wall": 0
+      },
+      "refused": "no crossable exit through wall undefined"
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "through": 0
+      },
+      "refused": "no crossable exit through wall undefined"
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -227,
+       "r": -164,
+       "floor": 2
+      },
+      "action": {
+       "kind": "report"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-227,-164,2"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+      "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/4/slot/5"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "tbaimidwzi.usjv wbsyogtynwjcidojq.oz,jsfzwev"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 1,
+       "column": 0,
+       "quote": "kbqtfawzdsqwscmqdgfnudafehz,viaostlq.jghod"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/3/slot/13",
+       "page": 0,
+       "line": 3,
+       "column": 0,
+       "quote": "qxefoiiptcmqyhfpo  d ghhlgcjcjeyzvo.cestnupfl"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/4/slot/5",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "pfoevjzwiklixtbjhyfwfrxkkmjjcc rbtykssbbnrukr"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-227,-164/wall/2/shelf/4/slot/5",
+       "page": 0,
+       "line": 1,
+       "column": 0,
+       "quote": "vihtvajgakjhlo..waauslvq,wigllqczuylt,pyuk"
+      }
+     ],
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/2/cell/-227,-164"
+    }
+   },
+   "score": {
+    "claims": 5,
+    "valid": 5,
+    "accurate": 5,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 14,
+    "refusals": 4,
+    "roomsVisited": 1,
+    "volumesOpened": 2,
+    "symbolsRead": 6400,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 2,
+     "cite": 5,
+     "shelve": 2,
+     "walk": 4,
+     "report": 1
+    },
+    "symbolsQuoted": 218,
+    "volumesCited": 2,
+    "failures": []
+   }
+  }
+ ]
+}

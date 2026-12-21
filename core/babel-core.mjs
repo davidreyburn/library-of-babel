@@ -21,7 +21,7 @@
    under one version replays only against that version: a rules change
    must break a replay loudly rather than invalidate it quietly. Bump it
    whenever the lattice, the corpus or the seam changes behaviour. */
-const CORE_VERSION = "0.6.0";
+const CORE_VERSION = "0.8.0";
 
 /* ---- lattice constants (verbatim from the prototype) --------------- */
 const G = {
@@ -118,7 +118,12 @@ function uhash(x){
 const DIRS = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
 const DIRW = [[0.8660254,0.5],[0.8660254,-0.5],[0,-1],
               [-0.8660254,-0.5],[-0.8660254,0.5],[0,1]];
-const cellKey = (q,r) => uhash(u32((q + 32768) | ((r + 32768) << 16)));
+/* Two 16-bit lanes. The q lane is MASKED: unmasked, a q past 32,767 carried
+   into the r lane, and cellKey(32768, 0) was cellKey(-32768, 1) -- not the
+   lattice's period, a collision between unrelated cells. Masked, each axis
+   simply repeats every 65,536 cells, which r always did (the shift drops its
+   overflow). Nothing inside the lanes moves. */
+const cellKey = (q,r) => uhash(u32(((q + 32768) & 0xFFFF) | ((r + 32768) << 16)));
 /* cellType is a fact about (q,r) and cannot see a floor, so every type it
    returns is a COLUMN running the whole height of the Library. For a shaft
    and a flight that is required -- a stair has to arrive at a doorway on
@@ -448,16 +453,42 @@ const SHELF_PITCH = G.SHELF_P, SHELF_BASE = G.SHELF_BASE;
    in twenty-nine, and the reader must agree with the renderer about which,
    or you would pull a volume out of a hole.
 
-   NOT YET CONFORMANCE-CHECKED: this hash lives inside the shader's mapAt(),
-   which is too entangled with the SDF to share as it stands, so this is a
-   hand-written mirror -- the very thing the rest of core/ exists to abolish.
-   Extract it the next time mapAt is opened. Until then the statistical test
-   in test-core.mjs is the only guard, and it would only catch gross drift. */
-function volumeHash(q, r, wall, shelf, slot){
-  return (uhash(u32(cellKey(q, r) ^
-          u32(wall * 7919 + slot * 31 + shelf * 104729))) & 0xFFFF) / 65536;
+   This was the last hand-written mirror: the hash lived inside the shader's
+   mapAt() and was copied here by eye, guarded only by a test that 3.5% of
+   slots were empty -- which a subtly different hash passes. It is now one
+   definition. volumeKey is ported in babel-glsl.mjs like the rest of the
+   lattice, mapAt calls that port, and conformance.html compares all 1,050
+   keys of every vector cell on the GPU against these.
+
+   The threshold is an integer for the same reason. It was `hash < 0.035`
+   on a 16-bit lane in both places, which float32 and float64 happen to
+   round the same way (2293/65536 is below, 2294/65536 above); now neither
+   side rounds anything. 0.035 * 65536 = 2293.76, so lanes 0..2293 are gaps. */
+const P_EMPTY = 2294;
+function volumeKey(q, r, wall, shelf, slot){
+  return uhash(u32(cellKey(q, r) ^ u32(wall * 7919 + slot * 31 + shelf * 104729)));
 }
-const volumePresent = (q, r, wall, shelf, slot) => volumeHash(q, r, wall, shelf, slot) >= 0.035;
+const volumeHash = (q, r, wall, shelf, slot) =>
+  (volumeKey(q, r, wall, shelf, slot) & 0xFFFF) / 65536;
+const volumePresent = (q, r, wall, shelf, slot) =>
+  (volumeKey(q, r, wall, shelf, slot) & 0xFFFF) >= P_EMPTY;
+/* Every slot of a cell folded into three integers, so the GPU's copy can be
+   compared against this one in a single pixel: an xor, a position-weighted
+   sum (which, unlike the xor, notices two arguments swapped), and the count
+   of slots that hold a volume. All six walls, shelved or not -- the hash
+   does not know which walls are doorways and neither should its check. */
+function volumeLanes(q, r){
+  let x = 0, sum = 0, present = 0, n = 0;
+  for (let wall = 0; wall < 6; wall++)
+    for (let shelf = 0; shelf < SHELVES_PER_WALL; shelf++)
+      for (let slot = 0; slot < BOOKS_PER_SHELF; slot++){
+        const k = volumeKey(q, r, wall, shelf, slot);
+        x = u32(x ^ k);
+        sum = u32(sum + Math.imul(k, ++n));
+        if ((k & 0xFFFF) >= P_EMPTY) present++;
+      }
+  return [x, sum, present];
+}
 /* How far the spine stands out of the case. Needed to aim at it: the front
    face is what you see and what the reticule must hit. */
 const volumeDepth = (q, r, wall, shelf, slot) =>
@@ -472,7 +503,22 @@ const GAP_NAME = ["wall", "passage", "hall", "shaft"];
 
 /* Every exit from a cell, and what lies through it. A stairwell is a
    vertical link only: its flight climbs one storey, so stepping through
-   changes floor as well as cell.                                       */
+   changes floor as well as cell.
+
+   `climbs` is what happens to YOU, not a fact about the flight. It used to
+   be riseOf() of the stairwell, which is the direction the flight rises
+   along its own axis -- and half of all stair doorways are at the top of
+   one. So `here` and the reader's ways-out list announced "a flight up" at
+   554 of 1,100 sampled stair doorways that led down. The seam was always
+   right (throughStairwell decides the move); only the description lied,
+   and it lied to the one client that plans a route from the description.
+   Now it is throughStairwell's own answer, so the two cannot disagree.
+
+   `crossable` stays what it was -- the doorway can be walked through, which
+   is false only for a shaft -- because wander() draws from the crossable
+   exits and redefining it would move every recorded route. A flight whose
+   far end is rock is crossable and a `deadEnd`: you can climb it, and you
+   come back down. `lands` is where a working flight sets you down. */
 function exitsFrom(q, r, fl){
   const out = [];
   for (let i = 0; i < 6; i++){
@@ -480,12 +526,19 @@ function exitsFrom(q, r, fl){
     if (g === GAP.WALL) continue;
     const nq = q + DIRS[i][0], nr = r + DIRS[i][1];
     const nt = roomAt(nq, nr, fl);
-    out.push({
+    const e = {
       dir: i, via: GAP_NAME[g], to: { q: nq, r: nr, floor: fl },
       type: CELL_TYPE_NAME[nt],
       crossable: g !== GAP.SHAFT,
-      climbs: nt === TYPE.STAIRWELL ? riseOf(nq, nr) : 0
-    });
+      climbs: 0
+    };
+    if (nt === TYPE.STAIRWELL){
+      const o = throughStairwell(nq, nr, fl, i);
+      e.climbs = o ? o.climb : 0;
+      e.deadEnd = !o;
+      if (o) e.lands = { q: o.q, r: o.r, floor: o.floor };
+    }
+    out.push(e);
   }
   return out;
 }
@@ -696,30 +749,26 @@ function throughStairwell(sq, sr, sfl, dir){
 /* One step at a time, so a caller can stop on its own condition -- "walk
    until you find a chair" is a loop over this, not a flag passed in. */
 function walkStep(at, seed, n, cameFrom = -1){
-  const exits = exitsFrom(at.q, at.r, at.floor).filter(e => e.crossable);
-  if (!exits.length) return null;               // sealed; shouldn't occur at 0.50 openness
-  /* Prefer not to turn straight back the way we came, or a wander spends
-     its life in two rooms. Allowed when it is the only way out. */
-  const onward = exits.filter(e => e.dir !== cameFrom);
-  const pool = onward.length ? onward : exits;
-  const e = pool[stepHash(seed, n) % pool.length];
-  if (e.type === "stairwell"){
-    const out = throughStairwell(e.to.q, e.to.r, e.to.floor, e.dir);
-    if (!out) return walkStepAvoiding(at, seed, n, cameFrom, e.dir);
-    return { to: { q: out.q, r: out.r, floor: out.floor }, via: "stair",
-             dir: e.dir, through: { q: e.to.q, r: e.to.r }, climb: out.climb };
+  let exits = exitsFrom(at.q, at.r, at.floor).filter(e => e.crossable);
+  /* The draw is made exactly as it always was, and a dead-end flight is
+     struck from the pool and the draw repeated. This used to retry once and
+     then give up if the second draw was any stair at all -- including one
+     that worked -- which ended 4 wanders in 2,000 in a room with a way out
+     of it. Every step that used to succeed still takes the same exit, so no
+     recorded route moves; only the ones that stopped now carry on. */
+  for (;;){
+    /* Prefer not to turn straight back the way we came, or a wander spends
+       its life in two rooms. Allowed when it is the only way out. */
+    const onward = exits.filter(e => e.dir !== cameFrom);
+    const pool = onward.length ? onward : exits;
+    if (!pool.length) return null;              // sealed, or every way out is a dead end
+    const e = pool[stepHash(seed, n) % pool.length];
+    if (e.type !== "stairwell") return { to: e.to, via: e.via, dir: e.dir, climb: 0 };
+    if (!e.deadEnd)
+      return { to: e.lands, via: "stair", dir: e.dir,
+               through: { q: e.to.q, r: e.to.r }, climb: e.climbs };
+    exits = exits.filter(x => x.dir !== e.dir);
   }
-  return { to: e.to, via: e.via, dir: e.dir, climb: 0 };
-}
-function walkStepAvoiding(at, seed, n, cameFrom, banned){
-  const exits = exitsFrom(at.q, at.r, at.floor)
-    .filter(e => e.crossable && e.dir !== banned);
-  const onward = exits.filter(e => e.dir !== cameFrom);
-  const pool = onward.length ? onward : exits;
-  if (!pool.length) return null;
-  const e = pool[stepHash(seed, n) % pool.length];
-  if (e.type === "stairwell") return null;      // one retry is enough
-  return { to: e.to, via: e.via, dir: e.dir, climb: 0 };
 }
 
 /* The whole itinerary. Every entry is a place with coordinates, so the
@@ -938,6 +987,7 @@ export {
   studyPieces, seatsIn,
   SHELVES_PER_WALL, BOOKS_PER_SHELF, CELL_TYPE_NAME, GAP_NAME,
   SHELF_PITCH, SHELF_BASE, volumeHash, volumePresent, volumeDepth,
+  P_EMPTY, volumeKey, volumeLanes,
   /* hash + topology: the surface that MUST agree with the GLSL */
   u32, uhash, cellKey, cellType, roomAt, studyAt, edgeKey, gapAt, axisOf, riseOf, openGround,
   corridorAxis, axisEnd, corrKey, alcoveAt,

@@ -65,7 +65,7 @@ node tools/babel.mjs seat --route 1941        # walk until there is a chair
 node tools/babel.mjs mirror --route 1941      # walk until a corridor holds one
 ```
 
-A mirror hangs in about one cell in 80 — in a corridor's alcove, or alone on
+A mirror hangs in about one cell in 57 — in a corridor's alcove, or alone on
 the wall of a reading room that holds nothing else — so `mirror` finds one on
 roughly seven routes in ten inside its 400 steps, and says so plainly when it
 does not. If you are asked to go and look at one, cite the room: someone else

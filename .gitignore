@@ -23,3 +23,7 @@ source/
 # Raw session logs: kept locally, not published -- the prior-session transcript
 # embeds tool output containing the full converted story text.
 notes/*.jsonl
+
+# Credentials never belong in the tree; the API key lives outside the repo.
+key.txt
+*.key

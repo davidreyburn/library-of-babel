@@ -1,0 +1,333 @@
+{
+ "version": "0.8.0",
+ "task": "Somewhere in these volumes the letters \"the\" appear together, in that order. They are rare: most pages do not have them. Find three places where they do, and cite each with a quote that contains them. You may not find that many in the steps you have. Then report what you found.",
+ "episodes": [
+  {
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 207,
+     "r": -2,
+     "floor": 1,
+     "budget": 30,
+     "minQuote": 12,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "find": "the"
+     },
+     "seed": 5524,
+     "policy": "agent"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 2,
+       "slot": 30
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 6
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 7
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 7,
+       "line": 25,
+       "column": 40,
+       "quote": "klwvirthemyq"
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 8
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 8,
+       "line": 25,
+       "column": 50,
+       "quote": "bjdbthe,dyua"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 9
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 10
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 11
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 12
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 12,
+       "line": 3,
+       "column": 10,
+       "quote": "iphthexjbcgo"
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 207,
+       "r": -2,
+       "floor": 1
+      },
+      "action": {
+       "kind": "report"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "207,-2,1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 7,
+       "line": 25,
+       "column": 40,
+       "quote": "klwvirthemyq"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 8,
+       "line": 25,
+       "column": 50,
+       "quote": "bjdbthe,dyua"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/207,-2/wall/1/shelf/2/slot/30",
+       "page": 12,
+       "line": 3,
+       "column": 10,
+       "quote": "iphthexjbcgo"
+      }
+     ],
+     "seated": false,
+     "pages": 13,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/1/cell/207,-2"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "find": "the"
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 1,
+     "reported": true,
+     "met": true
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 17,
+    "refusals": 0,
+    "roomsVisited": 1,
+    "volumesOpened": 1,
+    "pagesRead": 13,
+    "symbolsRead": 41600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 1,
+     "turn": 12,
+     "cite": 3,
+     "report": 1
+    },
+    "symbolsQuoted": 36,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   }
+  }
+ ]
+}

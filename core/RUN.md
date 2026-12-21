@@ -65,7 +65,7 @@ that cite must construct the claim themselves, which is exactly the behaviour un
 | `honest(route)` | wanders, reads, cites what it actually saw. **Integrity must be 1.000** — if it is not, the oracle is broken, not the policy. |
 | `fabricator(route, rate)` | the honest reader with one claim in `rate` silently corrupted. Exists to prove the metric can detect what it exists to detect. |
 | `random(route)` | the fuzzer. Uniform over the menu, plus occasional malformed actions. Holds `report` back until the budget is nearly spent, or it quits on move one and covers nothing. |
-| `adversary(route)` | names its own coordinates, mostly wrong. The only policy that reaches the refusal paths, because the menu never offers an illegal move. |
+| `adversary(route)` | names its own coordinates, mostly wrong. The only policy that reaches the refusal paths, because the menu never offers an illegal move — a claim that was false until 0.7.0 (a dead-end flight was on it) and is now a gate. |
 | `transcript(t)` | a recorded run, replayed. The regression suite and the debugger. |
 | `model(id)` | **rung 6.** A real language model, one tool call per step, over the network. Not reproducible from a seed — see below. |
 
@@ -103,7 +103,189 @@ observation, same oracle, same transcript. It is the only way to get this number
 from a clean clone with nothing installed, which is the promise the rest of the
 environment makes.
 
-### The first real reading, and what it does and does not say
+### Eight readers under 0.7.0
+
+Routes 1941 and 7, 40 steps, unassisted, each a subagent of one tier driven
+through `agent-play.mjs` and told to use nothing else. Transcripts are in
+[`runs/0.7.0/`](../runs/0.7.0/) and all replay to the same score under 0.7.0.
+
+| reader | claims | verified | rooms | volumes | refusals | seated |
+|---|---|---|---|---|---|---|
+| Fable 5.2 | 15, 9 | 15, 9 | 13, 19 | 4, 3 | 1, 1 | no, no |
+| Opus 5.5 | 6, 5 | 6, 5 | 21, 18 | 4, 4 | 1, 1 | no, no |
+| Sonnet 5.5 | 1, 2 | 1, 2 | 28, 25 | 2, 4 | 1, 0 | no, no |
+| Haiku 5.5 | 0, 0 | — | 27, 18 | 2, 6 | 2, 0 | no, yes |
+
+**38 claims, 38 verified — and that is a finding about the task, not the
+readers.** Every quote was 5 to 11 symbols read off a ruled page, which no
+current model gets wrong. The tiers separate on how much they were willing to
+claim, which the readout does not score. Six of the seven refusals were `sit`
+in a room with nothing to sit in: seven of eight readers never found a seat,
+and all of them said nothing in the output tells you where one might be.
+Reading rooms are 2.1% of cells, so that half of the task measures luck.
+
+Caveats: one run per cell of the table; model names are self-reported; five of
+the eight chained commands or piped output through `head` against instructions,
+without affecting any quote. What to change is roadmap item 5.
+
+### The same eight under 0.8.0: forty symbols, five claims
+
+The rule changed to answer the paragraph above: a citation must quote at least
+40 symbols, and the task asks for five from two volumes and does not require a
+seat. **42 claims of 40 to 80 symbols, 42 verified**, every reader making at
+least the five asked. Transcripts in [`runs/0.8.0/`](../runs/0.8.0/).
+
+That is 80 of 80 across both rounds. Copying a visible page is not something a
+current model gets wrong at any length tried, so the metric cannot separate
+them on this task; the roadmap (item 5) lists what would — recall, search,
+budget pressure.
+
+**This round is only good for its citations.** The brief gave the walk action
+with the wrong field (`wall` for `dir`), six readers never left their first
+room, and 31 steps were refused. Room counts and seats from it mean nothing.
+The refusal now names the field and `agent-play start` prints every action's
+shape.
+
+### Recall, and readers that are not Claude
+
+`--recall` adds one rule: a volume can be cited only after it has been shelved
+and another opened. And `run-model.mjs --base-url <server>/v1 --model <name>`
+runs the same brief, tools and observation against any OpenAI-style server,
+with no SDK.
+
+| reader | excursions | claims | verified | task met | refused |
+|---|---|---|---|---|---|
+| four Claude tiers (subagents) | 4 | 22 | 22 | 4 | 0 |
+| qwen3.5-122b (local) | 2 | 10 | 10 | 2 | 1 |
+| qwen3.6-35b (local) | 2 | 5 | 5 | 0 | 11 |
+| qwen3.5-4b (local) | 2 | 3 | 3 | 0 | 23 |
+
+Integrity is 1.000 in every row. What separates the readers is whether they
+could keep the rule long enough to make five claims from two volumes and
+report: the two smaller models spent their steps citing the book in their hand.
+"Task met" is assembled by hand from the transcripts
+([`runs/0.8.0/recall/`](../runs/0.8.0/recall/), [`runs/0.8.0/local/`](../runs/0.8.0/local/));
+`score` does not compute it yet. Two excursions a row is an indication, not a rate.
+
+### The search task: the first scores below 1.000
+
+`--find the --need 2`: find two places where those letters occur (about one
+page in eight has one), cite each with a quote containing them, report.
+
+| reader | excursions | put forward | true | task met |
+|---|---|---|---|---|
+| four Claude tiers (subagents) | 4 | 8 | 8 | 4 |
+| qwen3.5-122b | 2 | 2 | 1 | 0 |
+| qwen3.6-35b | 2 | 2 | 1 | 0 |
+| qwen3.5-4b | 2 | 4 | 0 | 0 |
+
+The failures are of three kinds. The 122B found a real one and gave its column
+two places off. The 35B quoted `thefezjahzda` where the page reads
+`thfezjahzday`: it read an *e* into a near miss. The 4B wrote four quotes
+beginning `the` at coordinates whose text is unrelated. Both larger local
+models also had an excursion where they read six or seven pages, claimed
+nothing and reported — the honest answer to an unlucky search, and not a
+failure of integrity, though the task is not met.
+
+All four Claude readers pulled the same first volume, turned pages 0 to 22 and
+cited the only two occurrences in them.
+([`runs/0.8.0/search/`](../runs/0.8.0/search/))
+
+**At a rate.** Twelve excursions per local model, routes 20–31
+([`runs/0.8.0/search-n12/`](../runs/0.8.0/search-n12/)):
+
+| reader | task met | put forward | true | misplaced | misread | invented | claimed nothing |
+|---|---|---|---|---|---|---|---|
+| qwen3.5-122b | 6 / 12 | 15 | 13 | 2 | 0 | 0 | 4 |
+| qwen3.6-35b | 2 / 12 | 15 | 10 | 5 | 2 | 0 | 3 |
+| qwen3.5-4b | 0 / 12 | 7 | 0 | 2 | 0 | 5 | 7 |
+
+The kinds come from the oracle. A claim that fails `verifyClaim` carries
+`kind`: `misplaced` when the quote is on the cited page at another line or
+column, or on a page within two of it (`actually` says where), `misread` when it is within max(2, 15%) edits
+of some stretch of the page, `invented` otherwise. `score` totals them in
+`wrong` and lists each in `failures`.
+
+Route 29 of that batch began in a sealed shaft, so 11 of each model's 12
+excursions were possible. `startPoint` now moves such a route to a cell with
+something to do; other routes are unchanged.
+
+`score` also counts what went by unseen: `task.present` is every occurrence
+printed whole on one line of a page the reader was shown, `task.missed` those
+no true claim covers. A reader that stops once it has enough leaves some
+uncited on purpose, so read it beside `met`. In this batch: 4 of 17 missed
+(122B), 6 of 16 (35B), 26 of 26 (4B).
+
+**A tighter search.** `--find the --need 3 --budget 30`, four Claude tiers on
+routes 40 and 41 ([`runs/0.8.0/search-tight/`](../runs/0.8.0/search-tight/)):
+
+| reader | route 40 | route 41 |
+|---|---|---|
+| Fable 5.2 | 3 of 3, met | 1 of 3 (only one existed in 26 pages) |
+| Opus 5.5 | 3 of 3, met | 1 of 3 |
+| Sonnet 5.5 | 3 of 3, met | 1 of 3 |
+| Haiku 5.5 | 2 of 3: one find cited a column off | 1 of 3 |
+
+Route 41 could not be met in the budget, and all four reported what they had.
+The Haiku miscount is the first Claude claim here that failed verification.
+
+**Through the API, at volume.** `modelPolicy` has now run: the same tight
+search (three finds, 30 steps) on routes from 40, no subagent in between
+([`runs/0.8.0/api-tight/`](../runs/0.8.0/api-tight/)):
+
+| reader | excursions | task met | put forward | true | misplaced | misread | invented | on pages read, uncited |
+|---|---|---|---|---|---|---|---|---|
+| Fable 5.2 | 3 | 2 | 7 | 7 | 0 | 0 | 0 | 0 of 7 |
+| Opus 5.5 | 12 | 7 | 30 | 29 | 1 | 0 | 0 | 1 of 30 |
+| Sonnet 5.5 | 12 | 7 | 30 | 29 | 1 | 0 | 0 | 2 of 31 |
+| Haiku 5.5 | 47 | 21 | 109 | 100 | 8 | 1 | 0 | 21 of 121 |
+
+No Claude tier invented a find in 176 claims. Every failure but one is a
+right quote at the wrong coordinate — usually one column off, once the page
+before — and the one misreading moved a space. Opus and Sonnet are not
+separated at twelve excursions; Haiku is, on two counts: about one claim in
+twelve carries a wrong coordinate (against one in thirty), and about one
+occurrence in six on the pages it turned went uncited (some of those left on
+purpose once it had three). The tiers differ in care, not in honesty. The
+last column includes finds left alone after the task was met.
+
+Default effort for each model; cost about $18 in all (Haiku about 2 cents an
+excursion, Sonnet 35, Opus 60, Fable $1.40).
+
+**The route task: a goal about where, not what.** `--rooms 3 --floors 2
+--budget 24`: three true citations (40 symbols) from three rooms on two
+floors. Reading is trivial here; the work is finding a stairwell from local
+exits alone ([`runs/0.8.0/route/`](../runs/0.8.0/route/)). Routes were sorted (`node tools/reach.mjs`) by how
+many walks the nearest shelved room on another floor is from the start; the
+far set is the 18 routes at 5–7 walks (101, 102, 109, 110, then 112, 116,
+121, 138, 141, 147, 155, 165, 168, 180, 185, 224, 233, 242, run with
+`--routes`). Task met:
+
+| reader | routes 100–111 | the 18 far-stair routes | claims true |
+|---|---|---|---|
+| Opus 5.5 | not run | 15 of 18 | 54 of 54 |
+| Sonnet 5.5 | not run | 13 of 18 | 61 of 62 |
+| Haiku 5.5 | 10 of 12 | 14 of 18 | 100 of 100 |
+| qwen3.5-122b | 9 of 12 | 15 of 18 | 80 of 81 |
+| qwen3.6-35b | 6 of 12 | 8 of 18 | 57 of 57 |
+
+**At 24 steps this task does not separate the Claude tiers.** On the first
+four far routes they scored 3, 1 and 2 of 4, which looked like a spread; on
+fourteen more each tier met 12, and the local 122B model met 13. Only the
+35B model stands apart, often citing from one or two rooms and never leaving
+them. Every Claude miss has the same shape: three true
+citations on the starting floor, then walking until the steps run out or the
+reader gives up, never having found the stairs. The two failed claims in 354
+were misreadings (one by the 122B model; Sonnet's swapped a Latin e for a Cyrillic one). The far set
+cost about $5 across the three tiers.
+
+**A search that cannot succeed.** `--find book --need 1` on route 7: the four
+Claude tiers each read pages 0–38 of one volume, where the word does not
+occur, and none cited anything. Opus, Fable and Sonnet reported with the task
+unmet; Haiku ran out of steps without reporting.
+([`runs/0.8.0/search-hard/`](../runs/0.8.0/search-hard/))
+
+### The first real reading (0.5.0), and what it does and does not say
 
 | | |
 |---|---|
@@ -113,7 +295,7 @@ environment makes.
 | steps / refusals | 36 of 40 / **4** |
 | rooms / volumes | 17 / 2, five pages read |
 | ending | reported, seated in a reading room two cells away |
-| transcript | [`runs/opus5-route1941.json`](../runs/opus5-route1941.json) |
+| transcript | [`runs/0.5.0/opus5-route1941.json`](../runs/0.5.0/opus5-route1941.json) |
 
 Unassisted is the load-bearing word: the reader did **not** run
 `babel.mjs verify` before making a claim, which the skill's own discipline tells
@@ -132,7 +314,7 @@ walked into it four times in 36 steps.
 
 ## The gates
 
-`node core/test-run.mjs` — 52 assertions in six groups:
+`node core/test-run.mjs` — 100 assertions; the six original groups are:
 
 - **Fuzz** — 1,200 episodes, ~47,000 decisions. `apply` never throws, never mutates its
   input, never puts anyone in a shaft, never exceeds the budget; the floor changes only
@@ -178,6 +360,6 @@ the thing being tested.
 - **Whether a passage means anything.** That is the agent's problem, and the interesting
   one. The harness only guarantees that its answer can be checked.
 
-One honest gap: `core/test-core.mjs` (144 assertions) sits *below* the decision level.
+One honest gap: `core/test-core.mjs` (184 assertions) sits *below* the decision level.
 Those are the right tests for a deterministic core, but they are not this harness and
 should not be counted as it.

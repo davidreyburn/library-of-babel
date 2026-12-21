@@ -23,7 +23,7 @@ inspected by eye.</p>
 
 <script type="module">
 import { G, u32, cellKey, cellType, gapAt, axisOf, riseOf, edgeKey,
-         studyKey, studyKit, studyAnchor, cellDesc, TYPE } from "./babel-core.mjs";
+         studyKey, studyKit, studyAnchor, cellDesc, volumeLanes, TYPE } from "./babel-core.mjs";
 import { TOPOLOGY_GLSL, STUDY_GLSL, DESC_GLSL } from "./babel-glsl.mjs";
 
 const out = document.getElementById("out");
@@ -53,6 +53,14 @@ function packCPU(q, r, fl){
      furniture drawn in one place and collided with in another. */
   return [u32(cellKey(q, r)), u32(g), edges, u32(cellDesc(q, r, fl))];
 }
+/* The second row: which volume stands in each slot. Every one of the cell's
+   1,050 keys, folded to an xor, a position-weighted sum and a count of the
+   slots that are not gaps -- core's volumeLanes, which exists to be this
+   comparison. The hash was a hand-written twin until it had a lane here. */
+function packVolumesCPU(q, r){
+  const [x, sum, present] = volumeLanes(q, r);
+  return [x, sum, present, 0];
+}
 
 const FRAG = `#version 300 es
 precision highp float;
@@ -73,6 +81,21 @@ void main(){
   ivec3 cell = uCells[idx];
   ivec2 c = ivec2(cell.x, cell.y);
   int fl = cell.z;
+
+  if (int(gl_FragCoord.y) == 1){
+    uint ck = cellKey(c), x = 0u, sum = 0u, present = 0u, n = 0u;
+    for (int wall = 0; wall < 6; wall++)
+      for (int shelf = 0; shelf < 5; shelf++)
+        for (int slot = 0; slot < 35; slot++){
+          uint k = volumeKey(ck, wall, shelf, slot);
+          x ^= k;
+          n += 1u;
+          sum += k * n;
+          if (volumePresent(k)) present += 1u;
+        }
+    result = uvec4(x, sum, present, 0u);
+    return;
+  }
 
   int type = cellType(c);
   uint g = uint(type & 7);
@@ -97,7 +120,7 @@ void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
   const N = cells.length;
 
   const cv = document.getElementById("c");
-  cv.width = N; cv.height = 1;
+  cv.width = N; cv.height = 2;
   const gl = cv.getContext("webgl2", { antialias: false });
   if (!gl){ log("no WebGL2 context -- cannot run", "bad"); return; }
 
@@ -134,7 +157,7 @@ void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
   /* integer render target, so the hashes come back exact */
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, N, 1, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, N, 2, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   const fbo = gl.createFramebuffer();
@@ -144,25 +167,30 @@ void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
     log("RGBA32UI framebuffer incomplete -- cannot read integers back", "bad"); return;
   }
 
-  gl.viewport(0, 0, N, 1);
+  gl.viewport(0, 0, N, 2);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  const got = new Uint32Array(N * 4);
-  gl.readPixels(0, 0, N, 1, gl.RGBA_INTEGER, gl.UNSIGNED_INT, got);
+  const got = new Uint32Array(N * 8);
+  gl.readPixels(0, 0, N, 2, gl.RGBA_INTEGER, gl.UNSIGNED_INT, got);
 
   const LANES = ["cellKey", "type+gaps+axis+rise", "edgeKeys xor",
-                 "packed desc (gaps+stair+anchor+culled kit+corridor alcoves)"];
+                 "packed desc (gaps+stair+anchor+culled kit+corridor alcoves)",
+                 "volume keys xor", "volume keys weighted sum", "volumes present"];
   const bad = [];
   cells.forEach((c, i) => {
-    const want = packCPU(c.q, c.r, c.floor);
-    for (let k = 0; k < 4; k++)
-      if (got[i*4+k] !== want[k])
+    /* row 1 follows row 0 in the buffer; its fourth lane is unused */
+    const want = [...packCPU(c.q, c.r, c.floor), ...packVolumesCPU(c.q, c.r).slice(0, 3)];
+    const gpu = [...got.subarray(i*4, i*4 + 4), ...got.subarray(N*4 + i*4, N*4 + i*4 + 3)];
+    for (let k = 0; k < LANES.length; k++)
+      if (gpu[k] !== want[k])
         bad.push({ cell: `${c.q},${c.r} floor ${c.floor}`, lane: LANES[k],
-                   gpu: got[i*4+k], cpu: want[k] });
+                   gpu: gpu[k], cpu: want[k] });
   });
+  const COMPARED = N * LANES.length;
 
   log(`cells checked        <b>${N}</b>`);
-  log(`lanes per cell       <b>4</b>  (${LANES.join(", ")})`);
-  log(`integers compared    <b>${N * 4}</b>`);
+  log(`lanes per cell       <b>${LANES.length}</b>  (${LANES.join(", ")})`);
+  log(`integers compared    <b>${COMPARED}</b>`);
+  log(`volume keys behind them  <b>${(N * 1050).toLocaleString()}</b>`);
   log("");
   if (!bad.length){
     log("GPU and CPU agree on every lane of every cell.", "ok");
@@ -172,7 +200,8 @@ void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
     for (const b of bad.slice(0, 40))
       log(`  ${b.cell}  ${b.lane}  gpu ${b.gpu} != cpu ${b.cpu}`, "bad");
   }
-  window.__conformance = { cells: N, compared: N * 4, mismatches: bad.length, bad: bad.slice(0, 40) };
+  window.__conformance = { cells: N, compared: COMPARED, volumeKeys: N * 1050,
+                           mismatches: bad.length, bad: bad.slice(0, 40) };
 })().catch(e => { log("harness error: " + e.message, "bad");
                   window.__conformance = { error: e.message }; });
 </script>

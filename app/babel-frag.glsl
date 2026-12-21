@@ -70,10 +70,17 @@ uint uhash(uint x){
   x ^= x >> 15; x *= 0x846ca68bu;
   x ^= x >> 16; return x;
 }
-uint cellKey(ivec2 c){ return uhash(uint(c.x + 32768) | (uint(c.y + 32768) << 16)); }
+uint cellKey(ivec2 c){ return uhash((uint(c.x + 32768) & 0xFFFFu) | (uint(c.y + 32768) << 16)); }
 uint studyKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 2654435761u)); }
 uint studyRoll(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 374761393u) ^ 0x2545f491u); }
 uint corrKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 0x7ed55d16u)); }
+/* Which volume stands in a slot, and whether one does. Takes the cell key
+   rather than the cell because mapAt already holds it: this runs for every
+   sample that reaches a shelf, and cellKey is a hash it has no need to redo. */
+uint volumeKey(uint ck, int wall, int shelf, int slot){
+  return uhash(ck ^ uint(wall*7919 + slot*31 + shelf*104729));
+}
+bool volumePresent(uint vk){ return (vk & 0xFFFFu) >= 2294u; }
 int cellType(ivec2 c){
   uint h = cellKey(c) >> 16;
   if (h < 1966u) return 1;
@@ -712,29 +719,60 @@ float mapAt(vec3 p, ivec2 c, int desc, int ctype, int fl){
     if (pl < d){ d = pl; gMat = 5.0; }
 
     if (abs(w.y) - RUN_HALF > d) continue;
-    /* and the nearest of the thirty-five real slots, clamped rather than
-       dropped, for the same reason */
-    float bi = clamp(floor((w.y + RUN_HALF) / BOOK_W), 0.0, 34.0);
-    uint  bk = uhash(ck ^ uint(i*7919 + int(bi)*31 + int(shelfIdx)*104729));
-    float hh = float(bk & 0xFFFFu) / 65536.0;
-    float ch = float((bk >> 16) & 0xFFFFu) / 65536.0;
-    if (hh < 0.035) continue;                    // a gap the Purifiers left  D-42
-    float depth = BOOK_D * (0.80 + 0.20 * hh);
-    float bc = -RUN_HALF + (bi + 0.5) * BOOK_W;
-    float db = sdBox3(vec3(w.x - (APO_ROOM - depth*0.5), ys, w.y - bc),
-                      vec3(depth*0.5, 0.145, BOOK_W*0.45));
-    if (db < d){
-      d = db; gMat = 1.0; gTint = ch; gKey = bk;
-      gSpineY = clamp((ys + 0.145) / 0.29, 0.0, 1.0);
-      if (c.x == uCrimCell.x && c.y == uCrimCell.y && fl == uCrimCell.z &&
-          i == ${CRIM.wall} && int(shelfIdx) == ${CRIM.shelf} && int(bi) == ${CRIM.slot})
-        gMat = 2.0;                              // the one appearance  V-09 / E-06
-      /* Which slot the reticule is on is worked out on the CPU, by the same
-         ray against the same shelf plane that pulling a volume uses -- so
-         the book that lights up is the book that opens. */
-      gTgt = (uTgtSlot.x >= 0 && c.x == uTgtCell.x && c.y == uTgtCell.y &&
-              fl == uTgtCell.z && i == uTgtSlot.x &&
-              int(shelfIdx) == uTgtSlot.y && int(bi) == uTgtSlot.z) ? 1.0 : 0.0;
+    /* THE NEAREST SLOT AND ITS TWO NEIGHBOURS, not the nearest slot alone.
+
+       Volumes stand at different depths -- 0.80 to 1.00 of BOOK_D, by their
+       own hash -- so the book under a sample is not always the nearest book
+       to it. Beside a shallow volume, or in front of an empty slot, the
+       nearest surface is the SIDE of the deeper volume next door, and a
+       field that measures only to the slot it is standing in over-reports
+       there by up to the whole depth difference. A field that over-reports
+       lets the march step through a surface: the ray lands inside the
+       neighbour, the gradient is nonsense, and the spine is painted with a
+       dark organic patch. That is the mottling on the spines and the
+       "rippled chunks" seen edge-on (roadmap 4), and it is why the step
+       scale looked like the knob for it: at 0.25 the patches go, at 0.80
+       most do, at 1.00 they are on a third of a shelf. The step was never
+       the cause. The field was wrong by one slot.
+
+       Three slots make it exact for every sample whose nearest volume is
+       adjacent, which is all of them unless two neighbouring slots are both
+       empty (one pair in eight hundred). The lateral cull is the same kind
+       as the ones above -- distance to the slot's own extent against the
+       running best -- so it cannot lie, and it means a sample square on a
+       spine still evaluates one volume, not three.
+
+       The body is written ONCE and indexed, for the reason the wall loop
+       above gives. ?ablate=oneslot restores the single slot. */
+    float bi0 = clamp(floor((w.y + RUN_HALF) / BOOK_W), 0.0, 34.0);
+    for (int nb = 0; nb < 3; nb++){
+      float bi = bi0 + ((nb == 0) ? 0.0 : (nb == 1) ? -1.0 : 1.0);
+      if (bi < 0.0 || bi > 34.0) continue;
+      float bc = -RUN_HALF + (bi + 0.5) * BOOK_W;
+      if (abs(w.y - bc) - BOOK_W*0.45 > d) continue;
+      /* volumeKey and volumePresent are the core's, ported in babel-glsl.mjs
+         and checked on the GPU by conformance.html. They were typed here by
+         hand, with a twin typed by hand in babel-core.mjs. */
+      uint  bk = volumeKey(ck, i, int(shelfIdx), int(bi));
+      float hh = float(bk & 0xFFFFu) / 65536.0;
+      float ch = float((bk >> 16) & 0xFFFFu) / 65536.0;
+      if (!volumePresent(bk)) continue;          // a gap the Purifiers left  D-42
+      float depth = BOOK_D * (0.80 + 0.20 * hh);
+      float db = sdBox3(vec3(w.x - (APO_ROOM - depth*0.5), ys, w.y - bc),
+                        vec3(depth*0.5, 0.145, BOOK_W*0.45));
+      if (db < d){
+        d = db; gMat = 1.0; gTint = ch; gKey = bk;
+        gSpineY = clamp((ys + 0.145) / 0.29, 0.0, 1.0);
+        if (c.x == uCrimCell.x && c.y == uCrimCell.y && fl == uCrimCell.z &&
+            i == ${CRIM.wall} && int(shelfIdx) == ${CRIM.shelf} && int(bi) == ${CRIM.slot})
+          gMat = 2.0;                            // the one appearance  V-09 / E-06
+        /* Which slot the reticule is on is worked out on the CPU, by the same
+           ray against the same shelf plane that pulling a volume uses -- so
+           the book that lights up is the book that opens. */
+        gTgt = (uTgtSlot.x >= 0 && c.x == uTgtCell.x && c.y == uTgtCell.y &&
+                fl == uTgtCell.z && i == uTgtSlot.x &&
+                int(shelfIdx) == uTgtSlot.y && int(bi) == uTgtSlot.z) ? 1.0 : 0.0;
+      }
     }
   }
   return d;

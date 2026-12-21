@@ -40,7 +40,9 @@ const out = document.getElementById("out");
 let pass = 0, fail = 0;
 const line = (s, cls = "") => out.insertAdjacentHTML("beforeend",
   `<span class="${cls}">${s}</span>\n`);
+const record = [];
 function ok(name, cond, detail = ""){
+  record.push({ ok: !!cond, name, detail: String(detail) });
   if (cond){ pass++; line(`  ok   ${name}${detail ? "  " + detail : ""}`, "ok"); }
   else     { fail++; line(`  FAIL ${name}${detail ? "  " + detail : ""}`, "bad"); }
 }
@@ -155,4 +157,8 @@ section("THE ATLAS -- it has to draw the lattice, and answer about it");
 }
 
 line(`\n${pass} passed, ${fail} failed`, fail ? "bad" : "ok");
+/* Published last, and only once everything has run, so a reader of this
+   handle never sees half a result. tools/browser-gates.mjs waits for it;
+   conformance.html publishes __conformance the same way. */
+window.__pagecheck = { pass, fail, lines: record };
 </script>

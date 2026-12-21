@@ -51,7 +51,7 @@ case "here": {
   a ${d.type}${d.volumes ? `, ${d.volumes} volumes on ${d.shelvedWalls.length} shelved walls` : ", no shelves"}
 ${d.furniture ? "  furniture: " + core.studyPieces(c.q, c.r, c.floor).map(p => p.piece + (p.sittable ? " (you can sit)" : "")).join(", ") + "\n" : ""}${d.alcoves.length ? "  alcoves: " + d.alcoves.map(a => `${a.holds} on the ${a.side}`).join(", ") + "\n" : ""}  exits:
 ${d.exits.map(e => `    wall ${e.dir}  ${e.via.padEnd(8)} to ${e.to.q},${e.to.r}` +
-   `  a ${e.type}${e.climbs ? ` (a flight ${e.climbs > 0 ? "up" : "down"})` : ""}` +
+   `  a ${e.type}${e.deadEnd ? " (a flight that ends in rock)" : e.climbs ? ` (a flight ${e.climbs > 0 ? "up" : "down"}, out at ${e.lands.q},${e.lands.r})` : ""}` +
    `${e.crossable ? "" : "  -- cannot be crossed"}`).join("\n") || "    none"}`);
   break;
 }
@@ -59,12 +59,15 @@ ${d.exits.map(e => `    wall ${e.dir}  ${e.via.padEnd(8)} to ${e.to.q},${e.to.r}
 case "shelves": {
   const c = cell(positional[0]);
   const walls = core.shelvedWalls(c.q, c.r, c.floor);
-  if (JSONOUT) return out({ cell: c, shelvedWalls: walls, volumes: core.galleryCapacity(c.q, c.r, c.floor) });
+  /* volumes and slots, as `here` reports them: capacity called "volumes" is
+     the claim a053386 removed from describeCell and missed here. */
+  const volumes = core.volumesIn(c.q, c.r, c.floor), slots = core.galleryCapacity(c.q, c.r, c.floor);
+  if (JSONOUT) return out({ cell: c, shelvedWalls: walls, volumes, slots });
   if (!walls.length) return out(`${c.q},${c.r} floor ${c.floor} holds no shelves ` +
-    `(it is a ${core.CELL_TYPE_NAME[core.cellType(c.q, c.r)]})`);
+    `(it is a ${core.CELL_TYPE_NAME[core.roomAt(c.q, c.r, c.floor)]})`);
   out(`${c.q},${c.r} floor ${c.floor}: walls ${walls.join(", ")} are shelved, ` +
-      `${core.galleryCapacity(c.q, c.r, c.floor)} volumes\n` +
-      `  every address here: babel://walk/${(0x1594).toString(16).padStart(8, "0")}` +
+      `${volumes} volumes in ${slots} slots\n` +
+      `  every address here: babel://walk/${text.DEFAULT_SEED.toString(16).padStart(8, "0")}` +
       `/floor/${c.floor}/cell/${c.q},${c.r}/wall/<${walls.join("|")}>/shelf/<0-4>/slot/<0-34>`);
   break;
 }
