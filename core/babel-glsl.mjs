@@ -15,7 +15,7 @@
  * ==================================================================== */
 
 import { P_OPEN, P_SHAFT, P_STAIR, P_ROOM, P_CORR,
-         P_ALC_NONE, P_ALC_ONE, P_EMPTY } from "./babel-core.mjs";
+         P_ALC_NONE, P_ALC_ONE } from "./babel-core.mjs";
 
 /* uhash .. sdBox3 -- hashing, cell types, gaps, and the hex helpers */
 const TOPOLOGY_GLSL = `
@@ -28,13 +28,6 @@ uint cellKey(ivec2 c){ return uhash((uint(c.x + 32768) & 0xFFFFu) | (uint(c.y + 
 uint studyKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 2654435761u)); }
 uint studyRoll(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 374761393u) ^ 0x2545f491u); }
 uint corrKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 0x7ed55d16u)); }
-/* Which volume stands in a slot, and whether one does. Takes the cell key
-   rather than the cell because mapAt already holds it: this runs for every
-   sample that reaches a shelf, and cellKey is a hash it has no need to redo. */
-uint volumeKey(uint ck, int wall, int shelf, int slot){
-  return uhash(ck ^ uint(wall*7919 + slot*31 + shelf*104729));
-}
-bool volumePresent(uint vk){ return (vk & 0xFFFFu) >= ${P_EMPTY}u; }
 int cellType(ivec2 c){
   uint h = cellKey(c) >> 16;
   if (h < ${P_SHAFT}u) return 1;
@@ -219,10 +212,10 @@ int studyKit(uint key){
   return 7;
 }
 /* Every doorway axis runs through the middle of the room, so keeping a
-   0.55 m corridor clear along each one guarantees the centre is open and
+   0.55 m corridor clear along each one guarantees the center is open and
    any door reaches any other. A piece that would stand in one is dropped
    -- anchoring to a blank wall alone still let a recliner reach across a
-   neighbouring doorway.                                                 */
+   neighboring doorway.                                                 */
 bool clearOfDoors(vec2 pos, float rad, int desc){
   for (int i = 0; i < 6; i++){
     if (((desc >> (i * 2)) & 3) == 0) continue;
@@ -297,7 +290,7 @@ int cellDesc(ivec2 c, int fl){
     packed |= a << 12;
     packed |= (up ? 1 : 0) << 14;
     /* bits 15-16: does each end of the flight open? The overhang that meets
-       a neighbour doorway must not be cut where there is no doorway, or it
+       a neighbor doorway must not be cut where there is no doorway, or it
        runs through the rock (BUG-LOG 19). Resolved here rather than in
        mapAt, which is inlined at eight call sites -- doing it there cost 94
        seconds of link time. Spelled out per axis so every shift is a
@@ -347,4 +340,33 @@ int cellDesc(ivec2 c, int fl){
 }
 `;
 
-export { TOPOLOGY_GLSL, STUDY_GLSL, DESC_GLSL };
+/* ---- the corpus on the shelf, ported once ---------------------------- *
+ * Which slots hold a volume, how far each spine stands proud, and what
+ * color it is. This block exists because it was the LAST hand-written
+ * twin in the system: `volumePresent` lived in babel-core.mjs and the same
+ * arithmetic lived, separately typed, inside the shader's shelving loop.
+ * A statistical test guarded it -- 3.52% empty over 1.8 million slots --
+ * which would catch a broken mirror and not a subtly different one, and a
+ * subtly different one is exactly what the GLSL/JS split produced twice
+ * before (spec 17.10, bug log 4 and 12). Roadmap item 7.
+ *
+ * One 32-bit hash carries both facts: the low half decides presence and
+ * depth, the high half is the spine's tint. Splitting it is what made the
+ * two spellings drift-prone -- the shader took bits 16-31 for a color the
+ * core did not know about at all, so the core could not have checked it.  */
+const VOLUME_GLSL = `
+/* the whole per-slot hash, and the only place the mixing constants appear */
+uint volumeBits(uint ck, int wall, int shelf, int slot){
+  return uhash(ck ^ uint(wall * 7919 + slot * 31 + shelf * 104729));
+}
+/* 0..1, and the number every other volume fact is derived from */
+float volumeHash(uint bits){ return float(bits & 0xFFFFu) / 65536.0; }
+/* D-42: the Purifiers emptied 3.5% of the slots */
+bool  volumePresent(float hh){ return hh >= 0.035; }
+/* how far the spine stands out of the case -- the face is what you see */
+float volumeDepth(float hh){ return BOOK_D * (0.80 + 0.20 * hh); }
+/* and the high half, which only the renderer uses and both sides now hold */
+float volumeTint(uint bits){ return float((bits >> 16) & 0xFFFFu) / 65536.0; }
+`;
+
+export { TOPOLOGY_GLSL, STUDY_GLSL, DESC_GLSL, VOLUME_GLSL };

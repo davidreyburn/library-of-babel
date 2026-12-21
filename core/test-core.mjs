@@ -16,7 +16,7 @@
  *   MEANING    diffusion, invertibility, and the format rules from §4.
  * ==================================================================== */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { stripModuleSyntax } from "./inline.mjs";
 import * as core from "./babel-core.mjs";
 import * as text from "./babel-text.mjs";
@@ -175,7 +175,6 @@ section("VECTORS -- core still agrees with core/vectors.json");
     else if (core.riseOf(c.q, c.r) !== c.rise) bad++;
     else if (core.cellKey(c.q, c.r) !== c.cellKey) bad++;
     else if (JSON.stringify(core.shelvedWalls(c.q, c.r, c.floor)) !== JSON.stringify(c.shelvedWalls)) bad++;
-    else if (JSON.stringify(core.volumeLanes(c.q, c.r)) !== JSON.stringify(c.volumeLanes)) bad++;
     else if (core.cellDesc(c.q, c.r, c.floor) !== c.desc) bad++;
   }
   ok("topology vectors reproduce", bad === 0, `${checked - bad}/${checked} cells`);
@@ -403,7 +402,7 @@ section("SPINES -- §7");
   ok("letters only (LIB-L-001)", [...lab].every(ch => text.LETTERS.includes(ch)), `"${lab}"`);
   ok("at most 80 characters (LIB-L-002)", lab.length <= 80, `${lab.length} chars`);
   eq("deterministic (LIB-L-004)", text.spineLabel(a), lab);
-  ok("a neighbouring slot gets a different label",
+  ok("a neighboring slot gets a different label",
      text.spineLabel({ ...a, slot: 18 }) !== lab);
   ok("the label does not appear at the head of the pages (LIB-L-004)",
      !text.lineOf(a, 0, 0).startsWith(lab));
@@ -790,26 +789,9 @@ section("EMPTY SLOTS -- the gaps the Purifiers left (D-42)");
   /* A rate, which is all this was for a long time: the hash was typed twice,
      once here and once in the shader, and a rate cannot tell two hashes
      apart. It is now one definition, ported like the rest of the lattice and
-     compared key for key on the GPU (conformance.html, the volume lanes). */
+     compared slot by slot on the GPU (conformance.html, the volume vectors). */
   ok("about 3.5% of slots stand empty", Math.abs(rate - 0.035) < 0.008,
      `${(rate * 100).toFixed(2)}% over ${n.toLocaleString()} slots`);
-  {
-    const frag = readFileSync(new URL("../app/babel-frag.glsl", import.meta.url), "utf8")
-      .replace(/\/\*[\s\S]*?\*\//g, "");
-    const outsidePort = frag.replace(/uint volumeKey\(uint ck[\s\S]*?\n\}/, "");
-    ok("the shader calls the ported hash and carries no copy of its own",
-       /volumeKey\(ck, i, int\(shelfIdx\), int\(bi\)\)/.test(frag) &&
-       /volumePresent\(bk\)/.test(frag) &&
-       !/7919/.test(outsidePort) && !/< 0\.035/.test(frag),
-       "one definition, in babel-glsl.mjs");
-    /* and the integer threshold is the old float one, for every lane */
-    let moved = 0;
-    for (let lane = 0; lane < 65536; lane++)
-      if ((lane / 65536 >= 0.035) !== (lane >= core.P_EMPTY) ||
-          (Math.fround(lane / 65536) < Math.fround(0.035)) !== (lane < core.P_EMPTY)) moved++;
-    ok("the integer threshold empties exactly the slots the float one did", moved === 0,
-       `P_EMPTY ${core.P_EMPTY}, all 65,536 lanes`);
-  }
   ok("it is deterministic",
      core.volumePresent(15, 94, 1, 2, 17) === core.volumePresent(15, 94, 1, 2, 17));
 }
@@ -931,7 +913,7 @@ section("ROUTING -- a route is a promise the lattice has to keep");
 
   /* Every move leads somewhere you can stand; and from a room every move
      can be walked back. The exception is the rule made visible: starting
-     inside a stairwell, the neighbours cannot come back *to* it, because
+     inside a stairwell, the neighbors cannot come back *to* it, because
      approaching a stairwell means passing through it to the far side. A
      stairwell is an edge, not a node, and this is what that costs. */
   let checked = 0, stairs = 0, unstandable = 0, fromRoom = 0, roomBad = 0, stairBad = 0;
@@ -1141,7 +1123,7 @@ section("SEAM AND RENDERER -- no cut may run past a wall");
      to. §17 was one such report and nobody could reproduce it.
 
      The cause was geometry, not topology: a flight is cut STAIR_EXT past the
-     cell boundary at each end so it meets the doorway box its neighbour
+     cell boundary at each end so it meets the doorway box its neighbor
      draws, and it was cut past *walled* ends too, straight through the rock.
      31 of 684 approaches walked a body across an edge gapAt calls WALL.
 
@@ -1165,7 +1147,7 @@ section("SEAM AND RENDERER -- no cut may run past a wall");
     const d = core.cellDesc(q, r, 0);          // what the shader actually reads
     if (core.descExtP(d) !== openP || core.descExtM(d) !== openM) wrongBit++;
 
-    /* and the geometry itself: a walled end must not reach the neighbour */
+    /* and the geometry itself: a walled end must not reach the neighbor */
     for (const [open, ext] of [[openP, ep], [openM, em]]){
       const half = core.G.STAIR_RUN + (ext ? core.G.STAIR_EXT : 0);
       if (!open && half > core.G.HALF_D) past++;
@@ -1185,6 +1167,109 @@ section("SEAM AND RENDERER -- no cut may run past a wall");
 /* A kit with one page is a stylesheet. The rules below are the same three the
    prototype is held to, applied to the atlas, because the moment they were not
    the atlas grew its own palette and the kit quietly stopped being one. */
+/* The landing page is the one file here whose whole job is to point at other
+   files, which makes a dead link its only real failure mode -- and a dead link
+   on a public front page is worse than a dead link anywhere else, because it is
+   the first thing a reader meets. Held to the kit for the same reason the atlas
+   is: the moment a second page grew its own palette, the kit stopped being one. */
+/* Item 6's imitation, asserted gone. A deleted feature grows back the moment
+   somebody "restores" a fallback that looks helpful, and edge-turning looked
+   extremely helpful -- it was a second control scheme that ran only in the
+   mode where the first one had failed, which is exactly why nobody noticed it
+   was lying about the page's state. Source assertions, so they cost nothing
+   and run in `npm test` rather than needing a browser. */
+section("MOUSE CAPTURE -- the imitation stays deleted");
+{
+  const proto = readFileSync(new URL("../app/babel-phase1.html", import.meta.url), "utf8");
+
+  ok("no edge-turning constants survive",
+     !/EDGE_M|EDGE_R/.test(proto), "EDGE_M / EDGE_R");
+
+  /* The tell that matters: the cursor may be hidden only where the lock is
+     actually held. `blind` set anywhere but showMode() is the imitation. */
+  const blinds = [...proto.matchAll(/classList\.(?:add|toggle)\("blind"[^)]*\)/g)].map(m => m[0]);
+  ok("the cursor is hidden in exactly one place, and it is conditional",
+     blinds.length === 1 && /toggle\("blind", lockOK\)/.test(blinds[0]),
+     blinds.join(" | ") || "nowhere");
+
+  ok("and the page publishes which mode it is in, for a gate to read",
+     /window\.__mouse\s*=/.test(proto), "window.__mouse");
+
+  ok("pointer lock is still actually requested",
+     /requestPointerLock/.test(proto), "requestPointerLock");
+}
+
+/* `npx github:davidreyburn/library-of-babel <command>` is the route an agent
+   takes when it was handed a link and has no checkout, and it is the one route
+   nothing else here exercises: the test suite always runs from a checkout, so a
+   bin that pointed at a moved file would fail only for the people least able to
+   diagnose it. These are the three things npm needs to be true. */
+section("THE npx ROUTE -- the one an agent with no checkout takes");
+{
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const bins = Object.entries(pkg.bin ?? {});
+
+  ok("package.json declares exactly one bin", bins.length === 1,
+     bins.map(([n, t]) => `${n} -> ${t}`).join(", ") || "none");
+
+  if (bins.length === 1){
+    const [name, target] = bins[0];
+    /* `babel` is the JavaScript compiler. A reader who types it expecting this
+       gets that, so the name is deliberately the long one. */
+    ok("and it is not named `babel`, which is someone else's command",
+       name !== "babel", name);
+
+    const path = new URL("../" + target, import.meta.url);
+    ok("and the file it points at exists", existsSync(path), target);
+
+    if (existsSync(path)){
+      /* Without this npm installs a bin the shell cannot run. */
+      const first = readFileSync(path, "utf8").split("\n")[0];
+      ok("and that file starts with a shebang", first.startsWith("#!"), first);
+    }
+  }
+
+  /* `files` decides what an npm tarball carries. core/ and tools/ are what the
+     CLI needs to run at all. */
+  const files = pkg.files ?? [];
+  ok("and the package ships the core and the CLI",
+     ["core/", "tools/"].every(d => files.includes(d)),
+     files.join(", ") || "no files field");
+}
+
+section("THE LANDING PAGE -- every link it makes must resolve");
+{
+  const idx = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+  ok("it links the kit rather than copying it",
+     idx.includes('href="core/ui-kit.css"'), "core/ui-kit.css");
+
+  const kit = readFileSync(new URL("./ui-kit.css", import.meta.url), "utf8");
+  const tokens = [...kit.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map(m => m[1]);
+  const style = (idx.match(/<style>([\s\S]*?)<\/style>/) ?? ["", ""])[1];
+  const redeclared = tokens.filter(t => new RegExp("^\\s*" + t + "\\s*:", "m").test(style));
+  ok("and does not redeclare a token the kit already names",
+     redeclared.length === 0, redeclared.join(", ") || "none");
+
+  /* Every local href, resolved against the repository root -- which is what a
+     static host serves, so a path that resolves here resolves there. */
+  const hrefs = [...idx.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1])
+                  .filter(h => !/^(https?:|#|mailto:|data:)/.test(h));
+  const missing = hrefs.filter(h => !existsSync(new URL("../" + h, import.meta.url)));
+  ok("and every local link points at a file that exists",
+     missing.length === 0, missing.join(", ") || `${hrefs.length} links, all resolve`);
+
+  /* The pages it exists to send people to. If one is renamed, this fails here
+     rather than on the public site. */
+  for (const must of ["app/babel-phase1.html", "app/babel-atlas.html",
+                      "core/conformance.html", "docs/conformance-report.html"])
+    ok(`it offers ${must}`, hrefs.includes(must), must);
+
+  ok("and .nojekyll exists, or half of this is never published",
+     existsSync(new URL("../.nojekyll", import.meta.url)),
+     "GitHub Pages skips dot-prefixed paths without it");
+}
+
 section("THE ATLAS -- held to the kit, like everything else");
 {
   const atlas = readFileSync(new URL("../app/babel-atlas.html", import.meta.url), "utf8");
@@ -1202,20 +1287,20 @@ section("THE ATLAS -- held to the kit, like everything else");
      redeclared.length ? "redeclared: " + redeclared.join(", ")
                        : tokens.length + " tokens, all from the kit");
 
-  /* the model's own colours are named in its :root and spelled nowhere else --
+  /* the model's own colors are named in its :root and spelled nowhere else --
      the same rule as the chrome, applied to the thing being rendered */
   const css  = (atlas.match(/<style>([\s\S]*?)<\/style>/) ?? ["", ""])[1];
   const root = (css.match(/:root\{[\s\S]*?\n\s*\}/) ?? [""])[0];
   const strays = [...css.replace(root, "").matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map(m => m[0]);
   const named  = [...root.matchAll(/--cell-[a-z]+|--model-[a-z]+/g)].length;
-  ok("the model names its colours and spells them once",
+  ok("the model names its colors and spells them once",
      strays.length === 0 && named > 0,
-     strays.length ? "spelled: " + strays.join(", ") : named + " model colours named");
+     strays.length ? "spelled: " + strays.join(", ") : named + " model colors named");
 
-  /* and no colour reaches the shader except through a named custom property */
+  /* and no color reaches the shader except through a named custom property */
   const script = (atlas.match(/<script type="module">([\s\S]*)<\/script>/) ?? ["", ""])[1];
   const jsHex = [...script.matchAll(/["'`]#[0-9a-fA-F]{3,8}["'`]/g)].map(m => m[0]);
-  ok("no colour is spelled in the atlas's script either",
+  ok("no color is spelled in the atlas's script either",
      jsHex.length === 0, jsHex.length ? jsHex.join(", ") : "read from the stylesheet");
 
   /* every key it handles is documented, exactly as the prototype's is */
@@ -1251,6 +1336,35 @@ section("THE ATLAS -- held to the kit, like everything else");
      (script.match(/const ATLAS_VERSION = "([\d.]+)"/) ?? [])[1] ?? "missing");
   ok("and shows both in the legend",
      /CORE_VERSION \+ [^\n]*ATLAS_VERSION/.test(script), "core X · atlas Y");
+
+  /* The vertex buffer is described by three numbers that must agree and are
+     written three places: the arity of tri()'s push, STRIDE, and the divisor
+     that turns floats into a vertex count. The divisor said 8 while the other
+     two said 9, so every draw call overran the buffer by 12.5%. Nothing caught
+     it: it is not a syntax error, not a link error, and the backend decides
+     whether it is even an error at all -- D3D11 substitutes zeroes and draws,
+     Metal rejects the call and draws nothing. A page can therefore be correct
+     on the machine that wrote it and blank on the next one, which is the whole
+     reason this is arithmetic in Node rather than an eye on a canvas. */
+  const stride  = +(script.match(/const STRIDE = (\d+);/) ?? [])[1];
+  const divisor = +(script.match(/const nVerts = verts\.length \/ (\d+);/) ?? [])[1];
+  const pushArity = ((script.match(/V\.push\(([^)]*)\);/) ?? ["", ""])[1]
+                      .split(",").filter(s => s.trim()).length);
+  ok("the atlas's vertex count, stride and push arity agree",
+     stride > 0 && divisor > 0 && pushArity > 0 &&
+     divisor === pushArity && stride === pushArity * 4,
+     `${pushArity} floats pushed · divisor ${divisor} · stride ${stride}B`);
+
+  /* and every attribute has to land inside that stride, or the last one reads
+     off the end of the last vertex -- the same overrun by a different route */
+  const table = (script.match(/for \(const \[loc, size, off\] of \[([\s\S]*?)\]\)\{/) ?? ["", ""])[1];
+  const attrs = [...table.matchAll(/\[(\d+), (\d+), (\d+)\]/g)]
+    .map(m => ({ size: +m[2], off: +m[3] }));
+  const overrun = attrs.filter(a => a.off + a.size * 4 > stride);
+  ok("and every attribute lies inside it",
+     attrs.length > 0 && overrun.length === 0,
+     overrun.length ? `past the stride: ${overrun.map(a => a.off).join(", ")}`
+                    : `${attrs.length} attributes, all within ${stride}B`);
 
   /* it must read the lattice, not reimplement it */
   ok("the atlas imports core rather than carrying a copy",
@@ -1333,7 +1447,7 @@ section("BUDGETS -- the shader's shape, which is what link time tracks");
  *              nowhere -- [ ] Home End -- because help was hand-written
  *              prose. Help is now rendered from BINDINGS, and this fails
  *              if a key is handled but not listed.
- *   TOKENS     the chrome may not use a literal colour. Every one is named
+ *   TOKENS     the chrome may not use a literal color. Every one is named
  *              in :root, so changing the palette is one edit and not a
  *              search. This is what stopped crimson meaning three things.
  */
@@ -1377,20 +1491,20 @@ section("UI KIT -- the standards, as rules");
      html.includes('id="a-core"') && html.includes('id="a-rend"'),
      "core and renderer, from the constants");
 
-  /* the chrome's CSS may name colours but not spell them */
+  /* the chrome's CSS may name colors but not spell them */
   const css = (html.match(/<style>([\s\S]*?)<\/style>/) ?? ["", ""])[1];
   const root = (css.match(/:root\{[\s\S]*?\}/) ?? [""])[0];
   const rest = css.replace(root, "");
   const literals = [...rest.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map(m => m[0]);
-  ok("chrome CSS spells no colour it has not named",
+  ok("chrome CSS spells no color it has not named",
      literals.length === 0,
      literals.length ? literals.slice(0, 6).join(" ") + (literals.length > 6 ? " ..." : "")
                      : root.split("--").length - 1 + " tokens, 0 literals");
 
-  /* crimson is the artefact; attention is its own token */
+  /* crimson is the artifact; attention is its own token */
   ok("crimson and alert are separate tokens",
      /--crimson:/.test(root) && /--alert:/.test(root),
-     "an artefact and an alert must not share a colour");
+     "an artifact and an alert must not share a color");
 
   /* the panels the reader asked to open with, and only those */
   const open = [...html.matchAll(/<div id="(addr|perf|help)"[^>]*>/g)]

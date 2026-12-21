@@ -6,18 +6,27 @@ This is the only document that schedules work. The specification says what the
 Library is ([`spec/technical-specification.md`](spec/technical-specification.md));
 the bug log says how each defect was found ([`docs/BUG-LOG.md`](docs/BUG-LOG.md));
 the case study says how the whole thing was made ([`docs/CASE-STUDY.md`](docs/CASE-STUDY.md)).
-The roadmap as it stood at 0.6.0, with every closed item's measurements, is kept
-whole in [`docs/ROADMAP-HISTORY.md`](docs/ROADMAP-HISTORY.md).
+The roadmap as it stood on `main` at v0.6.1, with every closed item's measurements
+and the release items R1–R5, is kept whole in [`docs/ROADMAP-HISTORY.md`](docs/ROADMAP-HISTORY.md).
 
-Revised 19 December 2026, after a full review. Core is at **0.8.0**.
+Revised 21 December 2026, after a full review and a merge. Core is at **0.8.0**.
+
+**The review ran on a checkout seventeen commits behind `main`**, and found
+that out only when its pull request would not merge. `main` had meanwhile
+closed the release items, fixed the atlas on Metal, put a second GPU backend
+behind the page gate, and — independently — made two of the same fixes the
+review made (the three-slot shelving loop and the volume-hash extraction).
+Where they overlapped the merge kept `main`'s version. The bug log's "Found
+by a full review" header says how the numbering was reconciled.
 
 ---
 
 ## Where it stands
 
-Green: **184 core assertions, 100 gates**, and the two browser gates — **875 GPU
-integers** over 131,250 volume keys, and **23 page checks** — which now run from
-a command line (`npm run test:browser`).
+Green: **201 core assertions, 100 gates**, and the two browser gates — **704 GPU
+integers**, and **38 page checks** — which now run from a command line
+(`npm run test:browser`). All 361 saved excursions rescore to their stored
+results against the merged core.
 
 **The review changed three things about how this project knows what it knows.**
 
@@ -42,7 +51,7 @@ a command line (`npm run test:browser`).
 
 ## Closed in this revision
 
-Each has an entry in the bug log (§21–§25) with the measurement.
+Each has an entry in the bug log (§28–§32) with the measurement.
 
 - **A stair's direction was wrong at half of all stair doorways.** `exitsFrom`
   reported the flight's own rise, not what happens to someone entering by that
@@ -64,16 +73,18 @@ Each has an entry in the bug log (§21–§25) with the measurement.
   `cellType === STUDY`, which has been impossible since reading rooms came off
   their columns, and passed over zero rooms. Both now assert their own sample
   size. The vectors file had the same hole (`studyAnchor` always −1).
-- **Item 7, the last hand-written mirror.** `volumeKey` is one definition,
-  ported in `babel-glsl.mjs`, called by `mapAt`, and compared key for key on
-  the GPU. Pixel-identical on six views; a one-digit mutation fails 369 lanes.
+- **Item 7, the last hand-written mirror — closed twice, and `main`'s is the
+  one that ships.** The volume hash is generated from `babel-glsl.mjs` and
+  checked slot by slot on the GPU, including the two slots nearest the empty
+  threshold (bug log §24). The review's own extraction was dropped in the merge.
 - **Item 4, the rippled spines — found, and it was not the step.** The shelving
   field measured only to the slot a sample stood in. Volumes stand at different
   depths, so beside a shallow one the nearest surface is the side of its
   neighbour, the field over-reported, and the march stepped through. Three
   slots make it exact. **This also retracts P3's conclusion** that the field
   "did not need the work": at step 1.00 a third of a shelf was mottled on the
-  second GPU. The fix keeps the full step.
+  second GPU. The fix keeps the full step. `main` had reached the same cause
+  and the same fix three months earlier (bug log §22); its loop ships.
 - **The model policy could not run against a current model.** It forced
   `tool_choice: any`, which current models reject, and its cache breakpoint sat
   on a brief too short to cache, so nothing was cached.
@@ -95,7 +106,9 @@ Each has an entry in the bug log (§21–§25) with the measurement.
   cited only once it is shelved and another has been opened. `chatPolicy`
   runs the same brief and tools against any OpenAI-style server with plain
   `fetch` — `run-model.mjs --base-url … --model …` — so the harness no longer
-  needs an SDK, a key or money to be exercised.
+  needs an SDK, a key or money to be exercised. `main`'s `--local`
+  (`policy-local.mjs`) is the same idea with a default endpoint, and records a
+  reader that runs out of context as a finding; both are kept.
 - **A goal that is counted, and the search task.** `goal` (`{claims, volumes}`
   or `{claims, find}`) is told to the reader, recorded in the transcript and
   scored as `task`, on true claims only. `--find the --need 2` asks for places
@@ -112,11 +125,11 @@ follow from reading the code (1c). Neither could be measured where they were
 made. The three-slot loop is also the first change in a while that *adds* work
 to `mapAt`, which the last roadmap said needs a number.
 
-What is known, from the second GPU only: about **+10% of a frame facing
-shelves** (4.37 ms against 3.97 at 427×271, three runs each, full-buffer read
-after every frame), within noise elsewhere.
+What is known, from the second GPU only: **+4.6% on the long sightline and
++11–14% on two short ones** at 1280×773 (bug log §22), and about +10% facing
+shelves at 427×271 as the review measured its own version of the loop.
 
-**Lever:** on the Windows machine, `?fresh=1` against `?fresh=2&ablate=oneslot`,
+**Lever:** on the Windows machine, `?fresh=1` against `?fresh=2&ablate=book1`,
 both cold; and the same pair for frame time at a pinned canvas.
 **Done when:** the cold link is no worse than it was, or the neighbour test is
 reshaped until it is. If the frame cost is unwelcome, the cull already skips
@@ -149,7 +162,7 @@ The size ordering holds on every column: the 122B's only errors are
 coordinates; the 35B adds misreadings toward the answer; the 4B invents.
 
 One caveat on that table: route 29 began in a sealed shaft, where nothing
-can be done, so each model had 11 possible excursions, not 12 (BUG-LOG §27;
+can be done, so each model had 11 possible excursions, not 12 (BUG-LOG §34;
 `startPoint` now skips such cells). Of the occurrences printed on pages each
 model turned, it truly cited 13 of 17 (122B), 10 of 16 (35B) and 0 of 26
 (4B) — `score` now reports this as `task.present` and `task.missed`.
@@ -255,6 +268,11 @@ Claude tiers — it is the only item that tells us something the
 Library itself does not. **1f rides with 5**, in one version bump. 1d and 2
 are measurements with an instrument now, and each needs motion or range the
 quick passes did not cover.
+
+**Left over from the merge, small:** `docs/conformance-report.html` and its
+screenshot were captured on `main` at core 0.6.0 and say so; they want
+recapturing at 0.8.0 before the next tag. The tags `v0.6.0` and `v0.6.1` are on
+`main`'s side of the merge; nothing after them is tagged.
 
 *Every defect here has an entry in [`docs/BUG-LOG.md`](docs/BUG-LOG.md) with
 what has been ruled out. Start there, or the first two theories will be ones

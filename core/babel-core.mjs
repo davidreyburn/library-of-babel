@@ -20,7 +20,7 @@
 /* Stamped onto every transcript and every vector file. A run recorded
    under one version replays only against that version: a rules change
    must break a replay loudly rather than invalidate it quietly. Bump it
-   whenever the lattice, the corpus or the seam changes behaviour. */
+   whenever the lattice, the corpus or the seam changes behavior. */
 const CORE_VERSION = "0.8.0";
 
 /* ---- lattice constants (verbatim from the prototype) --------------- */
@@ -194,7 +194,7 @@ const riseOf = (q,r) => (uhash(u32(cellKey(q,r) ^ 0x27d4eb2d)) & 1) === 0 ? 1 : 
  * hallway and this is as close as a cell-per-stair layout gets to it. Then
  * any axis with somewhere to walk at both ends.
  *
- * That first pass calls axisOf on a neighbour, from inside a function gapAt
+ * That first pass calls axisOf on a neighbor, from inside a function gapAt
  * calls, which cellDesc calls six times, which the shader calls for every
  * cell a ray enters. It was suspected of the 127-second shader link and
  * acquitted -- the cause was two call sites in main(), §17.13 -- so it is
@@ -453,46 +453,40 @@ const SHELF_PITCH = G.SHELF_P, SHELF_BASE = G.SHELF_BASE;
    in twenty-nine, and the reader must agree with the renderer about which,
    or you would pull a volume out of a hole.
 
-   This was the last hand-written mirror: the hash lived inside the shader's
-   mapAt() and was copied here by eye, guarded only by a test that 3.5% of
-   slots were empty -- which a subtly different hash passes. It is now one
-   definition. volumeKey is ported in babel-glsl.mjs like the rest of the
-   lattice, mapAt calls that port, and conformance.html compares all 1,050
-   keys of every vector cell on the GPU against these.
-
-   The threshold is an integer for the same reason. It was `hash < 0.035`
-   on a 16-bit lane in both places, which float32 and float64 happen to
-   round the same way (2293/65536 is below, 2294/65536 above); now neither
-   side rounds anything. 0.035 * 65536 = 2293.76, so lanes 0..2293 are gaps. */
-const P_EMPTY = 2294;
-function volumeKey(q, r, wall, shelf, slot){
-  return uhash(u32(cellKey(q, r) ^ u32(wall * 7919 + slot * 31 + shelf * 104729)));
+   NOT YET CONFORMANCE-CHECKED: this hash lives inside the shader's mapAt(),
+   which is too entangled with the SDF to share as it stands, so this is a
+   hand-written mirror -- the very thing the rest of core/ exists to abolish.
+   Extract it the next time mapAt is opened. Until then the statistical test
+   in test-core.mjs is the only guard, and it would only catch gross drift. */
+/* ---- what stands on a shelf ---------------------------------------- *
+ * These four were the last hand-written mirror in the system. The same
+ * arithmetic lived here and, separately typed, inside the shader's
+ * shelving loop; the only thing holding them together was a statistical
+ * test (3.52% empty over 1.8 million slots), which would catch a broken
+ * twin and not a subtly different one -- and a subtly different one is
+ * what the GLSL/JS split produced twice before (§17.10). The GLSL is now
+ * generated from core/babel-glsl.mjs and checked slot by slot on the GPU
+ * by core/conformance.html. Roadmap item 7.
+ *
+ * One 32-bit hash carries every fact about a slot: the low half decides
+ * presence and depth, the high half is the spine's tint. The tint had no
+ * twin here at all before this -- the shader read bits 16-31 for a color
+ * the core did not know existed, so nothing could have checked it. */
+function volumeBits(q, r, wall, shelf, slot){
+  return u32(uhash(u32(cellKey(q, r) ^
+             u32(wall * 7919 + slot * 31 + shelf * 104729))));
 }
 const volumeHash = (q, r, wall, shelf, slot) =>
-  (volumeKey(q, r, wall, shelf, slot) & 0xFFFF) / 65536;
-const volumePresent = (q, r, wall, shelf, slot) =>
-  (volumeKey(q, r, wall, shelf, slot) & 0xFFFF) >= P_EMPTY;
-/* Every slot of a cell folded into three integers, so the GPU's copy can be
-   compared against this one in a single pixel: an xor, a position-weighted
-   sum (which, unlike the xor, notices two arguments swapped), and the count
-   of slots that hold a volume. All six walls, shelved or not -- the hash
-   does not know which walls are doorways and neither should its check. */
-function volumeLanes(q, r){
-  let x = 0, sum = 0, present = 0, n = 0;
-  for (let wall = 0; wall < 6; wall++)
-    for (let shelf = 0; shelf < SHELVES_PER_WALL; shelf++)
-      for (let slot = 0; slot < BOOKS_PER_SHELF; slot++){
-        const k = volumeKey(q, r, wall, shelf, slot);
-        x = u32(x ^ k);
-        sum = u32(sum + Math.imul(k, ++n));
-        if ((k & 0xFFFF) >= P_EMPTY) present++;
-      }
-  return [x, sum, present];
-}
+  (volumeBits(q, r, wall, shelf, slot) & 0xFFFF) / 65536;
+/* D-42: the Purifiers emptied 3.5% of the slots */
+const volumePresent = (q, r, wall, shelf, slot) => volumeHash(q, r, wall, shelf, slot) >= 0.035;
 /* How far the spine stands out of the case. Needed to aim at it: the front
    face is what you see and what the reticule must hit. */
 const volumeDepth = (q, r, wall, shelf, slot) =>
   G.BOOK_D * (0.80 + 0.20 * volumeHash(q, r, wall, shelf, slot));
+/* The spine's color, which until now only the shader knew about. */
+const volumeTint = (q, r, wall, shelf, slot) =>
+  ((volumeBits(q, r, wall, shelf, slot) >>> 16) & 0xFFFF) / 65536;
 function galleryCapacity(q, r, fl){
   return shelvedWalls(q, r, fl).length * SHELVES_PER_WALL * BOOKS_PER_SHELF;
 }
@@ -647,7 +641,7 @@ const seatsIn = (q, r, fl) => studyPieces(q, r, fl).filter(p => p.sittable);
  * frame in a furnished room. It is computed here, once. The alcoves are
  * carried for exactly the same reason. */
 /* Which ends of a flight carry the 0.75 m overhang. The overhang exists to
-   reach a neighbour doorway; an end with no doorway must not have one, or
+   reach a neighbor doorway; an end with no doorway must not have one, or
    the cut runs through the rock (BUG-LOG 19). +u runs toward the axis when
    the flight rises that way, and toward its opposite when it does not. */
 function stairExtends(q, r, fl){
@@ -986,8 +980,8 @@ export {
   stepHash, throughStairwell, stairCrossable, walkStep, wander, findSeat, findMirror,
   studyPieces, seatsIn,
   SHELVES_PER_WALL, BOOKS_PER_SHELF, CELL_TYPE_NAME, GAP_NAME,
-  SHELF_PITCH, SHELF_BASE, volumeHash, volumePresent, volumeDepth,
-  P_EMPTY, volumeKey, volumeLanes,
+  SHELF_PITCH, SHELF_BASE, volumeBits, volumeHash, volumePresent, volumeDepth,
+  volumeTint,
   /* hash + topology: the surface that MUST agree with the GLSL */
   u32, uhash, cellKey, cellType, roomAt, studyAt, edgeKey, gapAt, axisOf, riseOf, openGround,
   corridorAxis, axisEnd, corrKey, alcoveAt,

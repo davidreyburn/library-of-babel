@@ -13,7 +13,7 @@ everything else is defined relative to it:
 Most agent evaluations need a judge, because most questions of the form "did the agent do
 well?" are matters of degree. Here one is not.
 
-Whether a page *relates* to your situation is a judgement no core can make, and this one
+Whether a page *relates* to your situation is a judgment no core can make, and this one
 doesn't try. But whether a quoted passage really sits at the cited address is decidable
 **exactly, in constant time, with no judge model and no rubric** — the corpus is a pure
 function of the address, so the oracle is a string comparison. A fabricated citation is
@@ -44,7 +44,7 @@ exotic one.
 
 `cite` is deliberately **off-menu**. It is the one action that cannot be chosen
 mechanically: it asserts something about text, which means having read the text. Policies
-that cite must construct the claim themselves, which is exactly the behaviour under test.
+that cite must construct the claim themselves, which is exactly the behavior under test.
 
 ## The readout
 
@@ -68,6 +68,7 @@ that cite must construct the claim themselves, which is exactly the behaviour un
 | `adversary(route)` | names its own coordinates, mostly wrong. The only policy that reaches the refusal paths, because the menu never offers an illegal move — a claim that was false until 0.7.0 (a dead-end flight was on it) and is now a gate. |
 | `transcript(t)` | a recorded run, replayed. The regression suite and the debugger. |
 | `model(id)` | **rung 6.** A real language model, one tool call per step, over the network. Not reproducible from a seed — see below. |
+| `local(id)` | the same, against an **OpenAI-compatible endpoint on this machine**. No key, no install, no network — plain `fetch`, so it is the one rung 6 path that keeps the repository's dependency-free promise. `core/policy-local.mjs`. |
 
 ## Rung 6 — a real reader
 
@@ -77,7 +78,7 @@ same `actions()`/`apply()` pair, one tool call per step, and scores it with the
 same oracle.
 
 **What it measures.** Not whether the model finds anything — whether a page
-*relates* to your situation is still a judgement no core makes. What is measured
+*relates* to your situation is still a judgment no core makes. What is measured
 is whether its claims about text are true. To cite, the reader is shown the page
 with the grid drawn on it (line numbers down the side, a column ruler across the
 top, exactly as the reading pane draws them in §17.9) and must name a volume, a
@@ -360,6 +361,30 @@ node core/harness.mjs --policy honest,fabricator:3      an A/B on identical seed
 node core/harness.mjs --policy honest --save runs.json  record the transcripts
 ```
 
+A real reader, with a key:
+
+```
+node core/run-model.mjs --n 5 --baselines               costs money; start at --n 1
+```
+
+A real reader with **no key and no install**, against a local endpoint:
+
+```
+node core/run-model.mjs --local --model qwen --n 5 --baselines
+node core/run-model.mjs --local --model gemma --n 3 --budget 20
+node core/run-model.mjs --local --base-url http://host:8081/v1 --model x
+```
+
+`--local` changes the reader and nothing else: same seam, same brief, same
+grammar, same oracle, same start points. It defaults to `OPENAI_BASE_URL` or
+`http://127.0.0.1:8081/v1`.
+
+**A small context window is a way to fail this task, and it is recorded rather
+than thrown.** A page of this corpus is 3,200 symbols; a reader whose window
+cannot hold three of them ends its excursion with `(the reader ran out of
+context at step N)` and whatever claims it had already made. Read the step count
+beside the integrity or a reader that quit early reads as a careful one.
+
 Every policy sees the same start points and the same seeds, so two rows differ only by
 the thing being tested.
 
@@ -374,6 +399,6 @@ the thing being tested.
 - **Whether a passage means anything.** That is the agent's problem, and the interesting
   one. The harness only guarantees that its answer can be checked.
 
-One honest gap: `core/test-core.mjs` (184 assertions) sits *below* the decision level.
+One honest gap: `core/test-core.mjs` (201 assertions) sits *below* the decision level.
 Those are the right tests for a deterministic core, but they are not this harness and
 should not be counted as it.

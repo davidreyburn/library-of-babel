@@ -3,13 +3,13 @@
 <link rel="stylesheet" href="../core/ui-kit.css">
 <style>
   /* The model's own palette. These are not chrome: they are the substrate
-     colours the shader multiplies its tone ramp against, the way the
+     colors the shader multiplies its tone ramp against, the way the
      prototype's GLSL owns C_INK. Amber throughout, separated by value
      rather than by hue, because the dither only has six steps to spend and
-     two colours a step apart are two colours nobody can tell apart.
+     two colors a step apart are two colors nobody can tell apart.
 
      --alert is NOT reused here. It means attention in the kit, and a room
-     type that is always that colour would mean nothing is. */
+     type that is always that color would mean nothing is. */
   :root{
     --cell-gallery:#C8913C;   /* the common case, and the mid tone         */
     --cell-study:#E8C87A;     /* a reading room: the brightest thing here  */
@@ -24,7 +24,7 @@
   body{margin:0;background:var(--ink);color:var(--pale);
        font-family:var(--mono);overflow:hidden;}
   /* The buffer is an integer fraction of the canvas and upscaled by nearest
-     neighbour, so the dither pattern lands on whole pixels -- the same
+     neighbor, so the dither pattern lands on whole pixels -- the same
      reason, and the same trick, as the prototype. */
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;
       image-rendering:pixelated;}
@@ -114,7 +114,7 @@ import { CORE_VERSION, G, DIRS, DIRW, TYPE, GAP, GAP_NAME, CELL_TYPE_NAME,
 
 /* A day old, and it says so. The atlas moves on its own line from the
    renderer: they draw the same Library and share nothing else. */
-const ATLAS_VERSION = "0.3.0";
+const ATLAS_VERSION = "0.3.2";
 
 /* Anything thrown after this line is kept rather than lost to the console.
    A page can be badly broken and still look like it is running: a
@@ -168,7 +168,7 @@ const KINDS = [
 const DOOR = 5;                                   // not a cell type: what joins them
 
 /* ---- which rooms you can actually walk to --------------------------- *
- * The walk graph from the centre, breadth-first through doorways and up
+ * The walk graph from the center, breadth-first through doorways and up
  * flights, exactly as the agent walks it -- so a room this marks as lost is
  * one core/ agrees is lost, not one the renderer merely failed to join.
  *
@@ -176,7 +176,7 @@ const DOOR = 5;                                   // not a cell type: what joins
  * flight as an EDGE, not a place, so a stairwell cell never appears as a
  * graph node and would be reported lost every time. A shaft is not somewhere
  * anyone can be at all. */
-/* Bounded to the neighbourhood, and that bound is the honest part.
+/* Bounded to the neighborhood, and that bound is the honest part.
  *
  * core's walkGraph explores the Library outward with no notion of this
  * cluster, so a cap of 30,000 was spent on cells far outside it and came back
@@ -188,7 +188,7 @@ const DOOR = 5;                                   // not a cell type: what joins
  * storey wider than what is drawn. Rooms are allowed to route out and back
  * through that margin. A route that needs to go further than the margin to
  * come back is not one anybody would call reachable from here anyway, and
- * the panel says "within this neighbourhood" rather than pretending to know
+ * the panel says "within this neighborhood" rather than pretending to know
  * about the whole Library. */
 const REACH_R = RADIUS + 2, REACH_F = FLOORS + 1;
 const nearby = (q, r, fl) =>
@@ -328,7 +328,14 @@ for (let r = CR - RADIUS; r <= CR + RADIUS; r++){
   }
 }
 const verts = new Float32Array(V);
-const nVerts = verts.length / 8;
+/* Nine floats a vertex, which is STRIDE/4 below and the arity of tri()'s push.
+   The mark for an unreachable room made it nine and this line stayed at eight,
+   so every draw asked for 12.5% more vertices than the buffer holds. D3D11
+   reads the overrun back as zeroes and draws anyway; Metal rejects the call.
+   The page was whole on Windows and black on a Mac for four days, and no
+   assertion could see it. Three numbers, one fact: a test now holds them
+   together rather than trusting anyone to change all three at once. */
+const nVerts = verts.length / 9;
 
 /* ---- program -------------------------------------------------------- */
 const VS = `#version 300 es
@@ -353,9 +360,9 @@ precision highp float;
 in vec3 vN; in float vKind; in float vFloor; in float vDepth;
 in float vLost; in vec2 vWorld;
 uniform vec3  uTint[6];
-uniform vec3  uLost;         // the colour of a room with no way to it
+uniform vec3  uLost;         // the color of a room with no way to it
 uniform float uMarkLost;     // 1 while the mark is on
-uniform vec2  uPick;         // the selected cell's centre, in world
+uniform vec2  uPick;         // the selected cell's center, in world
 uniform float uPicked;       // 1 while something is selected
 uniform float uShow[6];      // 1 shown, 0 hidden, 0.22 pushed back
 uniform vec2  uSlice;        // the storeys still standing
@@ -568,7 +575,7 @@ const BINDINGS = [
     ["Shift 1 – 6", "That kind alone"],
     ["[ ]", "Down or up a floor"],
     ["H J", "One more or one fewer layer"],
-    ["U", "Mark rooms with no route from the centre"],
+    ["U", "Mark rooms with no route from the center"],
     ["Click", "Read a cell"],
     ["Esc", "Put the cell down"],
     ["\\", "One storey, or all of them"] ] },
@@ -602,7 +609,7 @@ function lostSaid(){
   return lost === 0
     ? "Every room on show can be walked to from " + CQ + "," + CR + "."
     : lost + " of " + rooms + " rooms on show have no route from " + CQ + "," + CR +
-      " within this neighbourhood.";
+      " within this neighborhood.";
 }
 const GRAINS = ["ordered", "noise", "fine", "smooth"];
 function renderStats(ms){
@@ -712,7 +719,7 @@ function renderCell(){
   }
   const lost = lostAt(q, r, fl);
   if (lost) h += '<div class="note lost">No route here from ' + CQ + ',' + CR +
-                 ' on floor 0, within this neighbourhood.</div>';
+                 ' on floor 0, within this neighborhood.</div>';
   h += '<div class="uri">babel://walk/00001594/floor/' + fl + '/cell/' + q + ',' + r + '</div>';
   el.cell.innerHTML = h;
   el.cell.hidden = false;
@@ -721,8 +728,26 @@ function renderCell(){
 /* A handle on the tool itself. Picking is arithmetic that can be wrong in
    ways a screenshot cannot show -- a ray a few degrees off still lands on
    SOMETHING -- so it is measurable from the console rather than inspected
-   by eye. Same reason the prototype publishes __linkMs. */
-window.__atlas = { pickAt, solidAt, slice, st, lostAt, REACH };
+   by eye. Same reason the prototype publishes __linkMs.
+
+   `gl` and `frame` are here for pagecheck, which reads getError() off the
+   one after driving the other. This page is where 21 happened: the draw was
+   rejected on Metal and accepted on D3D11, and the only difference visible
+   from outside was that the canvas was empty. Nothing outside this file
+   could reach the error queue at all, so the gate could not ask.
+
+   It is worth being exact about what asking buys, because bug log 21a
+   measured it: on a driver that accepts the over-read the queue is empty AND
+   the canvas looks correct, so this handle catches 21 on Metal and on
+   nothing else. It is the second backend that catches 21, not the export.
+   The export is what lets the second backend say so.
+
+   `frame` has to be exposed as well as `gl`, or the gate is vacuous: the
+   draw runs under rAF, the handle below is published before the first one,
+   and an error queue read before any drawArrays is empty on every backend
+   there is. Driving the frame is what makes the read mean something --
+   the same reason the prototype publishes its own. */
+window.__atlas = { pickAt, solidAt, slice, st, lostAt, REACH, gl, frame };
 
 /* ---- input ---------------------------------------------------------- */
 let drag = null;

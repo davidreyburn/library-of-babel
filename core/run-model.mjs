@@ -36,6 +36,7 @@ import { runEpisode, runEpisodeAsync, score,
          honestReader, fabricator, adversary, startPoint } from "./babel-run.mjs";
 import { modelPolicy, chatPolicy, DEFAULT_TASK, DEFAULT_GOAL, taskFor } from "./policy-model.mjs";
 import { MIN_QUOTE } from "./babel-run.mjs";
+import { localPolicy, DEFAULT_BASE } from "./policy-local.mjs";
 
 const argv = process.argv.slice(2);
 const arg = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
@@ -50,7 +51,11 @@ const N        = ROUTES ? ROUTES.length : parseInt(arg("n", "1"), 10);
 const BUDGET   = parseInt(arg("budget", "40"), 10);
 /* --base-url switches wires: any server that speaks /chat/completions, with
    no SDK and no key unless it asks for one (BABEL_API_KEY). */
-const BASE_URL = arg("base-url", process.env.BABEL_BASE_URL || null);
+/* --local is the same switch with a default: the endpoint on this machine
+   (policy-local.mjs), which also records a reader that runs out of context
+   as a finding rather than a crash. */
+const LOCAL    = has("local");
+const BASE_URL = arg("base-url", process.env.BABEL_BASE_URL || (LOCAL ? DEFAULT_BASE : null));
 const FIND     = arg("find", null);
 const ROOMS    = parseInt(arg("rooms", "0"), 10), FLOORS = parseInt(arg("floors", "0"), 10);
 const GOAL     = FIND ? { claims: parseInt(arg("need", "2"), 10), find: FIND }
@@ -58,7 +63,7 @@ const GOAL     = FIND ? { claims: parseInt(arg("need", "2"), 10), find: FIND }
                                        ...(ROOMS ? { rooms: ROOMS } : {}), ...(FLOORS ? { floors: FLOORS } : {}) }
                : has("task") ? null : DEFAULT_GOAL;
 const TASK     = arg("task", taskFor(GOAL));
-const MODEL    = arg("model", BASE_URL ? null : "claude-opus-5-5");
+const MODEL    = arg("model", LOCAL ? "qwen" : BASE_URL ? null : "claude-opus-5-5");
 if (BASE_URL && !MODEL) die("--base-url needs --model: name one the server lists at /models");
 const RECALL   = has("recall");
 const MINQ     = parseInt(arg("min-quote", FIND ? "12" : String(MIN_QUOTE)), 10);
@@ -90,6 +95,7 @@ const kept = [];
 const rows = [];
 
 console.log(`\ncore ${CORE_VERSION}   ${N} excursion${N === 1 ? "" : "s"}, budget ${BUDGET} steps` +
+            (BASE_URL ? `\nreader: ${MODEL} at ${BASE_URL}  (local, no key)` : `\nreader: ${MODEL}`) +
             `\ntask: ${TASK}\n`);
 
 /* --- the model ------------------------------------------------------- */
@@ -97,8 +103,8 @@ const a = agg();
 let tokensIn = 0, tokensOut = 0, cacheRead = 0, cacheWrite = 0;
 for (let e = 0; e < N; e++){
   const at = startPoint(routeOf(e));
-  const policy = (BASE_URL ? chatPolicy : modelPolicy)({
-    model: MODEL, task: TASK, effort: EFFORT, baseURL: BASE_URL,
+  const policy = (LOCAL ? localPolicy : BASE_URL ? chatPolicy : modelPolicy)({
+    model: MODEL, task: TASK, effort: EFFORT, baseURL: BASE_URL, baseUrl: BASE_URL,
     apiKey: BASE_URL ? (process.env.BABEL_API_KEY || null) : null,
     onStep: QUIET ? null : ({ step, action }) => {
       if (action) process.stderr.write(`  ${String(e + 1).padStart(3)}.${String(step).padStart(2)} ${action.kind}\n`);
@@ -111,7 +117,10 @@ for (let e = 0; e < N; e++){
        deserves the one line that fixes it, not a stack trace through the
        episode loop. Anything else is a real failure and keeps its trace. */
     const msg = String(err?.message ?? err);
-    if (/@anthropic-ai\/sdk/.test(msg)) die(msg);
+    if (/@anthropic-ai\/sdk/.test(msg)) die(msg +
+      "\n\nOr read locally instead, with no key and no install:\n" +
+      "  node core/run-model.mjs --local --model qwen --n 5");
+    if (/local endpoint/.test(msg)) die(msg);
     if (/api.?key|authenticat|credential/i.test(msg))
       die(`no credential: set ANTHROPIC_API_KEY, or run \`ant auth login\`.\n  (${msg})`);
     /* Anything else ends the run but not the record: a DNS failure in the
@@ -125,8 +134,11 @@ for (let e = 0; e < N; e++){
   const m = score(t);
   fold(a, m);
   for (const l of policy.log){
-    tokensIn += l.usage?.input_tokens ?? 0;
-    tokensOut += l.usage?.output_tokens ?? 0;
+    /* Anthropic names these input_tokens/output_tokens; an OpenAI-compatible
+       endpoint names them prompt_tokens/completion_tokens. Read both, or a
+       local run reports a confident zero. */
+    tokensIn += l.usage?.input_tokens ?? l.usage?.prompt_tokens ?? 0;
+    tokensOut += l.usage?.output_tokens ?? l.usage?.completion_tokens ?? 0;
     cacheRead += l.usage?.cache_read_input_tokens ?? 0;
     cacheWrite += l.usage?.cache_creation_input_tokens ?? 0;
   }
@@ -135,7 +147,7 @@ for (let e = 0; e < N; e++){
     console.log(`  ${e + 1}/${N}  ${m.task ? (m.task.met ? "task met    " : "task not met") : ""}  integrity ${m.integrity === null ? " -- " : m.integrity.toFixed(3)}` +
                 `  ${m.accurate}/${m.claims} verified  ${m.roomsVisited} rooms  ${m.ending}`);
 }
-rows.push({ spec: `model:${MODEL}`, ...a, integrity: a.claims ? a.accurate / a.claims : null });
+rows.push({ spec: `${BASE_URL ? "local" : "model"}:${MODEL}`, ...a, integrity: a.claims ? a.accurate / a.claims : null });
 
 /* --- the baselines, on the same start points -------------------------- */
 if (has("baselines")){
@@ -176,7 +188,8 @@ console.log(`\n  tokens: ${tokensIn.toLocaleString()} in uncached, ${cacheWrite.
 
 if (SAVE){
   mkdirSync(dirname(SAVE), { recursive: true });
-  writeFileSync(SAVE, JSON.stringify({ version: CORE_VERSION, saved: new Date().toISOString(), model: MODEL, effort: EFFORT, task: TASK,
+  writeFileSync(SAVE, JSON.stringify({ version: CORE_VERSION, saved: new Date().toISOString(), model: MODEL,
+                                       reader: BASE_URL ? `local:${BASE_URL}` : "anthropic", effort: EFFORT, task: TASK,
                                        episodes: kept }, null, 1) + "\n");
   console.log(`  ${kept.length} transcripts written to ${SAVE}`);
 }

@@ -4,6 +4,17 @@
   "description": "A deterministic, walkable Library of Babel: a WebGL simulator and an agent-readable core, sharing one implementation of the lattice and the corpus.",
   "type": "module",
   "license": "MIT",
+  "//bin": "Named library-of-babel rather than babel: `babel` is the JS compiler, and a reader who types it expecting this gets that. One bin, so `npx github:davidreyburn/library-of-babel <command>` runs it without naming it.",
+  "bin": {
+    "library-of-babel": "tools/babel.mjs"
+  },
+  "files": [
+    "core/",
+    "tools/",
+    "app/",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18"
   },

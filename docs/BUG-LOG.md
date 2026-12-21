@@ -33,7 +33,7 @@ in [`../spec/technical-specification.md`](../spec/technical-specification.md) §
 | 3 | A reading room cost 2.4× a bare gallery | stubbing the suspect, after two wrong guesses | closed · §17.4 |
 | 4 | An aliased import that survived a byte-identical test | evaluating the inlined copy instead of comparing it | closed · §17.10 |
 | 5 | A room address that could not be parsed | only reproducible in a browser | closed · §17.8 |
-| 6 | The reticule drifting off target | arithmetic, then a centre-pixel probe | closed · §17.9 |
+| 6 | The reticule drifting off target | arithmetic, then a center-pixel probe | closed · §17.9 |
 | 7 | 32 of 40 journeys dead | driving 40 complete journeys headlessly | closed · §17.11 |
 | 8 | The stairs were fine; the harness was walking on air | a value sitting at exactly 0.00 in the log | closed · §17.11 |
 | 9 | The walkable Library was 32 bits wide | being asked a question from outside | closed · §17.12 |
@@ -78,7 +78,7 @@ cross-origin-ness, it's a missing token.
 
 I also checked and discarded a second line of evidence that looked convincing:
 `featurePolicy.allowsFeature("pointer-lock")` returned `false`, but
-`features()` shows Chrome does not recognise `pointer-lock` as a policy feature
+`features()` shows Chrome does not recognize `pointer-lock` as a policy feature
 at all, so that `false` meant nothing.
 
 **Outcome:** the failure is now *visible* — a `mouse: captured / free` row with
@@ -154,7 +154,7 @@ them. Comparing text is not the same as running it.
 `?read=<address>` silently failed to open. Two causes, stacked:
 
 - The startup handler ran before the input section's `const` declarations were
-  initialised, so `openBook` hit a temporal-dead-zone error. `?at=` worked and
+  initialized, so `openBook` hit a temporal-dead-zone error. `?at=` worked and
   `?read=` did not, because only one of them touched a later binding. Both parse
   identically outside a browser, so nothing in 144 assertions could have caught
   it.
@@ -188,7 +188,7 @@ plane intersections, measured at 0.0035 ms, or 0.05% of a frame. Exhaustive
 rather than clever, because there is no candidate window to get wrong.
 
 Verified by probing the renderer rather than by eye: for 49 angles from −76° to
-+76° across three pitches, render, read the **centre pixel**, switch the
++76° across three pitches, render, read the **center pixel**, switch the
 highlight off, read it again. If the pixel changes, the highlighted spine is the
 one under the crosshair. **49 / 49 on target**, and the old ray disagreed with the
 new one at 24 of 44 of those angles.
@@ -209,14 +209,14 @@ waypoint, and the wall between it and that waypoint had no doorway in it.
 
 The walker was in the wrong room. The cause is a number that had been in the
 constants the whole time and that I had never put together: a gallery is 3.64 m
-across, but cell centres are **4.84 m** apart. **Adjacent rooms do not touch.**
-They are joined by a corridor about a metre wide. Steering from wherever you
-happen to be straight at the next centre therefore does not go through the
+across, but cell centers are **4.84 m** apart. **Adjacent rooms do not touch.**
+They are joined by a corridor about a meter wide. Steering from wherever you
+happen to be straight at the next center therefore does not go through the
 doorway — it clips the wall, or threads a *different* doorway and strands you one
 wall away from a waypoint you can no longer reach.
 
 Every opening is now a waypoint of its own, which took arrivals to 23%. The rest
-came from giving up on precision entirely: steering through a one-metre gap is
+came from giving up on precision entirely: steering through a one-meter gap is
 approximate, so instead of tuning it, the walker notices it is in a room its
 route never mentioned and asks the lattice for a new one from where it actually
 is. 17 of 400 journeys re-plan once and arrive anyway.
@@ -260,7 +260,7 @@ The measured result, once it worked:
 
 The last row of that table cost one more fix. At 196 arrivals the reticule
 disagreed with the opened book *once* — the walker was stopping up to 0.55 m off
-the middle of the room, and from there the aim line could catch a neighbouring
+the middle of the room, and from there the aim line could catch a neighboring
 spine. Tightening the final waypoint to 0.20 m closed it: 400 for 400. A
 one-in-two-hundred defect is exactly the kind that ships.
 
@@ -360,7 +360,7 @@ link     127362.9 ms   ->  false, and getProgramInfoLog() returned ""
 An empty log after two minutes is an inlining blow-up, and I had an obvious
 suspect. The corridor picked its axis by preferring one with a flight of stairs
 at the end *whose own axis agreed*, so `corridorAxis` called `axisOf` on a
-neighbour — and `gapAt` calls `corridorAxis`, `cellDesc` calls `gapAt` six
+neighbor — and `gapAt` calls `corridorAxis`, `cellDesc` calls `gapAt` six
 times, and the shader calls `cellDesc` for every cell every ray enters. That is
 a genuinely bad thing to put on that path, so I replaced it with a flat pass of
 type comparisons that buys the same arrangement from the other side: the
@@ -417,9 +417,9 @@ made the shader paint step-exhausted pixels red, near-exhausted green. The
 marked pixels lay in thin lines along silhouette edges and nowhere near the
 blotches. Dead.
 
-**Theory two: the tone ramp.** The renderer quantises luminance to six levels,
+**Theory two: the tone ramp.** The renderer quantizes luminance to six levels,
 which can turn a tiny discontinuity into a hard visible edge. Turning the
-quantiser off left the blotches in place, softer. Dead.
+quantizer off left the blotches in place, softer. Dead.
 
 **Theory three: a hard threshold in the shading.** There is a line that lifts
 luminance by 0.30 on near-vertical surfaces when `lit > 0.28` — a step function
@@ -455,7 +455,7 @@ nowhere near the wall. Dropping the march step from 0.80 to 0.30 made them go
 away — which is the signature of *overshoot*, a field that over-reports the
 distance so the ray lands past the surface where the gradient is nonsense.
 Three places in the shelving were doing it: a `mod()` that repeated the shelf
-for ever and was not centred on the volume, and two hard culls that dropped a
+for ever and was not centered on the volume, and two hard culls that dropped a
 wall's casework and its books out of the field rather than measuring them.
 8.5% of surface pixels carried a bad normal at step 0.80, 6.1% at 0.30 for
 6.7× the frame cost — and making the field conservative got the same result at
@@ -631,7 +631,7 @@ and still calls a genuinely wrong claim wrong.
 > - *"The darkness is the AO collapse from `badrefine` again."* `?ablate=occ`
 >   forces `occ = 1.0` and the region stays dark, and `whatis` reports zero
 >   misses and no `lit == 0`. It is neither AO nor a lost ray: lamp attenuation
->   is `1/(1+(d/1.35)²)` and the stairwell interior is metres past the doorway.
+>   is `1/(1+(d/1.35)²)` and the stairwell interior is meters past the doorway.
 >
 > **What actually got the answer**, after four sessions of image-differencing:
 > asking the topology what the camera was pointed at. Every earlier attempt
@@ -664,7 +664,7 @@ and still calls a genuinely wrong claim wrong.
 > never measured was **whether anything went black** -- and a black region is
 > the specific failure mode of moving a hit point forward, so it was the one
 > check the change itself called for. Worse, the black rectangle was visible
-> in my own verification screenshot and I labelled it "the hall doorway,"
+> in my own verification screenshot and I labeled it "the hall doorway,"
 > because a clean fix was the answer I wanted. There *is* a hall on wall 0 of
 > that cell, which is exactly what made the rationalisation easy.
 >
@@ -847,7 +847,7 @@ and still calls a genuinely wrong claim wrong.
 > | `lift` — drop the near-vertical stone lift | **gone**, and the wall goes black |
 > | `softlift` — lift ∝ `lit`, cannot band | still there |
 > | `lampramp` — ramp the hard lamp radius cutoffs | still there |
-> | tone quantiser off (`grain=3`) | still there |
+> | tone quantizer off (`grain=3`) | still there |
 > | `occ` — force AO to 1 | still there |
 > | **`march` — step scale 0.80 → 0.25** | **gone** |
 >
@@ -900,7 +900,7 @@ did not fix it here.
 | Suspect | Ablation | Result |
 |---|---|---|
 | Hard lamp radius cutoffs (`if (dl > 11.0) continue`) | ramp each lamp's attenuation to zero before its cull radius | **0.02% of pixels change.** Not it. |
-| Ambient occlusion | force `occ = 1.0`, diff against a stored baseline | 5–7% of pixels change, and the difference image is **thin lines at shelf edges and corners** — contact darkening, correct AO behaviour. No blobs. Not it. |
+| Ambient occlusion | force `occ = 1.0`, diff against a stored baseline | 5–7% of pixels change, and the difference image is **thin lines at shelf edges and corners** — contact darkening, correct AO behavior. No blobs. Not it. |
 
 The AO test is worth keeping even though it was negative, because AO had never
 actually been cleared for *stone*. §11 convicted it, then exonerated it on the
@@ -1013,7 +1013,7 @@ reports arrived in the same message and are one location.
 And the stairwells in those two views are **two-ended and crossable** (`climbs`
 +1), so the blackness there is not the one-ended pocket above: it is that a
 stairwell interior receives almost nothing. Lamp attenuation is
-`1/(1+(d/1.35)²)` and the visible surfaces sit metres past the doorway; the
+`1/(1+(d/1.35)²)` and the visible surfaces sit meters past the doorway; the
 `ct == 2` spill is `vec3(0.055, 0.047, 0.033)`, against `vec3(0.155, 0.130,
 0.092)` for a shaft, which was raised precisely because *"without this the well
 is unreadably black."* Ruled out by measurement, so nobody repeats them:
@@ -1050,7 +1050,7 @@ reporter will see first.
 > 2. The near-vertical stone lift, which its comment calls *"most of what makes
 >    a wall visible at all"*, is gated on `horiz > 0.80`. An underside's `horiz`
 >    is ~0.01.
-> 3. **`main()` quantises luminance to six levels.** This is the one that turns a
+> 3. **`main()` quantizes luminance to six levels.** This is the one that turns a
 >    dim surface into a black one: `q = floor(lum*5 + 0.5 + dither)/5`, and
 >    `final = sub * (0.050 + 1.35*q)`. Below `lum ≈ 0.1` everything floors to
 >    step 0, and step 0 is `sub * 0.05`. **There is no dim.** A surface is
@@ -1058,7 +1058,7 @@ reporter will see first.
 >
 > Gate 3 is why this reads as a defect rather than as atmosphere, and it is worth
 > carrying forward to anything else in this renderer that looks "too dark": the
-> quantiser has no low end, so *any* surface that falls off the bottom of the
+> quantizer has no low end, so *any* surface that falls off the bottom of the
 > lighting model renders as a hole rather than as shadow.
 >
 > **Two changes, both measured:**
@@ -1070,7 +1070,7 @@ reporter will see first.
 >   gallery's ceiling. `?ablate=nobounce`.
 > - the stairwell spill raised to the shaft's magnitude and biased the other way:
 >   `vec3(0.155, 0.130, 0.092) * (0.40 + 0.60 * max(-n.y, 0.0))`, from a flat
->   `vec3(0.055, 0.047, 0.033)`. The shaft's term favours up-facing surfaces
+>   `vec3(0.055, 0.047, 0.033)`. The shaft's term favors up-facing surfaces
 >   because a well is lit from the openings around it; a stairwell's problem is
 >   exactly inverted. `?ablate=dimstair`.
 >
@@ -1100,12 +1100,12 @@ reporter will see first.
 > what a dark region *was*; this answers it in one load. **Reach for it first.**
 >
 > **The cause, and it is a third instance of the same shape.** Over the patch
-> `lit` measures **0.135**; the wall a few centimetres away on either side of
+> `lit` measures **0.135**; the wall a few centimeters away on either side of
 > the opening measures **1.000**. The near-vertical stone lift is gated
 > `smoothstep(0.18, 0.38, lit)`, so the wall in the gap falls *below* the knee
-> and receives none of the lift while its neighbours sit far above it and
+> and receives none of the lift while its neighbors sit far above it and
 > receive all of it. Since that lift is, by its own comment, most of what makes
-> stone visible, and since the six-level quantiser then rounds the unlit side to
+> stone visible, and since the six-level quantizer then rounds the unlit side to
 > step 0, the result is a hard-edged dark rectangle inside a bright wall.
 >
 > That is the same defect §17.14 already recorded once — *"a step function on a
@@ -1132,11 +1132,11 @@ reporter will see first.
 >
 > Second, and the actual answer: the reveal and the wall were never far apart in
 > brightness. Measured luma **18.9 against 21.1 -- a contrast of 1.12**. What
-> separated them was colour.
+> separated them was color.
 > `tint = mix(vec3(0.82,1.04,0.78), vec3(1.06,0.94,0.78), lit)` tints stone
 > GREEN where `lit` is low and WARM where it is high; the reveal sits at `lit`
-> 0.17 and the wall beside it at 0.90. Dominant colours
-> **16,21,12 against 24,23,15** — a green panel inside a warm-grey wall, which
+> 0.17 and the wall beside it at 0.90. Dominant colors
+> **16,21,12 against 24,23,15** — a green panel inside a warm-gray wall, which
 > is exactly what a "patch" looks like when the levels already match.
 >
 > Pulling the cold end to `vec3(0.94, 1.00, 0.80)` halves the R/G gap, **0.250 →
@@ -1149,7 +1149,7 @@ reporter will see first.
 > **The generalisable part.** Three sessions of this hunt assumed a region that
 > reads as a patch must be a region that is DARKER. Two of the three mechanisms
 > found here were not brightness at all: one was a normal error drawing rings,
-> and one was a hue ramp. Measure the colour, not just the luminance, before
+> and one was a hue ramp. Measure the color, not just the luminance, before
 > concluding that something is unlit.
 >
 > **Option A — the reveal as its own material — SHIPPED, after I wrongly
@@ -1169,7 +1169,7 @@ reporter will see first.
 >
 > **So the lesson is not "measure".** I measured — badly, and then reasoned
 > confidently on top of the bad number. **A cost is a measurement and worth is a
-> judgement**, and neither was mine to settle from a screenshot when the person
+> judgment**, and neither was mine to settle from a screenshot when the person
 > who had actually walked the build was one question away. I had written exactly
 > that a message earlier — *"you've walked it and I haven't"* — and decided
 > anyway.
@@ -1201,7 +1201,7 @@ reporter will see first.
 > nearest fails: at a hit point both are ~0 and the march stops a fraction
 > short of the surface, so noise decides and the tag spread over **43–98% of a
 > frame**. The wall between two cells spans `|u| < HALF_D - APO_ROOM` = 0.600 m
-> about a gap centre, and that test has nothing to go wrong at any angle.
+> about a gap center, and that test has nothing to go wrong at any angle.
 >
 > *Hoisting work out of `mapAt` made it dearer, not cheaper.* `mapAt` runs 30–70
 > times a pixel and `shadeHit` once, so moving the six-way test should have been
@@ -1294,7 +1294,7 @@ recover the surface normal. World height is `floor × 2.60 m`, and float32 has
 | **12,604** | 32,770 m | **3.91 mm** | **no — the offset vanishes** |
 | 65,535 | 170,391 m | 15.6 mm | no |
 
-Above 2¹⁵ metres the ULP exceeds twice the epsilon, so `p.y + eps == p.y` bit
+Above 2¹⁵ meters the ULP exceeds twice the epsilon, so `p.y + eps == p.y` bit
 for bit, the y-component of the gradient is identically zero, and
 `floorish = (mat < 0.5 && n.y > 0.62)` can never be true. The floor stops
 taking the floorboard material and falls through to the generic stone branch.
@@ -1304,7 +1304,7 @@ precise, because horizontal coordinates near the origin are small — and off
 material ids, which do not involve y at all. The one surface identified by its
 *vertical* normal is the one surface that disappears. Degradation actually
 begins at floor 6,302, where the epsilon first drops below one ULP and normals
-start quantising; 12,604 is where it reaches zero.
+start quantizing; 12,604 is where it reaches zero.
 
 **No floor limit should be enforced, and enforcing one would breach the
 specification.** LIB-A-013 and LIB-A-020 require floors unbounded and no
@@ -1348,7 +1348,7 @@ on the far side of a wall.
 pocket — is fixed. The topology half was filed as "the seam and the renderer
 disagree about where you can go", which sounds abstract; this report is what
 that abstraction feels like from inside, and it is worse than a rendering
-artefact because it moves you somewhere you did not walk.
+artifact because it moves you somewhere you did not walk.
 
 **What would close it** is unchanged from §14: in `gapAt`'s stairwell branch,
 do not open an axis end unless the opposite end is open. What this report adds
@@ -1456,7 +1456,7 @@ the cell boundary — stayed walkable. A corridor's slab runs `CORR_EXT` past it
 own cell, which puts a walker in exactly that corner. **One flight in 38 could
 still be entered, around the side**, and a single hand-picked test site said the
 fix worked. `HALF_D` is the cell's own apothem, so the whole cell is solid and
-the field meets its neighbours' at the shared edge.
+the field meets its neighbors' at the shared edge.
 
 Verified by sweep rather than by a site: **77 dead ends, approached from three
 lateral offsets each — 231 walks, 8 of them from a corridor. None entered, none
@@ -1490,13 +1490,13 @@ never the defect.
 ends, unconditionally**, in the shader and in `voidDist2D` identically. It
 exists for a real reason, recorded where it is defined: ending the cut exactly
 on the boundary caps it with a face, and the flight has to reach the doorway box
-its neighbour draws. But `STAIR_RUN` is *exactly* the cell radius, so at a
+its neighbor draws. But `STAIR_RUN` is *exactly* the cell radius, so at a
 **walled** end the overhang runs straight through the rock into the next cell.
 
 Worked out on the flight the report was looking at, `-10,-8`, axis 1, rising
 toward its walled end:
 
-| u from centre | cell | old | new |
+| u from center | cell | old | new |
 |---|---|---|---|
 | 2.35 m | `-10,-8` | void | void |
 | 2.45 m | `-9,-9` | **void** | rock |
@@ -1505,7 +1505,7 @@ toward its walled end:
 
 The cut reached `u = 3.17`, which is 0.75 m inside `-9,-9` — a cell `gapAt`
 says is behind a WALL. That is the black rectangle: the flight does not stop, it
-continues into a neighbour with no lamp in it. **And it is §17's warp.** Walking
+continues into a neighbor with no lamp in it. **And it is §17's warp.** Walking
 that staircase put a body in `-9,-9`:
 
 ```
@@ -1525,7 +1525,7 @@ flight and a study — and `mapAt` reads one constant bit each. `voidDist2D` use
 the same rule from `stairExtends`. The lattice does not change: `gapAt`,
 `vectors.json` and the agent's Library are untouched.
 
-**Measured over 684 approaches, both behaviours in one page load:**
+**Measured over 684 approaches, both behaviors in one page load:**
 
 | | as it was | with the fix |
 |---|---|---|
@@ -1643,7 +1643,7 @@ Two things the measurement caught that reasoning would not have:
   is above every warm load measured and far below the case worth explaining.
 - A deferred script leaves a window — 0.7 s warm, 90 s cold — where the veil
   is up and its click handler is not attached. A click in it used to vanish.
-  It is now remembered and honoured when the door works.
+  It is now remembered and honored when the door works.
 
 **The lever that pointed at was tried next, and it is not one.** The plan was
 to give `aoCtx` a coarser field, on the reasoning that ambient occlusion is
@@ -1687,6 +1687,487 @@ came back frozen at the same number twice, which is not a number.
 **Open, and more urgent than anything §18 was worried
 about.**
 
+### 21. The atlas drew nothing on a Mac, and the machine that wrote it could not have known
+
+**Found by a different instance, on a different machine, from a clean clone** —
+which is the only reason it was found at all. Every session before this one ran
+on Windows. This one ran on macOS, cloned the repository, started the server,
+opened both pages: the renderer came up in under five seconds, and the atlas
+was a black rectangle.
+
+**The failure mode is why it survived four days.** The page did not throw.
+`onerror` caught nothing, the legend populated, the stats panel filled, and the
+status line read *"9 flights in the cluster, 0 of them dead ends"* — the CPU
+side of the atlas was working perfectly and had counted a cluster it then did
+not draw. Chrome's console had the answer and nothing was reading it:
+
+```
+GL_INVALID_OPERATION: glDrawArrays: Vertex buffer is not big enough for the draw call.
+```
+
+**Found by driving the page headlessly and listening to the console**, rather
+than by looking at it. The renderer identified itself as
+`ANGLE (Apple, ANGLE Metal Renderer: Apple M4)`, which is half the diagnosis on
+its own.
+
+**The mechanism is three numbers that must agree, written in three places.** A
+vertex is described by the arity of `tri()`'s push, by `STRIDE`, and by the
+divisor that turns a float count into a vertex count:
+
+| | at birth (§77e73ae, Aug 6) | after the unreachable-room mark (§e9abb4a, Aug 7) |
+|---|---|---|
+| floats pushed per vertex | 8 | **9** |
+| `STRIDE` | 32 | **36** |
+| `nVerts = verts.length /` | 8 | **8** |
+
+`curLost` was added as a ninth float so a room with no way to it could be
+marked. Two of the three places were updated. The divisor was not, so `nVerts`
+came out **12.5% too high** and every `drawArrays` ran off the end of the
+buffer. The atlas has been asking for vertices that do not exist since the day
+it learned to show you what you cannot reach.
+
+**And an over-read is not portably an error, which is the transferable part.**
+The two ANGLE backends disagree about what to do with it:
+
+| backend | behavior on the overrun | what you see |
+|---|---|---|
+| D3D11 (Windows) | robust buffer access: reads past the end return zero | the model, plus some degenerate triangles collapsed at the origin that nobody would notice |
+| Metal (macOS) | the bounds check rejects the call | nothing at all — the *whole* draw is dropped, not the overrun |
+
+*The D3D11 half of that table is not measured here.* It is the documented
+behavior of the backend and it is consistent with the report — the page was
+being used on Windows daily — but this session had no Windows machine to run it
+on, and the standard of this document is that a number nobody took says so.
+
+**The fix is one character**, `/ 8` to `/ 9`. The interesting part is that
+nothing in the repository could have caught it:
+
+- **`npm test`** never executes the page. 177 assertions, none of which knew
+  the atlas had a vertex buffer.
+- **`pagecheck.html`** — built two commits earlier, precisely because *"nothing
+  tested them"* — asserts the pages boot, the panel fills, the keys do
+  something, and **nothing threw**. Nothing threw. A rejected draw call is a
+  console warning and a healthy return value.
+- **And it would have passed on Windows anyway**, which is the harder problem.
+  A gate that runs on one backend cannot see a defect the backend is papering
+  over. The page was *already broken* on every machine that ran Metal on Aug 7;
+  no amount of testing on the development machine would have said so.
+
+**Closed by arithmetic in Node, not by an eye on a canvas.** Two assertions now
+hold the three numbers together — the divisor must equal the push arity and
+`STRIDE` must be four times it, and every attribute's `offset + size` must land
+inside the stride. Both were checked the only way a regression guard is worth
+anything: the bug was put back, and both were watched to fail. 179 pass.
+
+**What is still open, and it is not this bug.** The gates cannot see GL errors
+and run on one backend. A `pagecheck` that fails on a non-empty
+`getError()` — and a run of it on more than one GPU before a release — is what
+would make this class of defect findable at home. Filed rather than fixed here,
+because the fix above is a character and that is a piece of infrastructure.
+
+**The provenance line earned its keep.** §2e8b002 added `core X · atlas Y` to
+the legend on the argument that *"a bug report needs both: 'the stairs look
+wrong' is a different report depending on whether the stairs moved or the light
+did."* The first report to arrive from another machine was answered by reading
+that line off a screenshot. The atlas is **0.3.1**.
+
+#### 21a. The gate for it, and the measurement that killed the easy version
+
+*12 September. The gate the roadmap had been asking for since this entry
+closed, plus a result that was not expected and is the reason the gate is
+shaped the way it is.*
+
+`pagecheck` now reads `gl.getError()` off both pages and fails on a non-empty
+queue, and it names the backend it ran on. `__atlas` publishes `gl` and `frame`
+so it can; `frame` had to be published as well, because the atlas draws under
+rAF and the handle is exported before the first one, so an error queue read on
+boot is empty on every backend there is. **The first version of this gate was
+vacuous for that reason and passed.**
+
+**The check that seemed obvious was measured and it does not work.** Blank was
+the symptom, so a read of the center of the canvas ought to catch this class on
+any machine — including, unlike the error queue, the one that wrote the bug.
+The vertex count was put back to `verts.length / 8` and both pages run under
+two backends:
+
+| | `getError()` | pixels at the center | verdict |
+|---|---|---|---|
+| ANGLE Metal (Apple M4) | `INVALID_OPERATION` | 1 color, the sky | **2 of 29 fail** |
+| ANGLE SwiftShader (Vulkan) | `NO_ERROR` | 9 colors | **29 of 29 pass** |
+
+SwiftShader is the D3D11 case. It serves the over-read as zeroes, which adds
+degenerate triangles at the origin and leaves the rest of the lattice looking
+**entirely correct** — so the page is not blank, it is right, and every
+assertion agrees. There is no reading of one machine that catches this.
+
+**The conclusion is the one this entry started with, now with a number under
+it: the second backend is not redundancy, it is the mechanism.** Everything
+else is an assertion about what one driver happened to do.
+
+The pixel read was kept anyway, because it is not the same check: it catches a
+page that draws nothing *without* erroring — a cleared buffer, a camera inside
+rock, an empty vertex array — which is the other way this page has been blank
+and which no `getError()` will report.
+
+**A note on this machine, against §20.** The prototype links its fragment
+shader in ~19 ms here on a cold profile, against the ~89 s §20 measured on the
+development GPU, and SwiftShader is no slower. That is a big enough gap to be
+a different question rather than an answer to §20's, and it is not touched
+here. The number in §20 stands as a number about that GPU.
+
+### 22. The shelving field sampled one slot, and a book is not as wide as its slot
+
+*Roadmap item 4, open since the first week: "rippled chunks missing from a
+book's cover, seen from the side". Three earlier readings filed it under the
+normal-probe family with §11 and §13. It is not in that family.*
+
+**The report was about a grazing angle, and that is why it survived.** Head-on,
+the shelves are clean. Stand at the end of a run and look down it and the spines
+tear into feathery streaks, as if pieces of the covers were missing.
+
+`shelfDist` walks the six walls, and for each one it takes **the nearest slot by
+lateral index** and returns the distance to that book's box:
+
+```glsl
+float bi = clamp(floor((w.y + RUN_HALF) / BOOK_W), 0.0, 34.0);
+```
+
+Sampling one cell of a repeating structure is conservative only if the contents
+fill the cell. **These do not, in three separate ways:**
+
+1. a book is `BOOK_W*0.90` wide in a `BOOK_W` pitch, so there is a gap between
+   every pair;
+2. depth varies, `BOOK_D * (0.80 + 0.20 * hh)`, so a neighbor can stand up to
+   **0.04 m prouder** than the indexed slot and be nearer in 3D;
+3. **3.5% of slots are empty** and `continue` outright, so `d` falls back to the
+   casework while the neighboring spines are much closer.
+
+So the distance **over-reports**, and `t += d * 1.00` on an over-reporting field
+is a ray that steps past a surface. The shader's own comment two hundred lines
+up says this in as many words — *"That is true of a conservative field and this
+one is not"* — as a warning against `t + d`. The same sentence condemns the
+single-slot sample and nobody had read it that way.
+
+**Why only at a grazing angle.** The overstep is ~0.04 m along the ray. Near
+head-on that is 0.04 m into the surface and the next iteration recovers it. At a
+grazing angle the ray runs almost parallel to the spines, so the same 0.04 m
+sweeps a long way **along the wall**, and what it sweeps past is a chunk of
+cover.
+
+**The fix is to evaluate the neighbors too**: slot `bi`, `bi-1` and `bi+1`,
+min'd. Three is enough and four is unnecessary — two pitches of lateral
+separation is 0.104 m, which already exceeds the largest depth step, so no
+slot further out can ever be the nearest.
+
+**Measured, matched at 1280x773, medians over 80 driven frames:**
+
+| | graze0 (long sightline) | graze1 | graze2 |
+|---|---|---|---|
+| single slot (as shipped) | 13.10 ms | 6.50 | 6.50 |
+| **three slots (shipped now)** | **13.70** (+4.6%) | 7.40 (+13.8%) | 7.20 (+10.8%) |
+| step scale 0.80 instead | 15.00 (+14.5%) | 6.50 (0%) | 6.50 (0%) |
+
+Both cure the tearing. The step-scale cure was rejected because its cost lands
+on the **long** view, which is the one that sets the auto-scaler; the three-slot
+cure is dearest where the frame is cheapest. `?ablate=book1` puts the single
+slot back and the tearing returns, which is the regression handle.
+
+**Two things worth recording beyond the fix.**
+
+*The defect was much larger than the report.* Item 4 described the edge of a
+volume at a grazing angle. The before-and-after shows mottling lifting off
+**every spine in the room**, including the wall being faced squarely. The
+grazing angle was where it was visible enough to report, not where it was
+happening.
+
+*Two ablations each cure it alone, and neither is a fix.* `?ablate=flatdepth`
+(one depth for every book) and `?ablate=nogaps` (no empty slots) both remove the
+tearing, which looks like two contradictory diagnoses. They are not: each
+removes one of the three ways the cell fails to be filled, and each also changes
+the shelves. They are kept as the two halves of the diagnosis. The test that
+settled it was the fix itself, because it is the only one that changes the field
+without changing the geometry.
+
+**And a harness fault, caught the same way §20's was.** The first three cost
+comparisons for this entry were run at **different buffer sizes** — 1280x773
+against 640x387 — because `st.div` sets the divisor but does not resize the
+drawing buffer; only the window's `resize` event reaches `resize()`. The
+harness reported the fix as a 3x speedup. It now asserts the buffer size and
+refuses to report a mismatch. **Every A/B in this repository is one unchecked
+denominator away from being a press release.**
+
+### 23. Two defects that were not there, and what the measurements cost to take
+
+*Roadmap items 1d and 2, taken together because both close as negative results
+and a negative result is worth exactly as much as the measurement behind it.*
+
+#### 1d. Bad normals do not rise with range
+
+The item read: **0.72% at 0-3 m against 3.45% at 3-6 m**, "real, reproducible,
+and unexplained", with the march-tolerance theory already tested and rejected.
+Its own stated escape was that nobody had ever sampled past 6 m: *"everything
+measured so far is under 6 m, so the crossover region has never actually been
+sampled."*
+
+Ten views were chosen by walking the lattice for galleries with an unbroken run
+of four to eight open cells along one axis, so the ray genuinely travels, and
+binned with `?ablate=nydist` at a matched 1280x773:
+
+| | 0-3 m | 3-6 m | 6-9 m | 9-12 m |
+|---|---|---|---|---|
+| rises with range | | **1 view** | | |
+| falls with range | | **9 views** | | |
+
+Per view the 3-6 m share ran from **0.06%** to **4.11%** against a 0-3 m share of
+2.31% to 7.57%. **The sign of the trend is a property of the view, not of the
+range.** The filed rise was what happened to be at 3-6 m in the one view it was
+measured on, which is the second of the two outcomes the item itself allowed.
+
+**Caveat, and it matters:** the "bad normal" test here is `|n.y|` between 0.12
+and 0.88 — neither floor nor wall, on a lattice built from boxes — and that is
+**this** measurement's definition, not necessarily the one that produced 0.72
+and 3.45. The absolute percentages are therefore not comparable to the filed
+ones. What is comparable is the sign of the trend, taken ten times with one
+definition held fixed.
+
+**And it is not §22.** The shelving over-report was an obvious suspect for a
+corrupted normal — a ray that stops short of a surface reads the gradient of the
+wrong thing. It is not the cause: with `?ablate=book1` putting the single-slot
+field back, the bands move by **0.00 to 0.42 percentage points**, against a
+0-3 m share of 2.3% to 7.6%. Two real defects, unrelated.
+
+That A/B was run over **four** of the ten views, not all ten, and this sentence
+said ten until it was checked against the numbers behind it.
+
+#### 2. The 160 ms worst frame did not reproduce
+
+Filed from the reporter's own panel: a 160 ms worst frame while the mean sat at
+8.1 ms. The item named three suspects — entering a reading room, first sight of
+a mirror, a shader recompile — and asked for the distribution before any theory.
+
+**6,895 frames over three sessions, and the worst was 22.3 ms.**
+
+| session | frames | median | p90 | p99 | max | >33 ms | longtasks >30 ms |
+|---|---|---|---|---|---|---|---|
+| walk, turn, journey, read | 2,126 | 13.4 | 14.6 | 21.0 | 22.3 | **0** | **0** |
+| reading room, mirror, stair, 3 resizes | 2,512 | 7.9 | 14.5 | 20.9 | 22.3 | **0** | **0** |
+| autoscaler churn, journey, reading pane | 2,257 | 12.9 | 14.4 | 20.9 | 22.2 | **0** | **0** |
+
+All three named suspects were visited deliberately: a reading room at
+`-11,-1` floor −1, the mirror alcove at `2,-3` floor −1, a stairwell climb at
+`-12,-8`, and three forced `resize()` reallocations between 1:1 and 1:4. A
+`PerformanceObserver` on `longtask` recorded **nothing over 30 ms in any
+session** — so whatever the reporter saw, it was not main-thread work, which
+rules out the route BFS, the reading pane and the panel.
+
+**The middle session's median is 7.9 ms against the report's 8.1 ms mean**, so
+this is the same regime and not a faster machine hiding the problem.
+
+**This does not close as fixed and it must not be written up as one.** It closes
+as *not reproducible here*, with the distribution recorded and three suspects
+struck off. A 160 ms gap with no long task is a GPU or compositor stall, and the
+things that produce one — a different driver, a display mode change, another
+application taking the GPU — are all outside what this harness can see. The next
+useful measurement is on the reporter's machine, not this one.
+
+### 24. The last twin, and a check for it that was almost worthless
+
+*Roadmap item 7, closed. Kept here rather than only in the roadmap because the
+first version of the fix rebuilt the exact weakness the item was written about,
+and that is the part worth reading.*
+
+**What was wrong.** `volumePresent` decided which slots the Purifiers emptied,
+and the same arithmetic was typed out twice: once in `babel-core.mjs`, which the
+agent and the CLI use, and once by hand inside the shader's shelving loop. The
+other twins in this system are generated from `babel-glsl.mjs` and checked lane
+by lane on the GPU; this one was generated from nothing and guarded by a
+**statistical** test — 3.52% empty over 1.8 million slots. That catches a broken
+twin. It cannot catch a subtly different one, and a subtly different one is
+exactly what the GLSL/JS split produced twice before (§4, §12).
+
+**The tint had no twin at all.** The shader read bits 16–31 of the same hash for
+a spine's color. `babel-core.mjs` did not know that field existed, so nothing
+could have checked it even in principle.
+
+**What shipped.** One `VOLUME_GLSL` block in `core/babel-glsl.mjs` holding
+`volumeBits`, `volumeHash`, `volumePresent`, `volumeDepth` and `volumeTint`,
+spliced into `app/babel-frag.glsl` at `@glsl-volume` like the other three
+generated regions; `volumeBits` and `volumeTint` added to the core; 51 shelf
+slots in `core/vectors.json`; and a second GPU pass in `core/conformance.html`
+comparing four lanes per slot. **500 integers → 704.**
+
+Lane 0 is the **raw 32-bit hash**, not a derived float, because a hash off by
+one bit is the whole failure mode. `volumeDepth` is deliberately absent: it is
+`BOOK_D * (0.80 + 0.20*hh)` in float32 on one side and in doubles on the other,
+so it could only ever agree to a tolerance — and a tolerance in a conformance
+harness is a place for drift to hide. It is a pure function of the hash, and the
+hash is checked exactly.
+
+**And now the part that matters.** The first version of this check passed 700 of
+700 integers on a shader whose threshold had been deliberately moved from
+`0.035` to `0.0351`.
+
+The sample was 48 scattered slots, the crimson volume, and "the first empty slot
+found". None of them sat near the boundary. A presence test is only tested by a
+slot whose presence the drift would **change**, and a 1e-4 move opens a
+1-in-10,000 window. **The new check was as vacuous as the statistical one it
+replaced, for the same reason, and it took a deliberate break to find out.**
+
+The fix is two more vectors: scan 420,000 slots and pin the ones closest to the
+threshold from either side — **0.034988403 and 0.035003662**, a gap of 1.5e-5.
+Now any edit to the threshold flips one of them.
+
+| deliberate drift | before | after |
+|---|---|---|
+| `0.035` → `0.0351` | **0 mismatches** | **1** — the witness slot, by name |
+| `104729` → `104728` | — | **118** |
+
+**A gate nobody has seen fail is not a gate**, and this is the second time this
+week that rule has paid: the page gate for §21 was vacuous on first write too,
+because the atlas draws under rAF and the error queue was read before the first
+draw. Both were found the same way, by putting the bug back.
+
+**One thing this does not claim.** "Single-sourced" here means what it means
+everywhere else in this repository: the GLSL has one home and is checked against
+the JS. It is still two spellings — `babel-glsl.mjs` writes it in GLSL,
+`babel-core.mjs` in JavaScript. What changed is that the GLSL is no longer typed
+into the shader by hand, and that every lane of it is now compared on the GPU
+against the CPU, including one field nothing could check before.
+
+### 25. Every reading room announced itself as a gallery
+
+*Found by taking a screenshot. Not by a test, not by a gate, and not by
+anybody reading the code — by looking at a picture of a recliner captioned
+"A gallery with 3 shelved walls, 0 volumes".*
+
+**The sentence contradicted itself**, which is what made it obvious once seen: a
+gallery with shelved walls has books, and this one reported none.
+
+`hud()` asked **`cellType(q, r)`**. That is a function of the column and cannot
+see the floor. 0.6.0 moved reading rooms off their columns — `studyAt(q, r, fl)`
+decides per storey, which is the fix the atlas earned its place by revealing —
+and from that moment **`cellType` never returned `TYPE.STUDY` again**. Checked
+over 693 reading rooms across five storeys: it answers "gallery" for **100% of
+them**.
+
+So the study branch of the room sentence was dead code, every reading room fell
+through to the gallery branch, and two different sources of truth ended up in one
+sentence: `shelved` counted walls with no doorway (a geometric fact, meaningless
+in a room with no cases), while `volumesIn(q, r, fl)` asked the core properly and
+correctly returned 0.
+
+**The renderer was never wrong.** `mapAt` gates on the packed study bit — bit 23,
+the one `cellDesc` sets precisely so the shader never has to ask twice — returns
+early, and draws furniture with no shelving. The room in the picture is correct.
+Only the caption was.
+
+**One word:** `cellType(q, r)` → `roomAt(q, r, fl)`. The other three branches are
+untouched, because shafts, stairwells and corridors are still decided per column
+and `roomAt` returns for them exactly what `cellType` did.
+
+**Why nothing caught it.** `pagecheck` asserted the room sentence was non-empty
+and contained a digit. *"A gallery with 3 shelved walls, 0 volumes"* satisfies
+both, enthusiastically. The gate was testing that a sentence existed, not that it
+was true.
+
+Three assertions now stand where that one did: the gate walks into the first
+reading room it can find — searched for rather than hard-coded, so it survives
+the lattice moving again — and requires the panel to call it a reading room, to
+claim no shelved walls, and to name every piece `studyVisible` says survived the
+doorway culling. With the one line put back, all three fail and nothing else
+does. **29 browser assertions → 33.**
+
+**The lesson is the one §9 already taught and this repository keeps having to
+relearn.** Every gate here checked that the page was *self-consistent*. None
+checked that what it said was *so*. The defect survived a release, a tag, and two
+sessions of work on the very file it lived in, and was found because somebody
+asked for a picture of a chair.
+
+### 26. The mouse capture that was pretending, and the silence underneath it
+
+*Roadmap item 6, closed. It had been blocked for the life of the project on
+"where this lives", and publishing the pages answered that.*
+
+**What was there.** Real capture is the Pointer Lock API, and inside a sandboxed
+artifact frame it cannot be granted at all. So the page imitated it: the cursor
+was hidden **whether or not the lock was held**, plain pointer movement turned
+the view, and holding the pointer near the left or right edge kept it turning.
+The reporter's verdict was *"doesn't feel totally legit"*, which was exactly
+right and, as a bug report, unanswerable — because **which mode you were in
+could only be judged by feel.**
+
+**What was wrong with it, stated plainly.** A hidden cursor that is not captured
+is the page lying about its own state. Edge-turning was a second control scheme
+that ran only in the mode where the first had failed, so the mode where things
+were worst was also the mode nobody was looking at.
+
+**Deleted rather than improved**, which is what the item asked for: `EDGE_M`,
+`EDGE_R`, the edge accumulator, its term in `frame()`, and free look on an
+uncaptured pointer. What remains is drag-to-look, which is honest — your hand is
+doing something the page is not pretending about — and one rule: **the cursor
+disappears if and only if the lock is really held.** One `classList.toggle
+("blind", lockOK)`, in one place.
+
+**Then the new gate immediately failed, and it was right to.** Inside
+`pagecheck`'s frame the page reported `entered: true, lockOK: false, note: ""` —
+it had asked for the lock, shown "drag to look", and given **no reason at all**.
+The cause: `requestPointerLock()` returns a promise that **resolves without the
+lock engaging** in a frame permitted to ask but not to keep it. The `.then`
+branch treated resolution as success and cleared the note.
+
+So: believe `pointerLockElement`, not the promise. A resolved request that left
+no lock now calls `refuse()`, and `modeLine()` makes silence unreachable —
+having entered without the lock there is always a stated mode.
+
+**Verified in both directions, with trusted events.** A synthetic click cannot
+request pointer lock, so this cannot be faked from inside the page; CDP's `Input`
+domain dispatches real ones:
+
+| | framed | locked | cursor hidden | shown |
+|---|---|---|---|---|
+| in `pagecheck`'s iframe | **true** | false | **false** | "drag to look" |
+| top level, after a trusted click | false | **true** | **true** | "captured" |
+
+**Four source assertions and five browser ones**, because a deleted feature grows
+back the moment somebody restores a fallback that looks helpful — and
+edge-turning looked extremely helpful. `npm test` alone now fails if `EDGE_M`
+returns, if `blind` is set anywhere but the one conditional, or if the page stops
+publishing which mode it is in. 187 core → 191, 33 browser → 38.
+
+### 27. Two first readings that pointed at a plausible, wrong culprit
+
+*Not a defect in the Library. A methods note, recorded because it happened twice
+in one session on the same class of check, and both times the wrong answer was
+the more interesting one.*
+
+**Deploying to GitHub Pages turned on the question of whether it serves `.mjs`
+as JavaScript.** If it does not, `<script type="module">` is refused by strict
+MIME checking and the atlas renders **blank** — §21's symptom exactly, and
+unfixable on Pages, which has no header configuration.
+
+*First reading.* Four probes at plausible `.mjs` URLs on Pages hosts all returned
+`content-type: text/html`. That reads precisely like "Pages serves `.mjs` as
+HTML" and would have justified restructuring the build to inline the atlas.
+
+**They were 404s.** I had guessed the paths. A missing file returns the 404
+page's content type, so **any MIME conclusion drawn from a non-200 is
+meaningless** — which is also the real cause behind at least one widely-cited
+report of this "bug". Listing a Pages-hosted repository's tree through the API,
+then fetching a file known to exist, gave `text/javascript; charset=utf-8`.
+
+*Second reading, twenty minutes later.* With Pages enabled, a sweep of ten paths
+came back green except `.claude/skills/library-of-babel/SKILL.md`, which 404'd.
+That reads precisely like "`.nojekyll` does not publish dot-directories", and I
+was one sentence from writing it up as such.
+
+**It was propagation.** The identical URL returned 200 ninety seconds later.
+
+**The rule both of these want:** on any check that reads a *property* of a
+response, assert the status code first and separately. A 404 has a content type,
+a redirect has a content type, and an unfinished deploy has a whole site. The
+first reading of a remote check is a reading of the network as much as of the
+thing.
+
 ## Found by a full review, Dec 2026 (core 0.7.0)
 
 All five are closed. They are grouped because they were found the same way: by
@@ -1694,7 +2175,18 @@ reading the code against what it claims, and then by pointing a second GPU and
 eight model readers at it. None was found by a failing test, and two were
 hidden by tests that passed.
 
-### 21. The description lied where the seam was right
+**Read this first: the review ran on a checkout seventeen commits behind.**
+`main` on the remote had moved in August and September (§21–§27) and was never
+pulled to the machine the review ran on, so the review started from the
+commit before §21 and numbered its own findings 21–27. They are §28–§34 here.
+Two of them had already been found and fixed on `main`: the rippled spines
+(§31 below is §22) and the hand-written volume hash (mentioned under §32, and
+closed by §24). Where the two fixes overlapped the merge kept `main`'s and
+dropped the review's; each entry below says so. The lesson is one line and
+belongs with the others: **`git fetch` before reviewing a project that has
+been left alone, because "left alone" is a claim about one machine.**
+
+### 28. The description lied where the seam was right
 
 `exitsFrom` reported `climbs: riseOf(stairwell)` — the direction the flight
 rises along its own axis. Half of all stair doorways stand at the top of one.
@@ -1720,7 +2212,7 @@ The four refusals in the first model run (§ RUN.md) cannot be re-attributed —
 that transcript is 0.5.0 — but under 0.7.0 eight readers named a missing
 doorway once between them.
 
-### 22. A citation that quotes nothing was verified
+### 29. A citation that quotes nothing was verified
 
 `sliceOf(a, offset, 0) === ""`, so a citation with an empty quote scored as
 accurate: integrity 1.000 for asserting nothing. A citation with no `quote`
@@ -1732,7 +2224,7 @@ giving every coordinate a second spelling. Shelf 2.5 passed the range checks.
 `verifyClaim()`, which must survive transcripts `apply()` never saw. Coordinates
 are whole numbers inside the grid or the claim is invalid.
 
-### 23. Two tests that compared nothing, and reported ok
+### 30. Two tests that compared nothing, and reported ok
 
 "The piece list matches the collision list exactly" and the reading-room half
 of "every field round-trips through the packing" both filtered on
@@ -1747,7 +2239,7 @@ A third test named a route from memory under a comment promising a scan; the
 route only qualified because its wander stalled (4 in 2,000 did, beside a
 working exit). It scans now.
 
-### 24. The rippled spines — the field was wrong by one slot
+### 31. The rippled spines — the field was wrong by one slot
 
 Roadmap item 4, open longest, "may already be gone — nobody has checked". It
 was not gone. On a second GPU, at the shipped march step of 1.00, a third of a
@@ -1760,17 +2252,23 @@ by their own hash, so beside a shallow volume — or in front of an empty slot �
 the nearest surface is the **side of the neighbour**, and the field said
 further. The march stepped through it.
 
-**Fix:** the nearest slot and its two neighbours, body written once and
-indexed, each culled against the running distance. Clean at step 1.00.
-`?ablate=oneslot` restores the single slot. **Cost:** about 10% of a frame
-facing shelves on the second GPU. **Unmeasured:** the D3D cold link — see
-roadmap item 1.
+**Fix, as the review made it:** the nearest slot and its two neighbours, each
+culled against the running distance. Clean at step 1.00, at about 10% of a
+frame facing shelves on the second GPU.
+
+**This is §22, found a second time.** `main` already carried the same
+diagnosis and the same three-slot fix (§22, three months earlier, +4.6% to
++14% of a frame). The merge ships §22's loop and its `?ablate=book1`; the
+review's loop and its `?ablate=oneslot` are gone. What the duplicate is worth:
+two sessions that could not see each other reached the same cause and the
+same remedy, on different GPUs. **Unmeasured either way:** the D3D cold link
+— see roadmap item 1.
 
 This retracts P3's "the field did not need the work". P3 measured bad-normal
 share on one GPU and three views and concluded the under-relaxation was not
 buying anything. It was buying this.
 
-### 25. Ninety seconds was one backend
+### 32. Ninety seconds was one backend
 
 Every link-time figure here (§15, §18, §20) was taken on one machine through
 ANGLE's D3D backend. Through Metal on Apple silicon the same shader links cold
@@ -1785,8 +2283,10 @@ it timed a 4 ms frame at 0.2 ms. A full-buffer read after every frame does.
 browser gates and any measurement headless. The last hand-written mirror (the
 slot hash in `mapAt`, roadmap 7) went the same day, because proving a shader
 edit pixel-identical became a command: six views, pinned clock, same checksums.
+(`main` had already extracted it, §24, with a check that pins the two slots
+nearest the threshold; the merge keeps that one.)
 
-### 26. A walk that could not be spelled, and a brief that proved it
+### 33. A walk that could not be spelled, and a brief that proved it
 
 The ways-out list calls an exit "wall 0". A pull takes `wall`. A walk takes
 `dir`. A reader who wrote `{"kind":"walk","wall":0}` was told "no crossable
@@ -1798,10 +2298,10 @@ dozen candidate keys at once.
 **Fix:** a walk without a whole-number `dir` is refused with the shape it
 should have had, and `agent-play start` prints all seven shapes. The model
 policy was never exposed — its tool schema names the field. **The lesson** is
-§21's again from the other side: the environment was only usable with a
+§28's again from the other side: the environment was only usable with a
 correct brief, which makes the brief a second statement of the seam.
 
-### 27. A route that began in a sealed shaft, scored as a reader that found nothing
+### 34. A route that began in a sealed shaft, scored as a reader that found nothing
 
 Route numbers hash to a cell, and about one cell in eight is a shaft: no
 shelves, and exits that cannot be crossed. An excursion set down in one has no
