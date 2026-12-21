@@ -117,7 +117,9 @@ function observe(s){
       const menu = actions(s).filter(a => a.kind === "pull")
         .map(a => `wall ${a.wall} shelf ${a.shelf} slot ${a.slot}`);
       out.push("");
-      out.push(`${slots.length} slots here hold a volume. Some to hand:`);
+      /* Rooms differ in how many walls are shelved, and about one slot in 29
+         stands empty, so the count varies; say of how many. */
+      out.push(`${slots.length} of the ${d.shelvedWalls.length * 175} slots here hold a volume (about one in 29 stands empty). Some to hand:`);
       for (const m of menu) out.push(`  ${m}`);
       out.push("You may name any wall, shelf and slot instead -- these are only a sample.");
     }

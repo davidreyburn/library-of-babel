@@ -199,13 +199,13 @@ far set is the 18 routes at 5–7 walks (101, 102, 109, 110, then 112, 116,
 121, 138, 141, 147, 155, 165, 168, 180, 185, 224, 233, 242, run with
 `--routes`). Task met:
 
-| reader | routes 100–111 | the 18 far-stair routes | claims true |
-|---|---|---|---|
-| Opus 5.5 | not run | 15 of 18 | 54 of 54 |
-| Sonnet 5.5 | not run | 13 of 18 | 61 of 62 |
-| Haiku 5.5 | 10 of 12 | 14 of 18 | 100 of 100 |
-| qwen3.5-122b | 9 of 12 | 15 of 18 | 80 of 81 |
-| qwen3.6-35b | 6 of 12 | 8 of 18 | 57 of 57 |
+| reader | routes 100–111, 24 steps | far-stair 18, 24 steps | far-stair 18, 18 steps | claims true |
+|---|---|---|---|---|
+| Opus 5.5 | not run | 15 of 18 | 10 of 18 | 108 of 108 |
+| Sonnet 5.5 | not run | 13 of 18 | 4 of 18 | 120 of 121 |
+| Haiku 5.5 | 10 of 12 | 14 of 18 | 7 of 18 | 162 of 162 |
+| qwen3.5-122b | 9 of 12 | 15 of 18 | 9 of 18 | 129 of 130 |
+| qwen3.6-35b | 6 of 12 | 8 of 18 | 2 of 18 | 90 of 90 |
 
 **At 24 steps this task does not separate the Claude tiers.** On the first
 four far routes they scored 3, 1 and 2 of 4, which looked like a spread; on
@@ -213,21 +213,38 @@ fourteen more each tier met 12, and the local 122B model met 13. Only the
 35B model stands apart, often citing from one or two rooms and never leaving
 them. Every Claude miss has the same shape: three true
 citations on the starting floor, then walking until the steps run out or the
-reader gives up, never having found the stairs. The two failed claims in 354
+reader gives up, never having found the stairs. The two failed claims in the 24-step runs (354)
 were misreadings (one by the 122B model; Sonnet's swapped a Latin e for a Cyrillic one). The far set
 cost about $5 across the three tiers.
 
+**At 18 steps it does.** The same 18 routes with `--budget 18` (the
+`*-far-b18.json` files) leave room for the walk to the stairs and little
+else: Opus 10, the 122B model 9, Haiku 7, Sonnet 4, the 35B model 2. All 257
+claims were true. Seven excursions reached the goal and then ran out of
+steps before reporting (two each by Sonnet and the 122B model, one each by
+the others); the score counts those as not met. The Claude tiers mostly do
+not fail by running out: of Sonnet's 14 misses, 12 reported early with steps
+unspent, nearly all with three true citations from a single floor, as did 8 of Haiku's 11 and
+5 of Opus's 8. The 122B model never stops early, which is most of why it
+sits level with Opus here. Sonnet is lowest at both budgets (17 of 36
+against Opus's 25), which is a lead worth following and not yet a result:
+eighteen routes cannot carry a difference that size with confidence, and
+the two budgets share their routes. The three tiers cost about $6.
+
 **Next, in order:**
-1. **A harder route task, tried on the local models first.** The volume
-   run is done and the answer is that 24 steps is too generous to tell the
-   tiers apart. Fewer steps, or stairs 8 or more walks away, might; the
-   local models cost nothing to find out with, and the Claude tiers are
-   worth paying for only if the local ones show a spread.
-2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
-   Lower priority than 1.
-3. **The assisted/unassisted gap**, still unmeasured.
-4. Small things the readers reported: `integrity --` (no claims) is
-   unexplained in the score, and the menu's slot counts vary without saying why.
+1. **Why the Claude tiers stop early on the route task.** At 18 steps most
+   of their misses are a report filed with steps in hand, not a search cut
+   short. Whether that is the task wording ("then report where you went"),
+   a misjudged step count, or a decision that the stairs are out of reach
+   can be read from the saved transcripts before anything more is run. If
+   it is wording, one changed sentence and a rerun on Haiku and the 122B
+   model (cents) settles it.
+2. **Sonnet below Opus on routes**, 17 of 36 against 25. Worth a fresh set
+   of far-stair routes (`tools/reach.mjs` finds them) only after 1, since a
+   wording fix could move every tier.
+3. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
+   Lowest priority.
+4. **The assisted/unassisted gap**, still unmeasured.
 
 ## Order
 
