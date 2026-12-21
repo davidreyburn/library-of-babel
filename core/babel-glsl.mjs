@@ -24,7 +24,7 @@ uint uhash(uint x){
   x ^= x >> 15; x *= 0x846ca68bu;
   x ^= x >> 16; return x;
 }
-uint cellKey(ivec2 c){ return uhash(uint(c.x + 32768) | (uint(c.y + 32768) << 16)); }
+uint cellKey(ivec2 c){ return uhash((uint(c.x + 32768) & 0xFFFFu) | (uint(c.y + 32768) << 16)); }
 uint studyKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 2654435761u)); }
 uint studyRoll(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 374761393u) ^ 0x2545f491u); }
 uint corrKey(ivec2 c, int fl){ return uhash(cellKey(c) ^ (uint(fl + 32768) * 0x7ed55d16u)); }

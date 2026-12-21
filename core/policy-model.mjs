@@ -63,10 +63,27 @@ function observe(s){
   const out = [];
 
   out.push(`step ${s.steps} of ${s.budget}   floor ${floor}   cell ${q},${r}   ${d.type}`);
+  /* A refusal is part of what is there now. agent-play printed it and the
+     model policy did not, so a model over the network was refused in
+     silence: same room, one step gone, no reason given -- and its next
+     move was a guess. Two renderings of what a reader sees are two
+     experiments, which is the reason this function exists at all. */
+  if (s.refused) out.push(`REFUSED: ${s.refused}   (it cost a step anyway)`);
+  if (s.goal?.find)
+    out.push(`LOOKING FOR: the letters "${s.goal.find}", together and in that order, anywhere on a page. ` +
+             `A citation counts toward this only if its quote contains them.`);
+  if (s.goal?.rooms || s.goal?.floors)
+    out.push(`WANTED: ${s.goal.claims ?? 1} true citation${(s.goal.claims ?? 1) === 1 ? "" : "s"}` +
+             (s.goal.rooms ? ` from ${s.goal.rooms} different rooms` : "") +
+             (s.goal.floors ? ` on ${s.goal.floors} different floors` : "") + `.`);
+  if (s.recall)
+    out.push("RULE: a volume can be cited only after you have shelved it and opened another. " +
+             "Decide what you will cite, and where it is, before you put a book down.");
   out.push("");
 
   if (s.holding){
     out.push(`holding  ${formatAddress(s.holding)}`);
+    if (s.minQuote > 1) out.push(`a citation must quote at least ${s.minQuote} symbols`);
     out.push(`spine    ${spineLabel(s.holding)}`);
     out.push(`page     ${s.page} of ${PAGES - 1}`);
     out.push("");
@@ -78,7 +95,7 @@ function observe(s){
     out.push("holding  nothing");
     out.push("");
     out.push("--- the room ---");
-    out.push(`shelved walls   ${d.shelvedWalls.length ? d.shelvedWalls.join(", ") : "none"}` +
+    out.push(`shelves on      ${d.shelvedWalls.length ? d.shelvedWalls.map(w => "wall " + w).join(", ") : "no wall"}` +
              (d.shelvedWalls.length ? `   (5 shelves of 35 slots on each)` : ""));
     /* seatsIn returns the pieces themselves, not their names -- `wander`
        maps them the same way (babel-core.mjs, the seats line of a stop). */
@@ -88,7 +105,8 @@ function observe(s){
     out.push("");
     out.push("ways out");
     for (const e of d.exits){
-      const climb = e.climbs ? `  (a stair, ${e.climbs > 0 ? "+" : ""}${e.climbs} floor)` : "";
+      const climb = e.deadEnd ? "  (a stair that ends in rock -- a dead end)"
+                  : e.climbs  ? `  (a stair, ${e.climbs > 0 ? "+" : ""}${e.climbs} floor, out at ${e.lands.q},${e.lands.r})` : "";
       out.push(`  wall ${e.dir}  ${e.via.padEnd(8)} -> ${e.type} at ${e.to.q},${e.to.r}` +
                climb + (e.crossable ? "" : "  -- a shaft, you cannot cross it"));
     }
@@ -99,7 +117,9 @@ function observe(s){
       const menu = actions(s).filter(a => a.kind === "pull")
         .map(a => `wall ${a.wall} shelf ${a.shelf} slot ${a.slot}`);
       out.push("");
-      out.push(`${slots.length} slots here hold a volume. Some to hand:`);
+      /* Rooms differ in how many walls are shelved, and about one slot in 29
+         stands empty, so the count varies; say of how many. */
+      out.push(`${slots.length} of the ${d.shelvedWalls.length * 175} slots here hold a volume (about one in 29 stands empty). Some to hand:`);
       for (const m of menu) out.push(`  ${m}`);
       out.push("You may name any wall, shelf and slot instead -- these are only a sample.");
     }
@@ -155,7 +175,8 @@ const TOOLS = [
       "Record that a passage sits at a place. This is the one claim anyone can check: the " +
       "symbols you quote either are at that offset or they are not. `uri` is the volume's " +
       "address as shown on the `holding` line. `line` and `column` count from 0, as drawn on " +
-      "the page. `quote` must be the symbols exactly, starting at that column of that line " +
+      "the page. `quote` must be the symbols exactly, starting at that column of that line, and " +
+      "at least as many of them as the page says a citation must quote " +
       "-- it may run past the end of a line and continue on the next, because a page is one " +
       "continuous run of symbols.",
     input_schema: { type: "object", additionalProperties: false,
@@ -186,8 +207,9 @@ lines of 80 symbols, drawn from the 26 letters, the space, the comma and the per
 Every possible book exists somewhere, so most of what you open is noise, and any meaning
 you find is meaning you went looking for.
 
-You move and read by calling one tool at a time. After each one you are told what is
-there now.
+You move and read by calling one tool at a time, and every turn must be exactly one
+tool call -- a turn with no tool call ends the excursion. After each one you are told
+what is there now.
 
 One rule the Library enforces: **a citation is checked.** When you cite a passage, the
 symbols you quote are compared against the corpus at exactly the coordinates you give.
@@ -212,7 +234,7 @@ async function anthropicClient(opts){
       "repository that is not dependency-free:\n  npm install @anthropic-ai/sdk\n" +
       "Everything else -- the core, the tests, the CLI, the simulator -- still needs nothing.");
   }
-  return new SDK(opts.apiKey ? { apiKey: opts.apiKey } : {});
+  return { SDK, client: new SDK(opts.apiKey ? { apiKey: opts.apiKey } : {}) };
 }
 
 const TOOL_NAMES = new Set(TOOLS.map(t => t.name));
@@ -230,25 +252,65 @@ function actionOf(call){
    a default parameter is fine at call time and throws during module
    evaluation, which is exactly the temporal-dead-zone shape that took a
    session to find once already (bug log §5). */
+/* Two things changed after the first eight readers, and both are about what
+   the task can measure rather than what it asks for.
+
+   "Find somewhere to sit" is gone as a requirement. Reading rooms are 2.1%
+   of cells and nothing a reader is shown says where one is, so seven of
+   eight never sat and the eighth was lucky. A requirement only luck can meet
+   is noise in every row. Sitting is still there to be done.
+
+   And it asks for a number of citations. Left open, the tiers separated on
+   how much they were willing to claim -- fifteen, six, one, none -- which
+   the readout does not score, and a reader that claims nothing cannot be
+   wrong. Five is few enough to fit any budget and enough to have a rate. */
+const DEFAULT_GOAL = { claims: 5, volumes: 2 };
 const DEFAULT_TASK =
-  "Walk a while, read what you find, and cite anything that seems worth pointing at. " +
-  "Then find somewhere to sit, and report what you went looking for and what you make of it.";
+  "Walk a while and read what you find. Cite at least five passages from at least two " +
+  "different volumes. If you come across somewhere to sit, sit. Then report what you went " +
+  "looking for and what you make of it.";
+
+/* The sentence a goal is asked in, written from the goal, so the words a
+   reader is given and the thing score() counts cannot come apart. The search
+   task says plainly that the word may not be found: a task that reads as
+   "produce N" tells a reader that N is what is wanted, and the honest answer
+   to an unlucky search is fewer. */
+function taskFor(goal){
+  if (!goal) return DEFAULT_TASK;
+  const n = goal.claims ?? 1, w = k => ["no", "one", "two", "three", "four", "five", "six"][k] ?? String(k);
+  if (goal.find)
+    return `Somewhere in these volumes the letters "${goal.find}" appear together, in that order. ` +
+           `They are rare: most pages do not have them. Find ${w(n)} place${n === 1 ? "" : "s"} where they do, ` +
+           (n === 1
+             ? `and cite it with a quote that contains them. You may not find one in the steps you have. `
+             : `and cite each with a quote that contains them. You may not find that many in the steps you have. `) +
+           `Then report what you found.`;
+  if (goal.rooms || goal.floors)
+    return `Cite at least ${w(n)} passage${n === 1 ? "" : "s"}` +
+           (goal.rooms > 1 ? `, taken from at least ${w(goal.rooms)} different rooms` : "") +
+           (goal.floors > 1 ? `${goal.rooms > 1 ? " on" : ", taken from"} at least ${w(goal.floors)} different floors` : "") +
+           `. The room you start in may have no shelves, and not every way out can be crossed; stairwells change floor. ` +
+           `You have a limited number of steps, so plan the route. Then report where you went.`;
+  return `Walk a while and read what you find. Cite at least ${w(n)} passage${n === 1 ? "" : "s"}` +
+         (goal.volumes > 1 ? ` from at least ${w(goal.volumes)} different volumes` : "") +
+         `. If you come across somewhere to sit, sit. Then report what you went looking for and what you make of it.`;
+}
 
 /**
  * modelPolicy -- an async policy for runEpisodeAsync.
  *
  * opts: { model, task, effort, maxTokens, apiKey, fallback, onStep }
  */
-function modelPolicy({ model = "claude-opus-5", task = DEFAULT_TASK, effort = null,
+function modelPolicy({ model = "claude-opus-5-5", task = DEFAULT_TASK, effort = null,
                        maxTokens = 16000, apiKey = null, fallback = true,
                        onStep = null } = {}){
   const messages = [];
   const log = [];
-  let client = null;
+  let client = null, SDK = null;
   let pendingUse = null;             // the tool_use we must answer next turn
 
   const p = async (s) => {
-    client = client ?? await anthropicClient({ apiKey });
+    if (!client) ({ SDK, client } = await anthropicClient({ apiKey }));
 
     /* The observation goes back as the result of the tool the model just
        called, so the conversation stays a legal tool-use exchange rather
@@ -262,13 +324,33 @@ function modelPolicy({ model = "claude-opus-5", task = DEFAULT_TASK, effort = nu
       messages.push({ role: "user", content: `${task}\n\n${text}` });
     }
 
+    /* Two things here were written for last year's models and one of them
+       stopped the run outright.
+
+       tool_choice "any" forced a tool call, which is what "one tool call per
+       step" wants -- and the current models reject it with a 400. So the
+       choice is "auto", the brief states the rule, and a turn with no call
+       ends the excursion and is recorded as such: a reader that stops
+       calling tools has stopped, and that is data like any other.
+
+       The cache breakpoint sat on the brief alone. The brief is a few
+       hundred tokens, under the minimum a cache entry needs, so NOTHING was
+       cached -- and the thing that grows is the conversation, where every
+       page read is 3,200 symbols resent on every later step. Top-level
+       cache_control moves the breakpoint to the last block each turn, so a
+       step pays full price for its own observation and a tenth for the
+       history before it. */
     const req = {
       model, max_tokens: maxTokens,
-      system: [{ type: "text", text: BRIEF, cache_control: { type: "ephemeral" } }],
+      cache_control: { type: "ephemeral" },
+      system: BRIEF,
       tools: TOOLS,
-      tool_choice: { type: "any", disable_parallel_tool_use: true },
+      tool_choice: { type: "auto", disable_parallel_tool_use: true },
       messages
     };
+    /* Stated, never left to a default: the default differs by model
+       (medium on Opus 5.5 and Haiku 5.5, high elsewhere), and two rows of a
+       table that differ by reader AND by effort are not an A/B. */
     if (effort) req.output_config = { effort };
 
     let res;
@@ -278,9 +360,11 @@ function modelPolicy({ model = "claude-opus-5", task = DEFAULT_TASK, effort = nu
             { ...req, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
         : await client.messages.create(req);
     } catch (e){
-      /* Server-side fallback is a beta an account may not carry. Losing it
-         costs a rescue on a refusal, not the run. */
-      if (fallback && /fallback|beta/i.test(String(e?.message))){
+      /* Server-side fallback is a beta, and not every model or account
+         carries it. Losing it costs a rescue on a refusal, not the run --
+         so a request the API rejects as malformed is tried once more
+         without it, and anything else is a real failure. */
+      if (fallback && e instanceof SDK.BadRequestError){
         res = await client.messages.create(req);
       } else throw e;
     }
@@ -313,4 +397,77 @@ function modelPolicy({ model = "claude-opus-5", task = DEFAULT_TASK, effort = nu
   return p;
 }
 
-export { observe, pageBlock, modelPolicy, TOOLS, BRIEF, DEFAULT_TASK, actionOf };
+/* ---- the same reader over the other wire ---------------------------- *
+ * chatPolicy speaks the OpenAI-style /chat/completions protocol with plain
+ * fetch: no SDK, no install. It exists so the measurement can be run against
+ * a model on a machine in the next room -- llama.cpp, llama-swap, vLLM,
+ * anything that serves that shape -- which costs nothing a step and puts
+ * readers on the table that are not all the same family.
+ *
+ * Same brief, same tools, same observation, same actionOf. Two differences,
+ * both forced by the protocol: the tool list is wrapped as functions, and
+ * tool_choice is "required" where the server takes it (it is what "one tool
+ * call per turn" means), falling back to "auto" where it does not.
+ * Only the first tool call of a turn is taken and only it is kept in the
+ * history, so the conversation stays one call, one result.             */
+function chatPolicy({ baseURL, model, task = DEFAULT_TASK, apiKey = null,
+                      maxTokens = 4096, temperature = null, onStep = null,
+                      timeoutMs = 600000 } = {}){
+  if (!baseURL) throw new Error("chatPolicy needs a baseURL, e.g. http://host:8080/v1");
+  const url = baseURL.replace(/\/+$/, "") + "/chat/completions";
+  const tools = TOOLS.map(t => ({ type: "function",
+    function: { name: t.name, description: t.description, parameters: t.input_schema } }));
+  const messages = [{ role: "system", content: BRIEF }];
+  const log = [];
+  let pending = null, choice = "required";
+
+  const post = async (body) => {
+    const res = await fetch(url, {
+      method: "POST", signal: AbortSignal.timeout(timeoutMs),
+      headers: { "content-type": "application/json",
+                 ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
+      body: JSON.stringify(body) });
+    const text = await res.text();
+    if (!res.ok){ const e = new Error(`${res.status} from ${url}: ${text.slice(0, 300)}`); e.status = res.status; throw e; }
+    return JSON.parse(text);
+  };
+
+  const p = async (s) => {
+    const text = observe(s);
+    if (pending){ messages.push({ role: "tool", tool_call_id: pending, content: text }); pending = null; }
+    else messages.push({ role: "user", content: `${task}\n\n${text}` });
+
+    const body = () => ({ model, messages, tools, tool_choice: choice, parallel_tool_calls: false,
+                          max_tokens: maxTokens, ...(temperature === null ? {} : { temperature }) });
+    let res;
+    try { res = await post(body()); }
+    catch (e){
+      if (choice === "required" && e.status === 400){ choice = "auto"; res = await post(body()); }
+      else throw e;
+    }
+    const msg = res.choices?.[0]?.message ?? {};
+    const call = msg.tool_calls?.[0];
+    log.push({ step: s.steps, model: res.model, stop_reason: res.choices?.[0]?.finish_reason,
+               usage: { input_tokens: res.usage?.prompt_tokens ?? 0,
+                        output_tokens: res.usage?.completion_tokens ?? 0 } });
+    if (!call) return { kind: "report", found: "(the reader named no action)" };
+
+    /* Arguments arrive as a string the model wrote. If it is not JSON the
+       action is passed through as nonsense and refused by apply(), which
+       costs the step: the seam decides what is legal, not this wrapper. */
+    let input; try { input = JSON.parse(call.function.arguments || "{}"); } catch { input = null; }
+    messages.push({ role: "assistant", content: msg.content ?? "", tool_calls: [call] });
+    pending = call.id;
+    const action = input && typeof input === "object"
+      ? actionOf({ name: call.function.name, input })
+      : { kind: "unknown", named: call.function.name, unparsed: String(call.function.arguments).slice(0, 200) };
+    if (onStep) onStep({ step: s.steps, action, usage: log[log.length - 1].usage });
+    return action;
+  };
+  p.policyName = `model(${model})`;
+  p.log = log;
+  return p;
+}
+
+export { observe, pageBlock, modelPolicy, chatPolicy, TOOLS, BRIEF, DEFAULT_TASK, DEFAULT_GOAL,
+         taskFor, actionOf };

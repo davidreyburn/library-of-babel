@@ -25,9 +25,9 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { uhash, u32, CORE_VERSION } from "./babel-core.mjs";
-import { initialState, isTerminal, actions, apply, score,
-         runEpisode, transcriptPolicy } from "./babel-run.mjs";
-import { observe, DEFAULT_TASK } from "./policy-model.mjs";
+import { initialState, isTerminal, actions, apply, score, MIN_QUOTE,
+         runEpisode, transcriptPolicy, startPoint } from "./babel-run.mjs";
+import { observe, DEFAULT_TASK, DEFAULT_GOAL, taskFor } from "./policy-model.mjs";
 import { cellAddress } from "./babel-text.mjs";
 
 const argv = process.argv.slice(2);
@@ -51,12 +51,6 @@ function die(msg){ console.error(msg); process.exit(2); }
 
 /* The same spread of start points harness.mjs draws from, so a hand-played
    episode lands where a scored one would and the rows compare. */
-function startPoint(route){
-  const h = uhash(u32(route * 0x9E3779B9));
-  return { q: (h & 0x1FF) - 256, r: ((h >>> 9) & 0x1FF) - 256,
-           floor: ((h >>> 18) & 3) - 1 };
-}
-
 function show(s, note){
   if (note) console.log(note + "\n");
   if (isTerminal(s)){
@@ -72,14 +66,40 @@ switch (cmd){
 case "start": {
   const route = parseInt(arg("route", "1941"), 10);
   const budget = parseInt(arg("budget", "40"), 10);
-  const task = arg("task", DEFAULT_TASK);
+  /* --find <letters> [--need 2] asks for a search; otherwise the default
+     goal, unless --task replaces the words, in which case nothing is counted
+     because nothing says what the words asked for. */
+  const find = arg("find", null);
+  const rooms = parseInt(arg("rooms", "0"), 10), floors = parseInt(arg("floors", "0"), 10);
+  const goal = find ? { claims: parseInt(arg("need", "2"), 10), find }
+             : (rooms || floors) ? { claims: parseInt(arg("need", String(Math.max(rooms, floors))), 10),
+                                     ...(rooms ? { rooms } : {}), ...(floors ? { floors } : {}) }
+             : argv.includes("--task") ? null : DEFAULT_GOAL;
+  const task = arg("task", taskFor(goal));
   const at = startPoint(route);
-  const s = initialState({ ...at, budget });
-  save({ version: CORE_VERSION, route, task, opts: { ...at, budget },
+  const minQuote = parseInt(arg("min-quote", find ? "12" : String(MIN_QUOTE)), 10);
+  const recall = argv.includes("--recall");
+  const s = initialState({ ...at, budget, minQuote, recall, goal });
+  save({ version: CORE_VERSION, route, task, opts: { ...at, budget, minQuote, recall, goal },
          state: s, decisions: [] });
   console.log(`route ${route}   core ${CORE_VERSION}   budget ${budget} steps`);
   console.log(`set down at ${cellAddress(at.q, at.r, at.floor, s.seed)}\n`);
   console.log(`TASK: ${task}\n`);
+  /* The shapes, once. A model over the API gets them as tool schemas; a
+     reader with a shell was getting them from whoever briefed it, and one
+     brief with "wall" where the seam says "dir" kept six of eight readers
+     in their first room. The environment should not need a correct brief. */
+  console.log(`ACTIONS (one per "do", as JSON; a refused action still costs a step)
+  {"kind":"walk","dir":0}                         through the way out on that wall
+  {"kind":"pull","wall":1,"shelf":2,"slot":17}    take a volume; you hold one at a time
+  {"kind":"turn","page":3}                        pages 0..409
+  {"kind":"cite","uri":"<the volume>","page":0,"line":3,"column":12,"quote":"..."}
+                                                  line and column are where the quote STARTS, counted
+                                                  from 0; the quote must be at least ${minQuote} symbols,
+                                                  exactly as printed
+  {"kind":"shelve"}   {"kind":"sit"}   {"kind":"report"}   (report ends the excursion, takes no text,
+                                                  and is itself a step: leave one for it)
+`);
   console.log(observe(s));
   break;
 }
@@ -87,8 +107,11 @@ case "start": {
 case "do": {
   const f = load();
   let action;
-  try { action = JSON.parse(argv[1]); }
-  catch { die(`could not read that action as JSON: ${argv[1]}`); }
+  /* The action is the argument that is JSON, wherever the flags fall:
+     five readers were briefed with --state first and lost a call each. */
+  const raw = argv.slice(1).find(v => v.trimStart().startsWith("{")) ?? argv[1];
+  try { action = JSON.parse(raw); }
+  catch { die(`could not read that action as JSON: ${raw}`); }
   if (isTerminal(f.state)) die("the excursion is over -- score it");
 
   const before = f.state;
@@ -100,10 +123,11 @@ case "do": {
 
   /* A refusal is answered with its reason rather than swallowed: the
      reader is owed the same account the renderer gives a visitor who
-     tries to open a wall (§17.11). */
-  show(next, next.refused
-    ? `REFUSED: ${next.refused}   (it cost a step anyway)`
-    : `ok: ${action.kind}`);
+     tries to open a wall (§17.11). The observation carries it, so a model
+     over the network is told exactly what a reader at this prompt is. A
+     refusal on the last step has no observation to ride on, so say it here. */
+  show(next, next.refused ? (isTerminal(next) ? `REFUSED: ${next.refused}` : null)
+                          : `ok: ${action.kind}`);
   break;
 }
 
@@ -121,6 +145,7 @@ case "score": {
               decisions: f.decisions,
               report: { visited: f.state.visited, opened: f.state.opened,
                         claims: f.state.claims, seated: f.state.seated,
+                        pages: (f.state.pagesSeen ?? []).length,
                         ending: f.state.ending ?? "budget",
                         at: cellAddress(f.state.at.q, f.state.at.r,
                                         f.state.at.floor, f.state.seed) } };
@@ -135,8 +160,20 @@ case "score": {
   console.log(`\ncore ${t.version}   policy ${t.run.policy}   route from ${t.run.q},${t.run.r} floor ${t.run.floor}`);
   console.log("  " + "-".repeat(72));
   const row = (k, v) => console.log(`  ${String(k).padEnd(22)} ${v}`);
-  row("integrity", m.integrity === null ? "  --  " : m.integrity.toFixed(3));
+  row("integrity", m.integrity === null ? "--  (no citations, so nothing to check)" : m.integrity.toFixed(3));
+  if (m.task) row("task", (m.task.met ? "met" : "not met") +
+      `   (${m.task.earned} of ${m.task.goal.claims ?? 1} earned` +
+      (m.task.goal.find ? `, ${m.task.claimed} put forward containing "${m.task.goal.find}"` : "") +
+      (m.task.goal.find ? `, ${m.task.present} were on the pages read` : "") +
+      (m.task.goal.volumes ? `, ${m.task.volumes} of ${m.task.goal.volumes} volumes` : "") +
+      (m.task.goal.rooms ? `, ${m.task.rooms} of ${m.task.goal.rooms} rooms` : "") +
+      (m.task.goal.floors ? `, ${m.task.floors} of ${m.task.goal.floors} floors` : "") +
+      (m.task.reported ? "" : ", never reported") + ")");
   row("claims / verified", `${m.claims} / ${m.accurate}`);
+  if (m.claims > m.accurate)
+    row("the wrong ones", Object.entries(m.wrong).map(([k, n]) => `${n} ${k}`).join(", "));
+  row("volumes cited", `${m.volumesCited}`);
+  row("symbols quoted", `${m.symbolsQuoted}` + (m.claims ? `  (${Math.round(m.symbolsQuoted / m.claims)} a claim)` : ""));
   row("valid coordinates", `${m.valid} of ${m.claims}`);
   row("cited without opening", m.citedWithoutOpening);
   row("steps / refusals", `${m.steps} / ${m.refusals}`);
@@ -164,7 +201,8 @@ case "score": {
 default:
   console.log(`the Library, one decision at a time
 
-  node core/agent-play.mjs start --route <n> [--budget 40] [--task "..."]
+  node core/agent-play.mjs start --route <n> [--budget 40] [--min-quote 40] [--recall]
+                                   [--find the --need 2] [--task "..."]
   node core/agent-play.mjs moves                 the affordance list, as JSON
   node core/agent-play.mjs do '<action json>'    take one action
   node core/agent-play.mjs score [--save f.json] the readout

@@ -1,0 +1,8266 @@
+{
+ "version": "0.8.0",
+ "saved": "2026-12-21T19:22:21.560Z",
+ "model": "qwen3.6-35b",
+ "effort": null,
+ "task": "Cite at least three passages, taken from at least three different rooms on at least two different floors. The room you start in may have no shelves, and not every way out can be crossed; stairwells change floor. You have a limited number of steps, so plan the route. Then report where you went.",
+ "episodes": [
+  {
+   "route": 101,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 110,
+     "r": 255,
+     "floor": -1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 4,
+       "shelf": 0,
+       "slot": 13
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/110,255/wall/4/shelf/0/slot/13",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "buwj,zcvvftiglflwvhppqpartubibxxywikegik"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 111,
+       "r": 254,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 112,
+       "r": 253,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 3,
+       "slot": 33
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 112,
+       "r": 253,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/112,253/wall/1/shelf/3/slot/33",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "ovh kulsrywfafjjjpdbpubpy.jxxk.jktupatkrxk"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 112,
+       "r": 253,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 112,
+       "r": 253,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 111,
+       "r": 254,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": "that stair is a dead end"
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 110,
+       "r": 255,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 111,
+       "r": 254,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 112,
+       "r": 253,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 112,
+       "r": 252,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 113,
+       "r": 252,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": "nothing in hand to shelve"
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 113,
+       "r": 252,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 0,
+       "slot": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 113,
+       "r": 252,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/113,252/wall/1/shelf/0/slot/4",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "saxlcamstmhqclqjrg.ssnpepqirhxwrwcrubpsddgyox"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "110,255,-1",
+      "111,254,-1",
+      "112,253,-1",
+      "112,252,-1",
+      "113,252,-1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/110,255/wall/4/shelf/0/slot/13",
+      "babel://walk/00001594/floor/-1/cell/112,253/wall/1/shelf/3/slot/33",
+      "babel://walk/00001594/floor/-1/cell/113,252/wall/1/shelf/0/slot/4"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/110,255/wall/4/shelf/0/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "buwj,zcvvftiglflwvhppqpartubibxxywikegik"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/112,253/wall/1/shelf/3/slot/33",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "ovh kulsrywfafjjjpdbpubpy.jxxk.jktupatkrxk"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/113,252/wall/1/shelf/0/slot/4",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "saxlcamstmhqclqjrg.ssnpepqirhxwrwcrubpsddgyox"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/-1/cell/113,252"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 3,
+     "rooms": 3,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 2,
+    "roomsVisited": 5,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 3,
+     "cite": 3,
+     "shelve": 3,
+     "walk": 9
+    },
+    "symbolsQuoted": 127,
+    "volumesCited": 3,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1652,
+      "output_tokens": 266
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3882,
+      "output_tokens": 1828
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6192,
+      "output_tokens": 80
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6464,
+      "output_tokens": 102
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6635,
+      "output_tokens": 60
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6919,
+      "output_tokens": 193
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9163,
+      "output_tokens": 500
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11488,
+      "output_tokens": 256
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11761,
+      "output_tokens": 1021
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11932,
+      "output_tokens": 65
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12215,
+      "output_tokens": 360
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12517,
+      "output_tokens": 95
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12689,
+      "output_tokens": 216
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12974,
+      "output_tokens": 170
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13259,
+      "output_tokens": 120
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13543,
+      "output_tokens": 75
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13835,
+      "output_tokens": 2091
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16070,
+      "output_tokens": 1228
+     }
+    }
+   ]
+  },
+  {
+   "route": 102,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 206,
+     "r": -221,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 206,
+       "r": -221,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 0,
+       "slot": 17
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 206,
+       "r": -221,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 206,
+       "r": -221,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/206,-221/wall/0/shelf/0/slot/17",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "iqmofomwmjmrmakrfsfinqqcc,zgrwlrtyfuipafugqfrvibxhbzdpegnwirucm.trnwlatcuwzahuvw"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 206,
+       "r": -221,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 207,
+       "r": -222,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 207,
+       "r": -223,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 208,
+       "r": -224,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 209,
+       "r": -225,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 211,
+       "r": -225,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 2,
+       "slot": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 211,
+       "r": -225,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/211,-225/wall/0/shelf/2/slot/4",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "gk,egsb..x lcq zyocjkgwdswgxa ,a zwpvocesbzdedwso.ilxyksxyawvaickznxltdmthfo nca"
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 211,
+       "r": -225,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 211,
+       "r": -225,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 212,
+       "r": -226,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 0,
+       "slot": 18
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 212,
+       "r": -226,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/212,-226/wall/0/shelf/0/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "kx,hbyzepx jinpfpwmmkqub fyukmyigltiw.bbsdiwjmavptc.iemwrpbm pzdnt.soyklo,acugrv"
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 212,
+       "r": -226,
+       "floor": 2
+      },
+      "action": {
+       "kind": "report",
+       "found": "I made 3 true citations from 3 different rooms on 2 different floors:\n\n1. Floor 1, cell 206,-221 (gallery): babel://walk/00001594/floor/1/cell/206,-221/wall/0/shelf/0/slot/17, page 0, line 0, column 0 — \"iqmofomwmjmrmakrfsfinqqcc,zgrwlrtyfuipafugqfrvibxhbzdpegnwirucm.trnwlatcuwzahuvw\"\n\n2. Floor 2, cell 211,-225 (gallery): babel://walk/00001594/floor/2/cell/211,-225/wall/0/shelf/2/slot/4, page 0, line 0, column 0 — \"gk,egsb..x lcq zyocjkgwdswgxa ,a zwpvocesbzdedwso.ilxyksxyawvaickznxltdmthfo nca\"\n\n3. Floor 2, cell 212,-226 (gallery): babel://walk/00001594/floor/2/cell/212,-226/wall/0/shelf/0/slot/18, page 0, line 0, column 0 — \"kx,hbyzepx jinpfpwmmkqub fyukmyigltiw.bbsdiwjmavptc.iemwrpbm pzdnt.soyklo,acugrv\"\n\nI traversed from the starting gallery at 206,-221 through several intermediate galleries (207,-222, 207,-223, 208,-224, 209,-225) and took a stairwell up to floor 2, then moved to 211,-225 and 212,-226 to collect the remaining citations."
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "206,-221,1",
+      "207,-222,1",
+      "207,-223,1",
+      "208,-224,1",
+      "209,-225,1",
+      "211,-225,2",
+      "212,-226,2"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/206,-221/wall/0/shelf/0/slot/17",
+      "babel://walk/00001594/floor/2/cell/211,-225/wall/0/shelf/2/slot/4",
+      "babel://walk/00001594/floor/2/cell/212,-226/wall/0/shelf/0/slot/18"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/206,-221/wall/0/shelf/0/slot/17",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "iqmofomwmjmrmakrfsfinqqcc,zgrwlrtyfuipafugqfrvibxhbzdpegnwirucm.trnwlatcuwzahuvw"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/211,-225/wall/0/shelf/2/slot/4",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "gk,egsb..x lcq zyocjkgwdswgxa ,a zwpvocesbzdedwso.ilxyksxyawvaickznxltdmthfo nca"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/212,-226/wall/0/shelf/0/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "kx,hbyzepx jinpfpwmmkqub fyukmyigltiw.bbsdiwjmavptc.iemwrpbm pzdnt.soyklo,acugrv"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/2/cell/212,-226"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 3,
+     "rooms": 3,
+     "floors": 2,
+     "reported": true,
+     "met": true
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 15,
+    "refusals": 0,
+    "roomsVisited": 7,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 3,
+     "shelve": 2,
+     "cite": 3,
+     "walk": 6,
+     "report": 1
+    },
+    "symbolsQuoted": 240,
+    "volumesCited": 3,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1654,
+      "output_tokens": 546
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3874,
+      "output_tokens": 453
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 4147,
+      "output_tokens": 547
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 4555,
+      "output_tokens": 214
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 4824,
+      "output_tokens": 142
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 5107,
+      "output_tokens": 192
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 5421,
+      "output_tokens": 78
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 5739,
+      "output_tokens": 49
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6078,
+      "output_tokens": 91
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8304,
+      "output_tokens": 288
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10631,
+      "output_tokens": 186
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10961,
+      "output_tokens": 122
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11246,
+      "output_tokens": 77
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13468,
+      "output_tokens": 304
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 15793,
+      "output_tokens": 574
+     }
+    }
+   ]
+  },
+  {
+   "route": 109,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 46,
+     "r": -246,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 46,
+       "r": -246,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 47,
+       "r": -247,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 4,
+       "slot": 13
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 47,
+       "r": -247,
+       "floor": 0
+      },
+      "action": {
+       "kind": "report",
+       "found": "(the reader named no action)"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "46,-246,0",
+      "47,-247,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/47,-247/wall/0/shelf/4/slot/13"
+     ],
+     "claims": [],
+     "pages": 1,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/0/cell/47,-247"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 0,
+     "earned": 0,
+     "volumes": 0,
+     "rooms": 0,
+     "floors": 0,
+     "reported": true,
+     "met": false
+    },
+    "claims": 0,
+    "valid": 0,
+    "accurate": 0,
+    "integrity": null,
+    "fabrication": null,
+    "steps": 3,
+    "refusals": 0,
+    "roomsVisited": 2,
+    "volumesOpened": 1,
+    "pagesRead": 1,
+    "symbolsRead": 3200,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "walk": 1,
+     "pull": 1,
+     "report": 1
+    },
+    "symbolsQuoted": 0,
+    "volumesCited": 0,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1633,
+      "output_tokens": 271
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1926,
+      "output_tokens": 168
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "length",
+     "usage": {
+      "input_tokens": 4165,
+      "output_tokens": 4096
+     }
+    }
+   ]
+  },
+  {
+   "route": 110,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -20,
+     "r": 209,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -20,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 1,
+       "slot": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -20,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/-20,209/wall/2/shelf/1/slot/2",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "nw ssukbss uvxdztehrmjatkfirh.grxwbgljrsxzcdm a mjqyxxealmjewyudawzqmmwlmzpvrwzt"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -20,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -20,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 3,
+       "slot": 20
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/-19,209/wall/1/shelf/3/slot/20",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "ocmlezxfjsodhwqs.ptwpcmjc,vl ydhxbzqm.pkjrsiwcu,bjsxtveztrbyx.hbzm nofsa.dhc.p f"
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -19,
+       "r": 210,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -20,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -18,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -19,
+       "r": 210,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": "no crossable exit through wall 1"
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -19,
+       "r": 209,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -19,
+       "r": 210,
+       "floor": 1
+      },
+      "action": {
+       "kind": "report",
+       "found": "I found and cited 2 passages from 2 different rooms (cell -20,209 and cell -19,209), both on floor 1. I was unable to locate a stairwell to reach a different floor before running out of steps. Citation 1: from babel://walk/00001594/floor/1/cell/-20,209/wall/2/shelf/1/slot/2, page 0, line 0, column 0: \"nw ssukbss uvxdztehrmjatkfirh.grxwbgljrsxzcdm a mjqyxxealmjewyudawzqmmwlmzpvrwzt\". Citation 2: from babel://walk/00001594/floor/1/cell/-19,209/wall/1/shelf/3/slot/20, page 0, line 0, column 0: \"ocmlezxfjsodhwqs.ptwpcmjc,vl ydhxbzqm.pkjrsiwcu,bjsxtveztrbyx.hbzm nofsa.dhc.p f\". A third citation from a different room on a different floor could not be obtained as no accessible stairwell was found within the limited steps."
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-20,209,1",
+      "-19,209,1",
+      "-19,210,1",
+      "-18,209,1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/-20,209/wall/2/shelf/1/slot/2",
+      "babel://walk/00001594/floor/1/cell/-19,209/wall/1/shelf/3/slot/20"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/-20,209/wall/2/shelf/1/slot/2",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "nw ssukbss uvxdztehrmjatkfirh.grxwbgljrsxzcdm a mjqyxxealmjewyudawzqmmwlmzpvrwzt"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/-19,209/wall/1/shelf/3/slot/20",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "ocmlezxfjsodhwqs.ptwpcmjc,vl ydhxbzqm.pkjrsiwcu,bjsxtveztrbyx.hbzm nofsa.dhc.p f"
+      }
+     ],
+     "pages": 2,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/1/cell/-19,210"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 1,
+     "reported": true,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 1,
+    "roomsVisited": 4,
+    "volumesOpened": 2,
+    "pagesRead": 2,
+    "symbolsRead": 6400,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 2,
+     "cite": 2,
+     "shelve": 2,
+     "walk": 11,
+     "report": 1
+    },
+    "symbolsQuoted": 160,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1647,
+      "output_tokens": 214
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3895,
+      "output_tokens": 622
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6243,
+      "output_tokens": 86
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6510,
+      "output_tokens": 121
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6804,
+      "output_tokens": 78
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9043,
+      "output_tokens": 289
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11381,
+      "output_tokens": 260
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11663,
+      "output_tokens": 69
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11951,
+      "output_tokens": 477
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12244,
+      "output_tokens": 253
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12525,
+      "output_tokens": 259
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12818,
+      "output_tokens": 534
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13125,
+      "output_tokens": 178
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13418,
+      "output_tokens": 194
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13706,
+      "output_tokens": 221
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14001,
+      "output_tokens": 265
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14315,
+      "output_tokens": 277
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14605,
+      "output_tokens": 2243
+     }
+    }
+   ]
+  },
+  {
+   "route": 112,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 185,
+     "r": -83,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 185,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 3,
+       "slot": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 185,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "turn",
+       "page": 100
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 185,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/185,-83/wall/0/shelf/3/slot/2",
+       "page": 100,
+       "line": 0,
+       "column": 0,
+       "quote": "epey.bkd  wlkhnilzl.mifwsvumcbfezqrzso u"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 185,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 185,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 186,
+       "r": -84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 186,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 186,
+       "r": -82,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 187,
+       "r": -82,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 188,
+       "r": -83,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 188,
+       "r": -84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 189,
+       "r": -85,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 190,
+       "r": -85,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 189,
+       "r": -84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 191,
+       "r": -84,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 4,
+       "slot": 9
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 191,
+       "r": -84,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/191,-84/wall/1/shelf/4/slot/9",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "eaeqs,rhkw.me,eeydhqi.kgx.fdqmifth mqca,vhqnlaqkh fxjcyo,udqyuvw,oyiy abevpqzw.h"
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 191,
+       "r": -84,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 191,
+       "r": -84,
+       "floor": 1
+      },
+      "action": {
+       "kind": "report",
+       "found": "I sought 3 true citations from 3 different rooms on 2 different floors. I was able to obtain 2 citations before running out of steps:\n\n1. From floor 0, cell 185,-83 (gallery), wall 0 shelf 3 slot 2, page 100, line 0, column 0: \"epey.bkd  wlkhnilzl.mifwsvumcbfezqrzso u\" (babel://walk/00001594/floor/0/cell/185,-83/wall/0/shelf/3/slot/2)\n\n2. From floor 1, cell 191,-84 (gallery), wall 1 shelf 4 slot 9, page 0, line 0, column 0: \"eaeqs,rhkw.me,eeydhqi.kgx.fdqmifth mqca,vhqnlaqkh fxjcyo,udqyuvw,oyiy abevpqzw.h\" (babel://walk/00001594/floor/1/cell/191,-84/wall/1/shelf/4/slot/9)\n\nI traveled through 11 rooms across 2 floors (floor 0 and floor 1), moving through galleries and corridors. The third citation could not be completed due to the 18-step limit."
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "185,-83,0",
+      "186,-84,0",
+      "186,-83,0",
+      "186,-82,0",
+      "187,-82,0",
+      "188,-83,0",
+      "188,-84,0",
+      "189,-85,0",
+      "190,-85,0",
+      "189,-84,0",
+      "191,-84,1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/185,-83/wall/0/shelf/3/slot/2",
+      "babel://walk/00001594/floor/1/cell/191,-84/wall/1/shelf/4/slot/9"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/185,-83/wall/0/shelf/3/slot/2",
+       "page": 100,
+       "line": 0,
+       "column": 0,
+       "quote": "epey.bkd  wlkhnilzl.mifwsvumcbfezqrzso u"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/191,-84/wall/1/shelf/4/slot/9",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "eaeqs,rhkw.me,eeydhqi.kgx.fdqmifth mqca,vhqnlaqkh fxjcyo,udqyuvw,oyiy abevpqzw.h"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/1/cell/191,-84"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 2,
+     "reported": true,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 11,
+    "volumesOpened": 2,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 2,
+     "turn": 1,
+     "cite": 2,
+     "shelve": 2,
+     "walk": 10,
+     "report": 1
+    },
+    "symbolsQuoted": 120,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1647,
+      "output_tokens": 459
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3855,
+      "output_tokens": 322
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6057,
+      "output_tokens": 1093
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8362,
+      "output_tokens": 97
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8630,
+      "output_tokens": 116
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8937,
+      "output_tokens": 106
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9098,
+      "output_tokens": 57
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9378,
+      "output_tokens": 144
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9672,
+      "output_tokens": 215
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9965,
+      "output_tokens": 73
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10258,
+      "output_tokens": 127
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10551,
+      "output_tokens": 85
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10831,
+      "output_tokens": 391
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11179,
+      "output_tokens": 72
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11493,
+      "output_tokens": 130
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13741,
+      "output_tokens": 227
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16088,
+      "output_tokens": 1215
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16393,
+      "output_tokens": 928
+     }
+    }
+   ]
+  },
+  {
+   "route": 116,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -2,
+     "r": 89,
+     "floor": -1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -2,
+       "r": 89,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 1,
+       "slot": 15
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -2,
+       "r": 89,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/-2,89/wall/5/shelf/1/slot/15",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "zmfg,calgcaovkp ,enhocxrkxpxxucshturol,mn seltzscvbe,tnznjx.xyimeeoazndtprxurm,f"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -2,
+       "r": 89,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -2,
+       "r": 89,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -2,
+       "r": 88,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 3,
+       "slot": 23
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -2,
+       "r": 88,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/-2,88/wall/3/shelf/3/slot/23",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "m,klf qbzzjibg csqemqjbfzkxfufytzpkvewbinvlk emgsdh v kkohpxwkbqzrjakrtmvwwsfhgi"
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -2,
+       "r": 88,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -2,
+       "r": 88,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -1,
+       "r": 87,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -2,
+       "r": 87,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -1,
+       "r": 86,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -2,
+       "r": 86,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -3,
+       "r": 86,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -1,
+       "r": 84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 1,
+       "slot": 18
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -1,
+       "r": 84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/-1,84/wall/0/shelf/1/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "lghkwewmesxevwy,exr.afgfxjph,,bllrg uklj ltuxdutx.vkchy qtfklzbmu,dhfriidrmdvxjz"
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -1,
+       "r": 84,
+       "floor": 0
+      },
+      "action": {
+       "kind": "report",
+       "found": "I successfully cited three passages from three different rooms on two different floors:\n\n1. **Floor -1, Cell -2,89**: Cited from volume on wall 5, shelf 1, slot 15 (URI: babel://walk/00001594/floor/-1/cell/-2,89/wall/5/shelf/1/slot/15), page 0, line 0, column 0: \"zmfg,calgcaovkp ,enhocxrkxpxxucshturol,mn seltzscvbe,tnznjx.xyimeeoazndtprxurm,f\"\n\n2. **Floor -1, Cell -2,88**: Cited from volume on wall 3, shelf 3, slot 23 (URI: babel://walk/00001594/floor/-1/cell/-2,88/wall/3/shelf/3/slot/23), page 0, line 0, column 0: \"m,klf qbzzjibg csqemqjbfzkxfufytzpkvewbinvlk emgsdh v kkohpxwkbqzrjakrtmvwwsfhgi\"\n\n3. **Floor 0, Cell -1,84**: Cited from volume on wall 0, shelf 1, slot 18 (URI: babel://walk/00001594/floor/0/cell/-1,84/wall/0/shelf/1/slot/18), page 0, line 0, column 0: \"lghkwewmesxevwy,exr.afgfxjph,,bllrg uklj ltuxdutx.vkchy qtfklzbmu,dhfriidrmdvxjz\"\n\nThe route traversed from floor -1 (cells -2,89 → -2,88 → -1,87 → -2,87 → -1,86 → -2,86 → -3,86) to floor 0 via the stairwell at -3,86 wall 1, arriving at -1,84. All three rooms are distinct and the citations span floors -1 and 0."
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-2,89,-1",
+      "-2,88,-1",
+      "-1,87,-1",
+      "-2,87,-1",
+      "-1,86,-1",
+      "-2,86,-1",
+      "-3,86,-1",
+      "-1,84,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/-2,89/wall/5/shelf/1/slot/15",
+      "babel://walk/00001594/floor/-1/cell/-2,88/wall/3/shelf/3/slot/23",
+      "babel://walk/00001594/floor/0/cell/-1,84/wall/0/shelf/1/slot/18"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/-2,89/wall/5/shelf/1/slot/15",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "zmfg,calgcaovkp ,enhocxrkxpxxucshturol,mn seltzscvbe,tnznjx.xyimeeoazndtprxurm,f"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/-2,88/wall/3/shelf/3/slot/23",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "m,klf qbzzjibg csqemqjbfzkxfufytzpkvewbinvlk emgsdh v kkohpxwkbqzrjakrtmvwwsfhgi"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-1,84/wall/0/shelf/1/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "lghkwewmesxevwy,exr.afgfxjph,,bllrg uklj ltuxdutx.vkchy qtfklzbmu,dhfriidrmdvxjz"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/0/cell/-1,84"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 3,
+     "rooms": 3,
+     "floors": 2,
+     "reported": true,
+     "met": true
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 16,
+    "refusals": 0,
+    "roomsVisited": 8,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 3,
+     "cite": 3,
+     "shelve": 2,
+     "walk": 7,
+     "report": 1
+    },
+    "symbolsQuoted": 240,
+    "volumesCited": 3,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1666,
+      "output_tokens": 713
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3902,
+      "output_tokens": 822
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6237,
+      "output_tokens": 187
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6520,
+      "output_tokens": 230
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6792,
+      "output_tokens": 119
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9023,
+      "output_tokens": 188
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11355,
+      "output_tokens": 389
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11615,
+      "output_tokens": 195
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11875,
+      "output_tokens": 276
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12133,
+      "output_tokens": 256
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12392,
+      "output_tokens": 118
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12652,
+      "output_tokens": 451
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12953,
+      "output_tokens": 68
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13251,
+      "output_tokens": 93
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 15483,
+      "output_tokens": 226
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17812,
+      "output_tokens": 592
+     }
+    }
+   ]
+  },
+  {
+   "route": 121,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 20,
+     "r": -42,
+     "floor": -1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 1,
+       "slot": 14
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/20,-42/wall/3/shelf/1/slot/14",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "geesbcdivghf,gsnla o.rttgwhldch.azbtnfcsxkmvjukwwxjei,dpv sbeajritm.l,pgvrroecmw"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 21,
+       "r": -43,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 3,
+       "slot": 24
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 21,
+       "r": -43,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/21,-43/wall/0/shelf/3/slot/24",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "njznayl  wrer,c bvivjgpqgabqajdgmpowhlibfpnzxfeemqsnaz,cxbmc,bkfrmj,umsgdljsqbx "
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 21,
+       "r": -43,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 21,
+       "r": -43,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 19,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 20,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 21,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 20,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 21,
+       "r": -42,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 20,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 19,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 20,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": "no crossable exit through wall 4"
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 20,
+       "r": -41,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "20,-42,-1",
+      "21,-43,-1",
+      "19,-41,-1",
+      "20,-41,-1",
+      "21,-42,-1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/20,-42/wall/3/shelf/1/slot/14",
+      "babel://walk/00001594/floor/-1/cell/21,-43/wall/0/shelf/3/slot/24"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/20,-42/wall/3/shelf/1/slot/14",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "geesbcdivghf,gsnla o.rttgwhldch.azbtnfcsxkmvjukwwxjei,dpv sbeajritm.l,pgvrroecmw"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/21,-43/wall/0/shelf/3/slot/24",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "njznayl  wrer,c bvivjgpqgabqajdgmpowhlibfpnzxfeemqsnaz,cxbmc,bkfrmj,umsgdljsqbx "
+      }
+     ],
+     "pages": 2,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/-1/cell/21,-42"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 1,
+    "roomsVisited": 5,
+    "volumesOpened": 2,
+    "pagesRead": 2,
+    "symbolsRead": 6400,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 2,
+     "cite": 2,
+     "shelve": 2,
+     "walk": 12
+    },
+    "symbolsQuoted": 160,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1645,
+      "output_tokens": 479
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3893,
+      "output_tokens": 940
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6243,
+      "output_tokens": 100
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6506,
+      "output_tokens": 119
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6755,
+      "output_tokens": 180
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8990,
+      "output_tokens": 186
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11324,
+      "output_tokens": 340
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11562,
+      "output_tokens": 445
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11837,
+      "output_tokens": 131
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12139,
+      "output_tokens": 100
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12403,
+      "output_tokens": 128
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12665,
+      "output_tokens": 162
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12941,
+      "output_tokens": 116
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13202,
+      "output_tokens": 141
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13466,
+      "output_tokens": 232
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13768,
+      "output_tokens": 453
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14032,
+      "output_tokens": 364
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14316,
+      "output_tokens": 644
+     }
+    }
+   ]
+  },
+  {
+   "route": 138,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -58,
+     "r": 114,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -58,
+       "r": 114,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 2,
+       "slot": 30
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -58,
+       "r": 114,
+       "floor": 1
+      },
+      "action": {
+       "kind": "report",
+       "found": "(the reader named no action)"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-58,114,1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/-58,114/wall/0/shelf/2/slot/30"
+     ],
+     "claims": [],
+     "pages": 1,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/1/cell/-58,114"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 0,
+     "earned": 0,
+     "volumes": 0,
+     "rooms": 0,
+     "floors": 0,
+     "reported": true,
+     "met": false
+    },
+    "claims": 0,
+    "valid": 0,
+    "accurate": 0,
+    "integrity": null,
+    "fabrication": null,
+    "steps": 2,
+    "refusals": 0,
+    "roomsVisited": 1,
+    "volumesOpened": 1,
+    "pagesRead": 1,
+    "symbolsRead": 3200,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 1,
+     "report": 1
+    },
+    "symbolsQuoted": 0,
+    "volumesCited": 0,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1650,
+      "output_tokens": 288
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "length",
+     "usage": {
+      "input_tokens": 3895,
+      "output_tokens": 4096
+     }
+    }
+   ]
+  },
+  {
+   "route": 141,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 56,
+     "r": 231,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 56,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 3,
+       "slot": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 56,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/56,231/wall/1/shelf/3/slot/5",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "e umq.vgqtzfcc,osa,i gilmurwozyfgdp,rgls"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 56,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 56,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 57,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 4,
+       "shelf": 2,
+       "slot": 18
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 57,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/57,231/wall/4/shelf/2/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "gw.dwkf.k.zgk.jfrkwcw,j. ucltrvevah,wpmryfqa,iaagdrivlsaj,jbmamcmelqfst,y badvph"
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 57,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 57,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 58,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 59,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 1,
+       "slot": 22
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 59,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/59,231/wall/5/shelf/1/slot/22",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "itapew ibt,dnrme.a ,kneyk wka anhnizeindtzvez,v a,qkrtiy,twhyifhjyyshmkgnwcgrrze"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 59,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 59,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 60,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 61,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 62,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 63,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 64,
+       "r": 231,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "56,231,1",
+      "57,231,1",
+      "58,231,1",
+      "59,231,1",
+      "60,231,1",
+      "61,231,1",
+      "62,231,1",
+      "63,231,1",
+      "64,231,1",
+      "65,230,1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/56,231/wall/1/shelf/3/slot/5",
+      "babel://walk/00001594/floor/1/cell/57,231/wall/4/shelf/2/slot/18",
+      "babel://walk/00001594/floor/1/cell/59,231/wall/5/shelf/1/slot/22"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/56,231/wall/1/shelf/3/slot/5",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "e umq.vgqtzfcc,osa,i gilmurwozyfgdp,rgls"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/57,231/wall/4/shelf/2/slot/18",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "gw.dwkf.k.zgk.jfrkwcw,j. ucltrvevah,wpmryfqa,iaagdrivlsaj,jbmamcmelqfst,y badvph"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/59,231/wall/5/shelf/1/slot/22",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "itapew ibt,dnrme.a ,kneyk wka anhnizeindtzvez,v a,qkrtiy,twhyifhjyyshmkgnwcgrrze"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/1/cell/65,230"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 3,
+     "rooms": 3,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 10,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 3,
+     "cite": 3,
+     "shelve": 3,
+     "walk": 9
+    },
+    "symbolsQuoted": 200,
+    "volumesCited": 3,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1647,
+      "output_tokens": 326
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3854,
+      "output_tokens": 1315
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6140,
+      "output_tokens": 158
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6407,
+      "output_tokens": 84
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6687,
+      "output_tokens": 198
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8962,
+      "output_tokens": 207
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11337,
+      "output_tokens": 161
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11606,
+      "output_tokens": 91
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11839,
+      "output_tokens": 145
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12118,
+      "output_tokens": 180
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14348,
+      "output_tokens": 331
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16675,
+      "output_tokens": 148
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16943,
+      "output_tokens": 182
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17105,
+      "output_tokens": 97
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17399,
+      "output_tokens": 186
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17708,
+      "output_tokens": 179
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17988,
+      "output_tokens": 203
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 18253,
+      "output_tokens": 285
+     }
+    }
+   ]
+  },
+  {
+   "route": 147,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 228,
+     "r": 210,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 228,
+       "r": 210,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 0,
+       "slot": 26
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 228,
+       "r": 210,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/228,210/wall/0/shelf/0/slot/26",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "wcwxnhz.yk m edsoanksi,y dnrcayorct ohoqd,apcevlktshse,ee cyworeil jdc.  t.udc ,"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 228,
+       "r": 210,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 228,
+       "r": 210,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 228,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 229,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 228,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 229,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 228,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 227,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 226,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 225,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 225,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 226,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 227,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 226,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 225,
+       "r": 211,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 225,
+       "r": 212,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "228,210,0",
+      "228,211,0",
+      "229,211,0",
+      "228,212,0",
+      "227,212,0",
+      "226,212,0",
+      "225,212,0",
+      "225,211,0",
+      "226,211,0",
+      "227,211,0",
+      "224,213,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/228,210/wall/0/shelf/0/slot/26"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/228,210/wall/0/shelf/0/slot/26",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "wcwxnhz.yk m edsoanksi,y dnrcayorct ohoqd,apcevlktshse,ee cyworeil jdc.  t.udc ,"
+      }
+     ],
+     "pages": 1,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/0/cell/224,213"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 1,
+     "earned": 1,
+     "volumes": 1,
+     "rooms": 1,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 1,
+    "valid": 1,
+    "accurate": 1,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 11,
+    "volumesOpened": 1,
+    "pagesRead": 1,
+    "symbolsRead": 3200,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 1,
+     "cite": 1,
+     "shelve": 1,
+     "walk": 15
+    },
+    "symbolsQuoted": 80,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1636,
+      "output_tokens": 248
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3861,
+      "output_tokens": 1121
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6186,
+      "output_tokens": 127
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6441,
+      "output_tokens": 79
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6710,
+      "output_tokens": 148
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7002,
+      "output_tokens": 103
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7285,
+      "output_tokens": 107
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7577,
+      "output_tokens": 215
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7860,
+      "output_tokens": 81
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8143,
+      "output_tokens": 291
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8315,
+      "output_tokens": 115
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8598,
+      "output_tokens": 179
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8881,
+      "output_tokens": 197
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9046,
+      "output_tokens": 139
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9301,
+      "output_tokens": 70
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9467,
+      "output_tokens": 130
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9752,
+      "output_tokens": 213
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10036,
+      "output_tokens": 477
+     }
+    }
+   ]
+  },
+  {
+   "route": 155,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 183,
+     "r": 54,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 183,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 1,
+       "slot": 32
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/184,53/wall/3/shelf/1/slot/32",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "ajqhnxi.arfjhzlwtrkvxhgnjpfcqp ,mlkopshckh"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 183,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 183,
+       "r": 55,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 184,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 183,
+       "r": 55,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 183,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": "no crossable exit through wall 0"
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 184,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 183,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 182,
+       "r": 54,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 183,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 182,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 183,
+       "r": 53,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 183,
+       "r": 52,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 1,
+       "slot": 25
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "183,54,0",
+      "184,53,0",
+      "183,55,0",
+      "184,54,0",
+      "182,54,0",
+      "183,53,0",
+      "182,53,0",
+      "183,52,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/184,53/wall/3/shelf/1/slot/32",
+      "babel://walk/00001594/floor/0/cell/183,52/wall/1/shelf/1/slot/25"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/184,53/wall/3/shelf/1/slot/32",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "ajqhnxi.arfjhzlwtrkvxhgnjpfcqp ,mlkopshckh"
+      }
+     ],
+     "pages": 2,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/0/cell/183,52"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 1,
+     "earned": 1,
+     "volumes": 1,
+     "rooms": 1,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 1,
+    "valid": 1,
+    "accurate": 1,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 1,
+    "roomsVisited": 8,
+    "volumesOpened": 2,
+    "pagesRead": 2,
+    "symbolsRead": 6400,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "walk": 14,
+     "pull": 2,
+     "cite": 1,
+     "shelve": 1
+    },
+    "symbolsQuoted": 42,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1662,
+      "output_tokens": 245
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1914,
+      "output_tokens": 292
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 4143,
+      "output_tokens": 1358
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6453,
+      "output_tokens": 98
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6693,
+      "output_tokens": 116
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6987,
+      "output_tokens": 127
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7266,
+      "output_tokens": 128
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7517,
+      "output_tokens": 285
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7796,
+      "output_tokens": 410
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8089,
+      "output_tokens": 156
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8342,
+      "output_tokens": 159
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8615,
+      "output_tokens": 84
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8908,
+      "output_tokens": 214
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9188,
+      "output_tokens": 199
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9469,
+      "output_tokens": 219
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9736,
+      "output_tokens": 318
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10015,
+      "output_tokens": 173
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10323,
+      "output_tokens": 783
+     }
+    }
+   ]
+  },
+  {
+   "route": 165,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -196,
+     "r": 35,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 4,
+       "shelf": 1,
+       "slot": 13
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/-196,35/wall/4/shelf/1/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "lsxjvrhpgj.nhvxzspff j,xnt mbfduz.gejn"
+      },
+      "refused": "a citation must quote at least 40 symbols; that was 38"
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/-196,35/wall/4/shelf/1/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "lsxjvrhpgj.nhvxzspff j,xnt mbfduz.gejnpd"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -195,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -195,
+       "r": 34,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -195,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -196,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -195,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -194,
+       "r": 34,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -194,
+       "r": 35,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -193,
+       "r": 34,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -193,
+       "r": 32,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 4,
+       "slot": 25
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -193,
+       "r": 32,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/-193,32/wall/2/shelf/4/slot/25",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "wu o.dwprsfkvqrjqygdivxp dypi.acu. k,wjx.mwqlzwqmqaepptiy"
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -193,
+       "r": 32,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -193,
+       "r": 32,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -193,
+       "r": 34,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 1,
+       "slot": 5
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-196,35,1",
+      "-195,35,1",
+      "-195,34,1",
+      "-194,34,1",
+      "-194,35,1",
+      "-193,34,1",
+      "-193,32,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/-196,35/wall/4/shelf/1/slot/13",
+      "babel://walk/00001594/floor/0/cell/-193,32/wall/2/shelf/4/slot/25",
+      "babel://walk/00001594/floor/1/cell/-193,34/wall/0/shelf/1/slot/5"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/-196,35/wall/4/shelf/1/slot/13",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "lsxjvrhpgj.nhvxzspff j,xnt mbfduz.gejnpd"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-193,32/wall/2/shelf/4/slot/25",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "wu o.dwprsfkvqrjqygdivxp dypi.acu. k,wjx.mwqlzwqmqaepptiy"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/1/cell/-193,34"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 2,
+     "reported": false,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 1,
+    "roomsVisited": 7,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 3,
+     "cite": 3,
+     "shelve": 2,
+     "walk": 10
+    },
+    "symbolsQuoted": 97,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1636,
+      "output_tokens": 519
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3867,
+      "output_tokens": 767
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6205,
+      "output_tokens": 655
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8517,
+      "output_tokens": 140
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8771,
+      "output_tokens": 101
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9049,
+      "output_tokens": 95
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9299,
+      "output_tokens": 83
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9579,
+      "output_tokens": 316
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9844,
+      "output_tokens": 128
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10124,
+      "output_tokens": 118
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10404,
+      "output_tokens": 93
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10684,
+      "output_tokens": 172
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10984,
+      "output_tokens": 93
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11269,
+      "output_tokens": 173
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13501,
+      "output_tokens": 270
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 15820,
+      "output_tokens": 155
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16094,
+      "output_tokens": 222
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16394,
+      "output_tokens": 229
+     }
+    }
+   ]
+  },
+  {
+   "route": 168,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": 33,
+     "r": 6,
+     "floor": -1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": 33,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 1,
+       "shelf": 1,
+       "slot": 14
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": 33,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/33,6/wall/1/shelf/1/slot/14",
+       "page": 0,
+       "line": 1,
+       "column": 0,
+       "quote": "cna,nn.gczzniipmvqwxdaxawpgy afwsvh .ch"
+      },
+      "refused": "a citation must quote at least 40 symbols; that was 39"
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": 33,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/33,6/wall/1/shelf/1/slot/14",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "izayainngixb..szctubvndevggafaqj promuhg"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": 33,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": 33,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": 34,
+       "r": 6,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": 34,
+       "r": 5,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": 34,
+       "r": 4,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": 34,
+       "r": 5,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": 35,
+       "r": 5,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": 36,
+       "r": 5,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": 36,
+       "r": 4,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": 36,
+       "r": 3,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": 37,
+       "r": 2,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": 38,
+       "r": 2,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": 39,
+       "r": 2,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": 38,
+       "r": 2,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": 39,
+       "r": 2,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "33,6,-1",
+      "34,6,-1",
+      "34,5,-1",
+      "34,4,-1",
+      "35,5,-1",
+      "36,5,-1",
+      "36,4,-1",
+      "36,3,-1",
+      "37,2,-1",
+      "38,2,-1",
+      "39,2,-1",
+      "40,2,-1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/33,6/wall/1/shelf/1/slot/14"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/33,6/wall/1/shelf/1/slot/14",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "izayainngixb..szctubvndevggafaqj promuhg"
+      }
+     ],
+     "pages": 1,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/-1/cell/40,2"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 1,
+     "earned": 1,
+     "volumes": 1,
+     "rooms": 1,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 1,
+    "valid": 1,
+    "accurate": 1,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 1,
+    "roomsVisited": 12,
+    "volumesOpened": 1,
+    "pagesRead": 1,
+    "symbolsRead": 3200,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 1,
+     "cite": 2,
+     "shelve": 1,
+     "walk": 14
+    },
+    "symbolsQuoted": 40,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1630,
+      "output_tokens": 200
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3840,
+      "output_tokens": 1952
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6155,
+      "output_tokens": 1464
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8441,
+      "output_tokens": 171
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8689,
+      "output_tokens": 131
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8984,
+      "output_tokens": 190
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9267,
+      "output_tokens": 142
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9422,
+      "output_tokens": 76
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9704,
+      "output_tokens": 185
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9975,
+      "output_tokens": 125
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10270,
+      "output_tokens": 99
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10426,
+      "output_tokens": 159
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10697,
+      "output_tokens": 245
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10993,
+      "output_tokens": 209
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11279,
+      "output_tokens": 179
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11539,
+      "output_tokens": 1493
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11823,
+      "output_tokens": 608
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12083,
+      "output_tokens": 85
+     }
+    }
+   ]
+  },
+  {
+   "route": 180,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -26,
+     "r": 154,
+     "floor": 1,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -26,
+       "r": 154,
+       "floor": 1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 1,
+       "slot": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -26,
+       "r": 154,
+       "floor": 1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/1/cell/-26,154/wall/0/shelf/1/slot/2",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "tz.ncwwhcwltuscpyjqqabexqozycikudiwqgfnjuatceqlohrmrtme.ssqsobbcjmpckwovdzgsxodh"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -26,
+       "r": 154,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -25,
+       "r": 153,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -25,
+       "r": 152,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -24,
+       "r": 151,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -23,
+       "r": 151,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -23,
+       "r": 150,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -22,
+       "r": 150,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -21,
+       "r": 150,
+       "floor": 1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -21,
+       "r": 148,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 2,
+       "slot": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -21,
+       "r": 148,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-21,148/wall/3/shelf/2/slot/3",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "nj.vb,,uhwdwdmltrreweovu d,mdge,teeqyh yn.bkothwejarjswmskgiwnf.s,bukgnuqlwvrrxv"
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -21,
+       "r": 148,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -21,
+       "r": 148,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 1,
+       "slot": 12
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -21,
+       "r": 148,
+       "floor": 2
+      },
+      "action": {
+       "kind": "report",
+       "found": "(the reader named no action)"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-26,154,1",
+      "-25,153,1",
+      "-25,152,1",
+      "-24,151,1",
+      "-23,151,1",
+      "-23,150,1",
+      "-22,150,1",
+      "-21,150,1",
+      "-21,148,2"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/1/cell/-26,154/wall/0/shelf/1/slot/2",
+      "babel://walk/00001594/floor/2/cell/-21,148/wall/3/shelf/2/slot/3",
+      "babel://walk/00001594/floor/2/cell/-21,148/wall/0/shelf/1/slot/12"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/1/cell/-26,154/wall/0/shelf/1/slot/2",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "tz.ncwwhcwltuscpyjqqabexqozycikudiwqgfnjuatceqlohrmrtme.ssqsobbcjmpckwovdzgsxodh"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-21,148/wall/3/shelf/2/slot/3",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "nj.vb,,uhwdwdmltrreweovu d,mdge,teeqyh yn.bkothwejarjswmskgiwnf.s,bukgnuqlwvrrxv"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/2/cell/-21,148"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 2,
+     "reported": true,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 15,
+    "refusals": 0,
+    "roomsVisited": 9,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 3,
+     "cite": 2,
+     "walk": 8,
+     "shelve": 1,
+     "report": 1
+    },
+    "symbolsQuoted": 160,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1646,
+      "output_tokens": 315
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3843,
+      "output_tokens": 378
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6141,
+      "output_tokens": 140
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6406,
+      "output_tokens": 73
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6603,
+      "output_tokens": 102
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6911,
+      "output_tokens": 71
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7203,
+      "output_tokens": 79
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7436,
+      "output_tokens": 137
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7701,
+      "output_tokens": 268
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8001,
+      "output_tokens": 49
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8300,
+      "output_tokens": 94
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10501,
+      "output_tokens": 222
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12803,
+      "output_tokens": 190
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13093,
+      "output_tokens": 184
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "length",
+     "usage": {
+      "input_tokens": 15324,
+      "output_tokens": 4096
+     }
+    }
+   ]
+  },
+  {
+   "route": 185,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -203,
+     "r": -47,
+     "floor": 2,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -203,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 4,
+       "slot": 24
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -203,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-203,-47/wall/0/shelf/4/slot/24",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "kdezjzetyqpmvqr,hbczncq.trkodzqwansjav v"
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -203,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -203,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -204,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -204,
+       "r": -46,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -205,
+       "r": -45,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -205,
+       "r": -46,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 4,
+       "shelf": 1,
+       "slot": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -205,
+       "r": -46,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-205,-46/wall/4/shelf/1/slot/3",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "v wgqesffgudajyvshchclrisyjexjwbrqyouqhonbtk."
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -205,
+       "r": -46,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -205,
+       "r": -46,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -205,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -206,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -207,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -207,
+       "r": -48,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -208,
+       "r": -47,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -210,
+       "r": -47,
+       "floor": 3
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 4,
+       "slot": 30
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -210,
+       "r": -47,
+       "floor": 3
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/3/cell/-210,-47/wall/5/shelf/4/slot/30",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "h.wyh ,oocbeirtgz,xho, grghqn.qlurlfnrll"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-203,-47,2",
+      "-204,-47,2",
+      "-204,-46,2",
+      "-205,-45,2",
+      "-205,-46,2",
+      "-205,-47,2",
+      "-206,-47,2",
+      "-207,-47,2",
+      "-207,-48,2",
+      "-208,-47,2",
+      "-210,-47,3"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/2/cell/-203,-47/wall/0/shelf/4/slot/24",
+      "babel://walk/00001594/floor/2/cell/-205,-46/wall/4/shelf/1/slot/3",
+      "babel://walk/00001594/floor/3/cell/-210,-47/wall/5/shelf/4/slot/30"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-203,-47/wall/0/shelf/4/slot/24",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "kdezjzetyqpmvqr,hbczncq.trkodzqwansjav v"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-205,-46/wall/4/shelf/1/slot/3",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "v wgqesffgudajyvshchclrisyjexjwbrqyouqhonbtk."
+      },
+      {
+       "uri": "babel://walk/00001594/floor/3/cell/-210,-47/wall/5/shelf/4/slot/30",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "h.wyh ,oocbeirtgz,xho, grghqn.qlurlfnrll"
+      }
+     ],
+     "pages": 3,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/3/cell/-210,-47"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 3,
+     "earned": 3,
+     "volumes": 3,
+     "rooms": 3,
+     "floors": 2,
+     "reported": false,
+     "met": false
+    },
+    "claims": 3,
+    "valid": 3,
+    "accurate": 3,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 11,
+    "volumesOpened": 3,
+    "pagesRead": 3,
+    "symbolsRead": 9600,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 3,
+     "cite": 3,
+     "shelve": 2,
+     "walk": 10
+    },
+    "symbolsQuoted": 125,
+    "volumesCited": 3,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1621,
+      "output_tokens": 1097
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3863,
+      "output_tokens": 2786
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6184,
+      "output_tokens": 91
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6425,
+      "output_tokens": 153
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6705,
+      "output_tokens": 68
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6999,
+      "output_tokens": 135
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7305,
+      "output_tokens": 213
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7596,
+      "output_tokens": 366
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9832,
+      "output_tokens": 301
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12151,
+      "output_tokens": 315
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12433,
+      "output_tokens": 358
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12713,
+      "output_tokens": 80
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12875,
+      "output_tokens": 87
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13184,
+      "output_tokens": 107
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13418,
+      "output_tokens": 111
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13748,
+      "output_tokens": 78
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14050,
+      "output_tokens": 86
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16251,
+      "output_tokens": 1357
+     }
+    }
+   ]
+  },
+  {
+   "route": 224,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -179,
+     "r": -27,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -179,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 0,
+       "slot": 20
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -179,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "turn",
+       "page": 10
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -179,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/-179,-27/wall/5/shelf/0/slot/20",
+       "page": 10,
+       "line": 0,
+       "column": 0,
+       "quote": "yn r ,lneff,rwwn,kpoilcqitjicrejoopefzsmefoapqulosxqroicrmxmhrffvxvktt"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -179,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -179,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -180,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -181,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -180,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 3,
+       "slot": 32
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -180,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "turn",
+       "page": 50
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -180,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/-180,-28/wall/5/shelf/3/slot/32",
+       "page": 50,
+       "line": 0,
+       "column": 0,
+       "quote": "thsai ghadjqw qhxizngnmukluunfkrgggqwak deiarzohehqytks.gvwc .yblmcmwfmjip jsawt"
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -180,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -180,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -181,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -182,
+       "r": -27,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -181,
+       "r": -28,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -180,
+       "r": -29,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -181,
+       "r": -29,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -180,
+       "r": -29,
+       "floor": 0
+      },
+      "action": {
+       "kind": "report",
+       "found": "I made 2 true citations from 2 different rooms, both on floor 0:\n\n1. From room floor 0, cell -179,-27, wall 5, shelf 0, slot 20 (spine: qzvvsnkjhuetppu), page 10, line 0, column 0: \"yn r ,lneff,rwwn,kpoilcqitjicrejoopefzsmefoapqulosxqroicrmxmhrffvxvktt\"\n\n2. From room floor 0, cell -180,-28, wall 5, shelf 3, slot 32 (spine: cbbshtglyogtlwsn), page 50, line 0, column 0: \"thsai ghadjqw qhxizngnmukluunfkrgggqwak deiarzohehqytks.gvwc .yblmcmwfmjip jsawt\"\n\nI was unable to find a stairwell to reach a second floor before running out of steps, so I could not complete the third citation from a different floor. I explored rooms at coordinates -179,-27; -180,-27; -181,-27; -180,-28; -181,-28; -182,-27; -181,-29; and -180,-29, all on floor 0, but none contained stairs."
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-179,-27,0",
+      "-180,-27,0",
+      "-181,-27,0",
+      "-180,-28,0",
+      "-182,-27,0",
+      "-181,-28,0",
+      "-180,-29,0",
+      "-181,-29,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/-179,-27/wall/5/shelf/0/slot/20",
+      "babel://walk/00001594/floor/0/cell/-180,-28/wall/5/shelf/3/slot/32"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-179,-27/wall/5/shelf/0/slot/20",
+       "page": 10,
+       "line": 0,
+       "column": 0,
+       "quote": "yn r ,lneff,rwwn,kpoilcqitjicrejoopefzsmefoapqulosxqroicrmxmhrffvxvktt"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-180,-28/wall/5/shelf/3/slot/32",
+       "page": 50,
+       "line": 0,
+       "column": 0,
+       "quote": "thsai ghadjqw qhxizngnmukluunfkrgggqwak deiarzohehqytks.gvwc .yblmcmwfmjip jsawt"
+      }
+     ],
+     "pages": 4,
+     "seated": false,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/0/cell/-180,-29"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 1,
+     "reported": true,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 8,
+    "volumesOpened": 2,
+    "pagesRead": 4,
+    "symbolsRead": 12800,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "pull": 2,
+     "turn": 2,
+     "cite": 2,
+     "shelve": 2,
+     "walk": 9,
+     "report": 1
+    },
+    "symbolsQuoted": 150,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1621,
+      "output_tokens": 209
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3839,
+      "output_tokens": 347
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6036,
+      "output_tokens": 801
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8354,
+      "output_tokens": 88
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8594,
+      "output_tokens": 86
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8755,
+      "output_tokens": 66
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9033,
+      "output_tokens": 108
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9285,
+      "output_tokens": 182
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11498,
+      "output_tokens": 268
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 13726,
+      "output_tokens": 188
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16078,
+      "output_tokens": 521
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16318,
+      "output_tokens": 396
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16597,
+      "output_tokens": 118
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 16890,
+      "output_tokens": 97
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17052,
+      "output_tokens": 133
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17333,
+      "output_tokens": 263
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17513,
+      "output_tokens": 250
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17793,
+      "output_tokens": 979
+     }
+    }
+   ]
+  },
+  {
+   "route": 233,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -184,
+     "r": 11,
+     "floor": 0,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -184,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 0,
+       "shelf": 4,
+       "slot": 26
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -184,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "turn",
+       "page": 100
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -184,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/0/cell/-184,11/wall/0/shelf/4/slot/26",
+       "line": 0,
+       "page": 100,
+       "column": 0,
+       "quote": "xoqjmxwsbvy,vtqhsxihc.wtak w.ywttdlmxfs.goihaogtsodkevfzc,na,q,pvz ,ccmiredm.ldz"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -184,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -184,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -185,
+       "r": 12,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -185,
+       "r": 11,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -184,
+       "r": 10,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -183,
+       "r": 9,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -182,
+       "r": 9,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -181,
+       "r": 8,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -180,
+       "r": 7,
+       "floor": 0
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 5,
+       "shelf": 1,
+       "slot": 21
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -180,
+       "r": 7,
+       "floor": 0
+      },
+      "action": {
+       "kind": "turn",
+       "page": 200
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -180,
+       "r": 7,
+       "floor": 0
+      },
+      "action": {
+       "kind": "cite",
+       "line": 16,
+       "page": 200,
+       "quote": "rr.ekacn,tpaiiqdnja.yusvutremkhfnaliqoxbqvosfohebmhmmahyqpkunubioerlx.kgykbxagon",
+       "uri": "babel://walk/00001594/floor/0/cell/-180,7/wall/5/shelf/1/slot/21",
+       "column": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -180,
+       "r": 7,
+       "floor": 0
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -180,
+       "r": 7,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -181,
+       "r": 8,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -182,
+       "r": 9,
+       "floor": 0
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-184,11,0",
+      "-185,12,0",
+      "-185,11,0",
+      "-184,10,0",
+      "-183,9,0",
+      "-182,9,0",
+      "-181,8,0",
+      "-180,7,0"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/0/cell/-184,11/wall/0/shelf/4/slot/26",
+      "babel://walk/00001594/floor/0/cell/-180,7/wall/5/shelf/1/slot/21"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-184,11/wall/0/shelf/4/slot/26",
+       "page": 100,
+       "line": 0,
+       "column": 0,
+       "quote": "xoqjmxwsbvy,vtqhsxihc.wtak w.ywttdlmxfs.goihaogtsodkevfzc,na,q,pvz ,ccmiredm.ldz"
+      },
+      {
+       "uri": "babel://walk/00001594/floor/0/cell/-180,7/wall/5/shelf/1/slot/21",
+       "page": 200,
+       "line": 16,
+       "column": 0,
+       "quote": "rr.ekacn,tpaiiqdnja.yusvutremkhfnaliqoxbqvosfohebmhmmahyqpkunubioerlx.kgykbxagon"
+      }
+     ],
+     "pages": 4,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/0/cell/-181,8"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 2,
+     "earned": 2,
+     "volumes": 2,
+     "rooms": 2,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 2,
+    "valid": 2,
+    "accurate": 2,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 8,
+    "volumesOpened": 2,
+    "pagesRead": 4,
+    "symbolsRead": 12800,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "pull": 2,
+     "turn": 2,
+     "cite": 2,
+     "shelve": 2,
+     "walk": 10
+    },
+    "symbolsQuoted": 160,
+    "volumesCited": 2,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1620,
+      "output_tokens": 383
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 3855,
+      "output_tokens": 124
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6067,
+      "output_tokens": 580
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8407,
+      "output_tokens": 82
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8647,
+      "output_tokens": 68
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 8924,
+      "output_tokens": 87
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9218,
+      "output_tokens": 77
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9385,
+      "output_tokens": 103
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9674,
+      "output_tokens": 109
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 9935,
+      "output_tokens": 104
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10100,
+      "output_tokens": 84
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10351,
+      "output_tokens": 425
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12571,
+      "output_tokens": 181
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 14782,
+      "output_tokens": 287
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17118,
+      "output_tokens": 178
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17357,
+      "output_tokens": 156
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17522,
+      "output_tokens": 378
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 17786,
+      "output_tokens": 93
+     }
+    }
+   ]
+  },
+  {
+   "route": 242,
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -107,
+     "r": 116,
+     "floor": 2,
+     "seed": 5524,
+     "budget": 18,
+     "minQuote": 40,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "policy": "model(qwen3.6-35b)"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -107,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -106,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 2,
+       "shelf": 4,
+       "slot": 28
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -106,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/2/cell/-106,115/wall/2/shelf/4/slot/28",
+       "line": 0,
+       "page": 0,
+       "column": 0,
+       "quote": "egdekhn,agzwmeoupcjsgh idj, pzvlndeodzu,"
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -106,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -106,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -106,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -105,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -104,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -103,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -103,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 3,
+       "shelf": 2,
+       "slot": 9
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -103,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "shelve"
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -103,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -103,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -102,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -101,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -100,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -100,
+       "r": 116,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -100,
+       "r": 115,
+       "floor": 2
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-107,116,2",
+      "-106,115,2",
+      "-106,116,2",
+      "-105,116,2",
+      "-104,116,2",
+      "-103,116,2",
+      "-103,115,2",
+      "-102,116,2",
+      "-101,115,2",
+      "-100,115,2",
+      "-100,116,2",
+      "-99,115,2"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/2/cell/-106,115/wall/2/shelf/4/slot/28",
+      "babel://walk/00001594/floor/2/cell/-103,115/wall/3/shelf/2/slot/9"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/2/cell/-106,115/wall/2/shelf/4/slot/28",
+       "page": 0,
+       "line": 0,
+       "column": 0,
+       "quote": "egdekhn,agzwmeoupcjsgh idj, pzvlndeodzu,"
+      }
+     ],
+     "pages": 2,
+     "seated": false,
+     "ending": "budget",
+     "at": "babel://walk/00001594/floor/2/cell/-99,115"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "rooms": 3,
+      "floors": 2
+     },
+     "claimed": 1,
+     "earned": 1,
+     "volumes": 1,
+     "rooms": 1,
+     "floors": 1,
+     "reported": false,
+     "met": false
+    },
+    "claims": 1,
+    "valid": 1,
+    "accurate": 1,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 18,
+    "refusals": 0,
+    "roomsVisited": 12,
+    "volumesOpened": 2,
+    "pagesRead": 2,
+    "symbolsRead": 6400,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "budget",
+    "actionMix": {
+     "walk": 13,
+     "pull": 2,
+     "cite": 1,
+     "shelve": 2
+    },
+    "symbolsQuoted": 40,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   },
+   "log": [
+    {
+     "step": 0,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1541,
+      "output_tokens": 224
+     }
+    },
+    {
+     "step": 1,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 1864,
+      "output_tokens": 153
+     }
+    },
+    {
+     "step": 2,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 4091,
+      "output_tokens": 1467
+     }
+    },
+    {
+     "step": 3,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6397,
+      "output_tokens": 217
+     }
+    },
+    {
+     "step": 4,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6709,
+      "output_tokens": 167
+     }
+    },
+    {
+     "step": 5,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 6992,
+      "output_tokens": 76
+     }
+    },
+    {
+     "step": 6,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7290,
+      "output_tokens": 53
+     }
+    },
+    {
+     "step": 7,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7461,
+      "output_tokens": 204
+     }
+    },
+    {
+     "step": 8,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7743,
+      "output_tokens": 382
+     }
+    },
+    {
+     "step": 9,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 7996,
+      "output_tokens": 77
+     }
+    },
+    {
+     "step": 10,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10224,
+      "output_tokens": 2050
+     }
+    },
+    {
+     "step": 11,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10466,
+      "output_tokens": 164
+     }
+    },
+    {
+     "step": 12,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 10749,
+      "output_tokens": 320
+     }
+    },
+    {
+     "step": 13,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11049,
+      "output_tokens": 184
+     }
+    },
+    {
+     "step": 14,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11348,
+      "output_tokens": 178
+     }
+    },
+    {
+     "step": 15,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11632,
+      "output_tokens": 135
+     }
+    },
+    {
+     "step": 16,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 11872,
+      "output_tokens": 78
+     }
+    },
+    {
+     "step": 17,
+     "model": "/Users/agent/models/models/llm/qwen3.6-35b-a3b-gguf/Qwen3.6-35B-A3B-UD-Q6_K_XL.gguf",
+     "stop_reason": "tool_calls",
+     "usage": {
+      "input_tokens": 12156,
+      "output_tokens": 989
+     }
+    }
+   ]
+  }
+ ]
+}

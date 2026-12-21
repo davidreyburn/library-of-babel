@@ -57,7 +57,7 @@ const topology = cells.map(c => ({
   rise: core.riseOf(c.q, c.r),
   studyKeyMod8: core.studyKey(c.q, c.r, c.floor) % 8,
   studyKit: core.studyKit(core.studyKey(c.q, c.r, c.floor)),
-  studyAnchor: core.cellType(c.q, c.r) === core.TYPE.STUDY
+  studyAnchor: core.studyAt(c.q, c.r, c.floor)
     ? core.studyAnchor(c.q, c.r, c.floor, core.studyKey(c.q, c.r, c.floor)) : -1,
   shelvedWalls: core.shelvedWalls(c.q, c.r, c.floor),
   corridorAxis: core.cellType(c.q, c.r) === core.TYPE.CORRIDOR
@@ -151,7 +151,7 @@ const vectors = {
   alphabet: text.ALPHABET,
   C: text.C, pages: text.PAGES, lines: text.LINES, cols: text.COLS,
   probabilities: { P_OPEN: core.P_OPEN, P_SHAFT: core.P_SHAFT,
-                   P_STAIR: core.P_STAIR, P_STUDY: core.P_STUDY,
+                   P_STAIR: core.P_STAIR, P_ROOM: core.P_ROOM,
                    P_CORR: core.P_CORR,
                    P_ALC_NONE: core.P_ALC_NONE, P_ALC_ONE: core.P_ALC_ONE },
   topology, content, volumes

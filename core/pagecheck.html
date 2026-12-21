@@ -55,7 +55,9 @@ const out = document.getElementById("out");
 let pass = 0, fail = 0;
 const line = (s, cls = "") => out.insertAdjacentHTML("beforeend",
   `<span class="${cls}">${s}</span>\n`);
+const record = [];
 function ok(name, cond, detail = ""){
+  record.push({ ok: !!cond, name, detail: String(detail) });
   if (cond){ pass++; line(`  ok   ${name}${detail ? "  " + detail : ""}`, "ok"); }
   else     { fail++; line(`  FAIL ${name}${detail ? "  " + detail : ""}`, "bad"); }
 }
@@ -382,6 +384,7 @@ line("One backend is one backend. Run this again under a second one before a\n" 
    conformance.html publishes __conformance. A result that cannot be read
    back mechanically has to be transcribed by hand, and a hand-transcribed
    result is a claim. */
+/* lines: every assertion, for tools/browser-gates.mjs to print. */
 window.__pagecheck = { pass, fail, backend: BACKEND, core: CORE_VERSION,
-                       when: new Date().toISOString() };
+                       when: new Date().toISOString(), lines: record };
 </script>

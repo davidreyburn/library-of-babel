@@ -65,7 +65,7 @@ the one above: **verify every citation before you report it.**
 The lattice is written twice — once in JavaScript, which the agent and the tests
 walk, and once in GLSL, which the renderer draws. The GLSL is a *port*, not a
 copy: no `Math.imul`, no 53-bit doubles, the same arithmetic written differently.
-So it is run against the CPU's answers, 500 integers at a time, read back through
+So it is run against the CPU's answers, 704 integers at a time, read back through
 an `RGBA32UI` framebuffer so they are the integers themselves and not pixels
 inspected by eye.
 
@@ -96,11 +96,11 @@ reading room used to sit in a column running the whole height of the Library.
 
 ![the atlas: five storeys of the cluster around the origin](docs/images/11-atlas.jpg)
 
-**The first load on a machine takes about a minute and a half.** The fragment
-shader is large and the GPU driver has to compile it; the browser caches the
-result, so every load after the first opens at once. The page says so while it
-waits, and stays responsive. This is [item 1c](ROADMAP.md) and it is being
-worked on — the wait is honest, not acceptable.
+**On Windows, the first load on a machine takes about a minute and a half.**
+The fragment shader is large and Chrome's D3D backend is slow to compile it;
+the browser caches the result, so every load after the first opens at once. The
+page says so while it waits, and stays responsive. On a Mac the same shader
+links in about 15 milliseconds. This is [item 1c](ROADMAP.md).
 
 ## How big it is
 
@@ -122,22 +122,26 @@ justified the departure.
 ## Checking it
 
 ```sh
-npm test                  # 179 assertions and 57 gates, no browser needed
+npm test                  # 201 assertions and 100 gates, no browser needed
+npm run test:browser      # the two gates that need one, headless
+npm run test:all          # both
 ```
 
-Two more gates need a browser and `npm test` says so when it finishes, because
-a gate nobody is reminded of is a gate nobody runs. With `npm start` running,
-open **core/conformance.html** — the GPU agrees with the CPU about the lattice,
-500 integers — and **core/pagecheck.html**, which opens both pages for real and
-asserts they work: that they boot, that the panel fills, that the keys do
-something, that something is on the canvas, that neither threw, and that neither
-had a draw call rejected. 29 assertions.
+Two gates need a browser. **core/conformance.html** proves the GPU agrees with
+the CPU about the lattice — 704 integers — and **core/pagecheck.html** opens
+both pages for real and asserts they work: that they boot, that the panel
+fills, that the keys do something, that something is on the canvas, that
+neither threw, and that neither had a draw call rejected. 38 assertions.
+`npm run test:browser` drives the Chrome already on the machine and reads
+their verdicts back; it has no dependencies, needs Node 22, and exits 3 rather
+than 1 if there is no browser to drive. They can still be opened by hand with
+`npm start` running.
 
 **And before a release, both of them again under a second GPU backend.** Chrome
 takes `--use-angle=metal` and `--use-angle=swiftshader`, each with its own
 `--user-data-dir`. That is not belt-and-braces: §21a put the bug back and
 measured it, and on the permissive driver the error queue is empty, the canvas
-is not blank, and all 29 assertions pass on a page that is broken everywhere
+is not blank, and every assertion passes on a page that is broken everywhere
 else. One machine cannot see that class.
 
 ## Run it
@@ -203,8 +207,12 @@ node core/run-model.mjs --n 5 --baselines                 # a real model, at sca
 
 `agent-play.mjs` hands you one observation and takes one action back, and needs
 nothing installed. `run-model.mjs` is the only thing here that does — a key and
-`npm install @anthropic-ai/sdk`. First reading: **1.000 over 7 claims**, with the
-caveats, in [`core/RUN.md`](core/RUN.md).
+`npm install @anthropic-ai/sdk`. Or point it at any OpenAI-style server
+with `--base-url`, which needs no SDK. Readings so far: asked to copy, nobody
+gets it wrong — 144 claims, 144 verified, from Fable 5.2 to a 4B local model.
+Asked to *find* a rare word, the Claude tiers found it and three local models
+miscounted, misread or invented. [`core/RUN.md`](core/RUN.md) has the
+table and the caveats.
 
 An agent skill is included at `.claude/skills/library-of-babel/`, which is mostly
 about the discipline the environment rewards: verify every citation before
@@ -213,13 +221,10 @@ reporting it, and say what you went looking for.
 ## Test it
 
 ```sh
-npm test          # 179 core assertions + 57 gates
+npm test          # 201 core assertions + 100 gates
 npm run check     # non-zero if app/ is stale relative to core/
 npm run harness   # run policies over a corpus of episodes, print the readout
 ```
-
-For the GPU half, `npm start` and open `core/conformance.html`: it runs the
-shader's own copy of the lattice against the CPU's and compares 500 integers.
 
 ## Layout
 
@@ -229,7 +234,8 @@ core/         the lattice and the corpus: one implementation, three consumers
   README.md   the module tour and the babel:// scheme
   RUN.md      what one agent excursion is, and what number says it went well
 spec/         the technical and design specifications, and the headless-twin pattern
-tools/        a static server and a command-line Library
+tools/        a static server, a command-line Library, and the headless browser gates
+runs/         scored excursions by real readers, each replayable under its own version
 docs/         the case study, the bug log, and screenshots of the build
 notes/        the PDF-to-Markdown converter used on the source text
 ROADMAP.md    what is open, and in what order
@@ -265,10 +271,10 @@ MIT — see [`LICENSE`](LICENSE). It covers this repository's work, not the stor
 
 - [`spec/technical-specification.md`](spec/technical-specification.md) — the
   requirements, and §17 for every departure
-- [`ROADMAP.md`](ROADMAP.md) — what is open, in rough order of value
-- [`docs/BUG-LOG.md`](docs/BUG-LOG.md) — twenty-one defects and how each was
-  actually found, four still live, each carrying what has already been ruled
-  out and with what measurement
+- [`ROADMAP.md`](ROADMAP.md) — what is open, in order of value; the previous
+  roadmap and its measurements are in [`docs/ROADMAP-HISTORY.md`](docs/ROADMAP-HISTORY.md)
+- [`docs/BUG-LOG.md`](docs/BUG-LOG.md) — thirty-four defects and how each was
+  actually found, with what was ruled out on the way
 - [`docs/CASE-STUDY.md`](docs/CASE-STUDY.md) — how it was built, weighted toward
   what went wrong
 - [`core/RUN.md`](core/RUN.md) — the agent environment, its six gates, and the

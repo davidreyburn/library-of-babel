@@ -2168,6 +2168,163 @@ a redirect has a content type, and an unfinished deploy has a whole site. The
 first reading of a remote check is a reading of the network as much as of the
 thing.
 
+## Found by a full review, Dec 2026 (core 0.7.0)
+
+All five are closed. They are grouped because they were found the same way: by
+reading the code against what it claims, and then by pointing a second GPU and
+eight model readers at it. None was found by a failing test, and two were
+hidden by tests that passed.
+
+**Read this first: the review ran on a checkout seventeen commits behind.**
+`main` on the remote had moved in August and September (§21–§27) and was never
+pulled to the machine the review ran on, so the review started from the
+commit before §21 and numbered its own findings 21–27. They are §28–§34 here.
+Two of them had already been found and fixed on `main`: the rippled spines
+(§31 below is §22) and the hand-written volume hash (mentioned under §32, and
+closed by §24). Where the two fixes overlapped the merge kept `main`'s and
+dropped the review's; each entry below says so. The lesson is one line and
+belongs with the others: **`git fetch` before reviewing a project that has
+been left alone, because "left alone" is a claim about one machine.**
+
+### 28. The description lied where the seam was right
+
+`exitsFrom` reported `climbs: riseOf(stairwell)` — the direction the flight
+rises along its own axis. Half of all stair doorways stand at the top of one.
+**554 of 1,100 sampled stair doorways announced "a flight up" and led down.**
+`throughStairwell`, which decides the move, was always right, so every test of
+`apply()` passed; `describeCell`, `here` and the reader's ways-out list were
+wrong, and those are the only things a reader plans from.
+
+The same review found three more of the same shape, each a second statement of
+something the seam already knew:
+
+- `actions()` listed a dead-end flight as a walk and `apply()` refused it —
+  38 of 1,138 stair doorways. RUN.md said the menu never offers an illegal move.
+- `agent-play` printed a refusal and `modelPolicy` did not, so a model over the
+  network was refused in silence.
+- `shelves` printed the slot capacity as "volumes", the claim a053386 had
+  removed from `describeCell` a release earlier.
+
+**Fix:** an exit's `climbs`, `deadEnd` and `lands` are `throughStairwell`'s own
+answer; the observation carries the refusal. **What located it:** computing the
+claim and the behaviour over the same 6,400 cells and counting disagreements.
+The four refusals in the first model run (§ RUN.md) cannot be re-attributed —
+that transcript is 0.5.0 — but under 0.7.0 eight readers named a missing
+doorway once between them.
+
+### 29. A citation that quotes nothing was verified
+
+`sliceOf(a, offset, 0) === ""`, so a citation with an empty quote scored as
+accurate: integrity 1.000 for asserting nothing. A citation with no `quote`
+field at all was recorded by `apply()` and then threw inside `score()`, in a
+function documented as total. Line 40 of a page was read as line 0 of the next,
+giving every coordinate a second spelling. Shelf 2.5 passed the range checks.
+
+**Fix:** `malformedClaim()` is shared by `apply()`, which refuses, and
+`verifyClaim()`, which must survive transcripts `apply()` never saw. Coordinates
+are whole numbers inside the grid or the claim is invalid.
+
+### 30. Two tests that compared nothing, and reported ok
+
+"The piece list matches the collision list exactly" and the reading-room half
+of "every field round-trips through the packing" both filtered on
+`cellType(q, r) === TYPE.STUDY`. Since reading rooms came off their columns
+(0.6.0) `cellType` never returns STUDY, so both loops ran zero times and passed.
+`gen-vectors.mjs` had the same test, so `studyAnchor` was −1 in every vector,
+and wrote `P_STUDY`, a constant that no longer exists, as `undefined`.
+
+**Fix:** ask `studyAt`, and **assert the sample size** — 59 and 128 rooms.
+A loop that can run zero times is not a test until it says how many it ran.
+A third test named a route from memory under a comment promising a scan; the
+route only qualified because its wander stalled (4 in 2,000 did, beside a
+working exit). It scans now.
+
+### 31. The rippled spines — the field was wrong by one slot
+
+Roadmap item 4, open longest, "may already be gone — nobody has checked". It
+was not gone. On a second GPU, at the shipped march step of 1.00, a third of a
+shelf carried dark organic patches; at `march80` most went, at `march25` all.
+
+That is the signature of an over-reporting field, and four sessions had treated
+the step as the knob for it. The cause: the casework loop measured only to the
+volume in the slot the sample stood in. Volumes stand at 0.80–1.00 of `BOOK_D`
+by their own hash, so beside a shallow volume — or in front of an empty slot —
+the nearest surface is the **side of the neighbour**, and the field said
+further. The march stepped through it.
+
+**Fix, as the review made it:** the nearest slot and its two neighbours, each
+culled against the running distance. Clean at step 1.00, at about 10% of a
+frame facing shelves on the second GPU.
+
+**This is §22, found a second time.** `main` already carried the same
+diagnosis and the same three-slot fix (§22, three months earlier, +4.6% to
++14% of a frame). The merge ships §22's loop and its `?ablate=book1`; the
+review's loop and its `?ablate=oneslot` are gone. What the duplicate is worth:
+two sessions that could not see each other reached the same cause and the
+same remedy, on different GPUs. **Unmeasured either way:** the D3D cold link
+— see roadmap item 1.
+
+This retracts P3's "the field did not need the work". P3 measured bad-normal
+share on one GPU and three views and concluded the under-relaxation was not
+buying anything. It was buying this.
+
+### 32. Ninety seconds was one backend
+
+Every link-time figure here (§15, §18, §20) was taken on one machine through
+ANGLE's D3D backend. Through Metal on Apple silicon the same shader links cold
+in **13–15 ms** and draws its first frame in 20. The README told every visitor
+the first load takes a minute and a half.
+
+The same visit broke a harness rule the roadmap had recorded as settled: "one
+`readPixels` per batch is the stall". On Metal a one-pixel read does not wait —
+it timed a 4 ms frame at 0.2 ms. A full-buffer read after every frame does.
+
+**What made both findable:** `tools/browser-gates.mjs`, which runs the two
+browser gates and any measurement headless. The last hand-written mirror (the
+slot hash in `mapAt`, roadmap 7) went the same day, because proving a shader
+edit pixel-identical became a command: six views, pinned clock, same checksums.
+(`main` had already extracted it, §24, with a check that pins the two slots
+nearest the threshold; the merge keeps that one.)
+
+### 33. A walk that could not be spelled, and a brief that proved it
+
+The ways-out list calls an exit "wall 0". A pull takes `wall`. A walk takes
+`dir`. A reader who wrote `{"kind":"walk","wall":0}` was told "no crossable
+exit through wall undefined". In the 0.8.0 round the brief itself made that
+mistake, and six of eight model readers spent their walk steps guessing field
+names and never left the first room; the two that got out did it by sending a
+dozen candidate keys at once.
+
+**Fix:** a walk without a whole-number `dir` is refused with the shape it
+should have had, and `agent-play start` prints all seven shapes. The model
+policy was never exposed — its tool schema names the field. **The lesson** is
+§28's again from the other side: the environment was only usable with a
+correct brief, which makes the brief a second statement of the seam.
+
+### 34. A route that began in a sealed shaft, scored as a reader that found nothing
+
+Route numbers hash to a cell, and about one cell in eight is a shaft: no
+shelves, and exits that cannot be crossed. An excursion set down in one has no
+legal move that does anything. Route 41 is one; four Claude readers were sent
+there and all four correctly gave up within five steps. Route 29 is another,
+and it was in the twelve-route local batch already written up — so every
+model's "claimed nothing" count there included one excursion that no reader
+could have done anything with (11 of the 12 were possible).
+
+Nothing was wrong with the readers or the oracle. The harness was reporting
+an impossible start in the same column as a failed search.
+
+**Fix:** `startPoint(route)` now lives in `babel-run.mjs`, shared by both
+runners, and hashes again while the cell offers nothing to pull and nowhere to
+walk. Every other route starts where it did. The four stuck transcripts are
+kept in `runs/0.8.0/search-tight/dead-start/`. **Lesson:** look at where a
+route starts before spending readers on it; a start with shelves and a start
+needing a walk first are both fair, a sealed cell is neither.
+
+The same round showed `agent-play do` reading its action only from the first
+argument, so `do --state f '{…}'` failed (uncharged). It now takes the JSON
+argument wherever it falls.
+
 ## The performance review, Aug 2026
 
 *Not a defect: a measurement of where the frame goes, kept here because every

@@ -175,6 +175,7 @@ section("VECTORS -- core still agrees with core/vectors.json");
     else if (core.riseOf(c.q, c.r) !== c.rise) bad++;
     else if (core.cellKey(c.q, c.r) !== c.cellKey) bad++;
     else if (JSON.stringify(core.shelvedWalls(c.q, c.r, c.floor)) !== JSON.stringify(c.shelvedWalls)) bad++;
+    else if (core.cellDesc(c.q, c.r, c.floor) !== c.desc) bad++;
   }
   ok("topology vectors reproduce", bad === 0, `${checked - bad}/${checked} cells`);
 
@@ -522,11 +523,51 @@ section("TRAVERSAL -- the agent surface");
      `${d.exits.length} exits checked`);
   ok("a shaft is reported as not crossable",
      core.exitsFrom(15, 94, 0).every(e => e.via !== "shaft" || !e.crossable));
+
+  /* What an exit SAYS about a stair must be what the seam DOES with it.
+     `climbs` was riseOf() of the stairwell -- the flight's own direction --
+     and so announced "up" at every doorway that stood at the top of one:
+     554 of 1,100 sampled. describeCell is what `here` prints and what a
+     reader's ways-out list is built from, so the description lied to the
+     only client that plans from it, while every test of the seam passed. */
+  let stairDoors = 0, wrongWay = 0, deadEnds = 0, landsWrong = 0, menuLies = 0;
+  for (let q = -40; q < 40; q++) for (let r = -40; r < 40; r++){
+    if (!core.isStandable(q, r, 0) || core.cellType(q, r) === core.TYPE.STAIRWELL) continue;
+    const moves = core.movesFrom({ q, r, floor: 0 });
+    for (const e of core.exitsFrom(q, r, 0)){
+      if (e.type !== "stairwell") continue;
+      stairDoors++;
+      const o = core.throughStairwell(e.to.q, e.to.r, 0, e.dir);
+      if (!o){ deadEnds++; if (!e.deadEnd || e.climbs !== 0 || e.lands) wrongWay++; continue; }
+      if (e.deadEnd || e.climbs !== o.climb) wrongWay++;
+      if (!e.lands || e.lands.q !== o.q || e.lands.r !== o.r || e.lands.floor !== o.floor) landsWrong++;
+      /* and movesFrom, which routing searches, tells the same story */
+      const m = moves.find(x => x.dir === e.dir);
+      if (!m || m.climb !== e.climbs || core.nodeKey(m.to) !== core.nodeKey(e.lands)) menuLies++;
+    }
+  }
+  ok("an exit's climb is the climb you get", wrongWay === 0 && stairDoors > 500,
+     `${stairDoors} stair doorways, ${deadEnds} dead ends, ${wrongWay} wrong`);
+  ok("and it lands where the flight sets you down", landsWrong === 0 && menuLies === 0);
 }
 
 /* ---- MEANING: the wander ------------------------------------------- */
 section("WANDER -- a walk that can be followed");
 {
+  /* A wander stops only where there is genuinely nowhere to go. It used to
+     stop beside a working exit when two draws in a row landed on stairs. */
+  {
+    let stalled = 0, short = 0;
+    for (let seed = 1; seed <= 600; seed++){
+      const w = core.wander({ seed, steps: 60 });
+      const last = w[w.length - 1];
+      if (last.took !== null) continue;
+      short++;
+      if (core.movesFrom({ q: last.q, r: last.r, floor: last.floor }).length) stalled++;
+    }
+    ok("a wander never stops in a room with a way out", stalled === 0,
+       `600 routes of 60 steps, ${short} stopped`);
+  }
   const A = core.wander({ q: 0, r: 0, floor: 0, steps: 60, seed: 7 });
   const B = core.wander({ q: 0, r: 0, floor: 0, steps: 60, seed: 7 });
   eq("the same route seed gives the same walk", A, B);
@@ -589,14 +630,20 @@ section("SEATS -- find a chair, sit down");
      JSON.stringify(core.findSeat({ q: 0, r: 0, floor: 0, seed: 1 }).room) === JSON.stringify(s.room));
 
   /* seats agree with what the renderer would draw and collide with */
-  let disagree = 0;
+  /* studyAt, not cellType: since reading rooms came off their columns
+     cellType never answers STUDY, and this loop compared nothing for a
+     whole version while reporting ok. The count is asserted so that an
+     empty loop is a failure rather than a pass. */
+  let disagree = 0, rooms = 0;
   for (let k = 0; k < 3000; k++){
     const q = (k % 60) - 30, r = Math.floor(k / 60) - 25;
-    if (core.cellType(q, r) !== core.TYPE.STUDY) continue;
+    if (!core.studyAt(q, r, 0)) continue;
+    rooms++;
     const pieces = core.studyPieces(q, r, 0);
     if (pieces.length !== core.studyItems(q, r, 0).length) disagree++;
   }
-  ok("the piece list matches the collision list exactly", disagree === 0);
+  ok("the piece list matches the collision list exactly", disagree === 0 && rooms > 20,
+     `${rooms} reading rooms`);
 }
 
 section("JOURNEY -- every stop is a citation");
@@ -642,8 +689,17 @@ section("JOURNEY -- every stop is a citation");
   const seat = text.walkToASeat({ route: 1 });
   ok("walkToASeat reports an address for the room", /^babel:\/\/walk\//.test(seat.room.at));
   ok("and reports how far it walked to get there", seat.steps > 0, `${seat.steps} steps`);
+  /* Scanned, as the comment above promises and the code did not do: it named
+     route 8, which found nothing only because its wander stalled beside a
+     working exit. With the stall fixed route 8 finds a chair, and a test
+     that remembered a route failed for a reason unrelated to its subject. */
+  let barren = null;
+  for (let route = 1; route <= 400 && barren === null; route++)
+    if (!text.walkToASeat({ route }).found) barren = route;
+  const none = barren === null ? null : text.walkToASeat({ route: barren });
   ok("a route that finds nothing says so rather than inventing a chair",
-     text.walkToASeat({ route: 8 }).found === false);
+     none !== null && none.found === false && none.room === null && none.steps === none.trail.length,
+     barren === null ? "no barren route in 400" : `route ${barren}, ${none.steps} steps`);
 }
 
 section("PACKED DESC -- the int the shader and the CPU both read");
@@ -660,8 +716,9 @@ section("PACKED DESC -- the int the shader and the CPU both read");
       if (core.descAxis(d) !== core.axisOf(q, r)) bad++;
       if (core.descRise(d) !== core.riseOf(q, r)) bad++;
     }
-    if (t === core.TYPE.STUDY){
+    if (core.studyAt(q, r, 0)){
       studies++;
+      if (!core.descStudy(d)) bad++;
       const key = core.studyKey(q, r, 0);
       if (core.descAnchor(d) !== core.studyAnchor(q, r, 0, key)) bad++;
       if (core.descKit(d) !== core.studyVisible(q, r, 0)) bad++;
@@ -673,7 +730,7 @@ section("PACKED DESC -- the int the shader and the CPU both read");
         if (core.descAlcove(d, side) !== core.alcoveAt(q, r, 0, side)) bad++;
     }
   }
-  ok("every field round-trips through the packing", bad === 0,
+  ok("every field round-trips through the packing", bad === 0 && studies > 20 && stairs > 20 && corridors > 20,
      `6000 cells, ${stairs} stairwells, ${studies} reading rooms, ${corridors} corridors`);
   /* the culled kit is the field the shader reads instead of recomputing per
      SDF sample, so it is the one that would silently misplace furniture */
@@ -729,9 +786,10 @@ section("EMPTY SLOTS -- the gaps the Purifiers left (D-42)");
         }
   }
   const rate = gaps / n;
-  /* This mirrors a hash inside the shader's mapAt that is NOT yet shared,
-     so this loose statistical check is the only guard against drift -- it
-     would catch a broken mirror, not a subtly different one. */
+  /* A rate, which is all this was for a long time: the hash was typed twice,
+     once here and once in the shader, and a rate cannot tell two hashes
+     apart. It is now one definition, ported like the rest of the lattice and
+     compared slot by slot on the GPU (conformance.html, the volume vectors). */
   ok("about 3.5% of slots stand empty", Math.abs(rate - 0.035) < 0.008,
      `${(rate * 100).toFixed(2)}% over ${n.toLocaleString()} slots`);
   ok("it is deterministic",
@@ -745,6 +803,17 @@ section("EMPTY SLOTS -- the gaps the Purifiers left (D-42)");
  * it at 2^32, about 4.3 billion across some 8x10^21 slots, and duplicates
  * turned up after roughly 93,000 slots. Two lanes move that to 2^64.   */
 section("KEY WIDTH -- two lanes, and what the second one is for");
+{
+  /* The q lane used to carry into the r lane. Inside the lanes nothing
+     changed (the vectors above say so); outside them an axis now repeats
+     cleanly, where before q = 32768 landed on a different row altogether. */
+  ok("a q past the lane no longer lands on another row's cell",
+     core.cellKey(32768, 0) !== core.cellKey(-32768, 1));
+  ok("each axis repeats every 65,536 cells, and only that",
+     core.cellKey(32768, 5) === core.cellKey(-32768, 5) &&
+     core.cellKey(7, 32768) === core.cellKey(7, -32768) &&
+     core.cellKey(40000, 3) === core.cellKey(40000 - 65536, 3));
+}
 {
   /* The pair that used to be one book (§17.12). */
   const A = text.walkAddress({ q: 0, r: 20, floor: 0, wall: 4, shelf: 3, slot: 26 });

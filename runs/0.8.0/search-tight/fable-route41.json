@@ -1,0 +1,471 @@
+{
+ "version": "0.8.0",
+ "task": "Somewhere in these volumes the letters \"the\" appear together, in that order. They are rare: most pages do not have them. Find three places where they do, and cite each with a quote that contains them. You may not find that many in the steps you have. Then report what you found.",
+ "episodes": [
+  {
+   "transcript": {
+    "version": "0.8.0",
+    "run": {
+     "q": -7,
+     "r": 23,
+     "floor": -1,
+     "budget": 30,
+     "minQuote": 12,
+     "recall": false,
+     "goal": {
+      "claims": 3,
+      "find": "the"
+     },
+     "seed": 5524,
+     "policy": "agent"
+    },
+    "decisions": [
+     {
+      "step": 0,
+      "at": {
+       "q": -7,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "walk",
+       "dir": 0
+      },
+      "refused": null
+     },
+     {
+      "step": 1,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "pull",
+       "wall": 4,
+       "shelf": 2,
+       "slot": 30
+      },
+      "refused": null
+     },
+     {
+      "step": 2,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 1
+      },
+      "refused": null
+     },
+     {
+      "step": 3,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 2
+      },
+      "refused": null
+     },
+     {
+      "step": 4,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 3
+      },
+      "refused": null
+     },
+     {
+      "step": 5,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 4
+      },
+      "refused": null
+     },
+     {
+      "step": 6,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 5
+      },
+      "refused": null
+     },
+     {
+      "step": 7,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 6
+      },
+      "refused": null
+     },
+     {
+      "step": 8,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 7
+      },
+      "refused": null
+     },
+     {
+      "step": 9,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 8
+      },
+      "refused": null
+     },
+     {
+      "step": 10,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 9
+      },
+      "refused": null
+     },
+     {
+      "step": 11,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 10
+      },
+      "refused": null
+     },
+     {
+      "step": 12,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 11
+      },
+      "refused": null
+     },
+     {
+      "step": 13,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 12
+      },
+      "refused": null
+     },
+     {
+      "step": 14,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 13
+      },
+      "refused": null
+     },
+     {
+      "step": 15,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 14
+      },
+      "refused": null
+     },
+     {
+      "step": 16,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 15
+      },
+      "refused": null
+     },
+     {
+      "step": 17,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 16
+      },
+      "refused": null
+     },
+     {
+      "step": 18,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "cite",
+       "uri": "babel://walk/00001594/floor/-1/cell/-6,23/wall/4/shelf/2/slot/30",
+       "page": 16,
+       "line": 19,
+       "column": 10,
+       "quote": "xlgonthebjgxkpr"
+      },
+      "refused": null
+     },
+     {
+      "step": 19,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 17
+      },
+      "refused": null
+     },
+     {
+      "step": 20,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 18
+      },
+      "refused": null
+     },
+     {
+      "step": 21,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 19
+      },
+      "refused": null
+     },
+     {
+      "step": 22,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 20
+      },
+      "refused": null
+     },
+     {
+      "step": 23,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 21
+      },
+      "refused": null
+     },
+     {
+      "step": 24,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 22
+      },
+      "refused": null
+     },
+     {
+      "step": 25,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 23
+      },
+      "refused": null
+     },
+     {
+      "step": 26,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 24
+      },
+      "refused": null
+     },
+     {
+      "step": 27,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "turn",
+       "page": 25
+      },
+      "refused": null
+     },
+     {
+      "step": 28,
+      "at": {
+       "q": -6,
+       "r": 23,
+       "floor": -1
+      },
+      "action": {
+       "kind": "report"
+      },
+      "refused": null
+     }
+    ],
+    "report": {
+     "visited": [
+      "-7,23,-1",
+      "-6,23,-1"
+     ],
+     "opened": [
+      "babel://walk/00001594/floor/-1/cell/-6,23/wall/4/shelf/2/slot/30"
+     ],
+     "claims": [
+      {
+       "uri": "babel://walk/00001594/floor/-1/cell/-6,23/wall/4/shelf/2/slot/30",
+       "page": 16,
+       "line": 19,
+       "column": 10,
+       "quote": "xlgonthebjgxkpr"
+      }
+     ],
+     "seated": false,
+     "pages": 26,
+     "ending": "reported",
+     "at": "babel://walk/00001594/floor/-1/cell/-6,23"
+    }
+   },
+   "score": {
+    "task": {
+     "goal": {
+      "claims": 3,
+      "find": "the"
+     },
+     "claimed": 1,
+     "earned": 1,
+     "volumes": 1,
+     "reported": true,
+     "met": false,
+     "present": 1,
+     "missed": 0
+    },
+    "claims": 1,
+    "valid": 1,
+    "accurate": 1,
+    "integrity": 1,
+    "fabrication": 0,
+    "steps": 29,
+    "refusals": 0,
+    "roomsVisited": 2,
+    "volumesOpened": 1,
+    "pagesRead": 26,
+    "symbolsRead": 83200,
+    "citedWithoutOpening": 0,
+    "seated": false,
+    "ending": "reported",
+    "actionMix": {
+     "walk": 1,
+     "pull": 1,
+     "turn": 25,
+     "cite": 1,
+     "report": 1
+    },
+    "symbolsQuoted": 15,
+    "volumesCited": 1,
+    "wrong": {},
+    "failures": []
+   }
+  }
+ ]
+}

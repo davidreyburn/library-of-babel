@@ -9,6 +9,7 @@
   "P_OPEN": 32768,
   "P_SHAFT": 1966,
   "P_STAIR": 7864,
+  "P_ROOM": 1819,
   "P_CORR": 58982,
   "P_ALC_NONE": 39322,
   "P_ALC_ONE": 58982
@@ -210,7 +211,7 @@
    "rise": -1,
    "studyKeyMod8": 1,
    "studyKit": 3,
-   "studyAnchor": -1,
+   "studyAnchor": 5,
    "shelvedWalls": [],
    "corridorAxis": -1,
    "alcoves": [
@@ -2019,7 +2020,7 @@
    "rise": -1,
    "studyKeyMod8": 6,
    "studyKit": 6,
-   "studyAnchor": -1,
+   "studyAnchor": 1,
    "shelvedWalls": [],
    "corridorAxis": -1,
    "alcoves": [
@@ -3072,7 +3073,7 @@
    "rise": 1,
    "studyKeyMod8": 6,
    "studyKit": 6,
-   "studyAnchor": -1,
+   "studyAnchor": 2,
    "shelvedWalls": [],
    "corridorAxis": -1,
    "alcoves": [
@@ -3381,7 +3382,7 @@
    "rise": -1,
    "studyKeyMod8": 6,
    "studyKit": 12,
-   "studyAnchor": -1,
+   "studyAnchor": 2,
    "shelvedWalls": [],
    "corridorAxis": -1,
    "alcoves": [

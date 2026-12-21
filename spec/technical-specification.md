@@ -1270,8 +1270,12 @@ validity, and it fails loudly:
 - wander and route seeds give different journeys, so the figures in §17.11
   were re-measured above.
 
-`CORE_VERSION` is **0.6.0**. A transcript recorded under 0.5.0 replays only
-against 0.4.0, which is what that stamp is for.
+`CORE_VERSION` is **0.8.0**. A transcript replays only against the version
+stamped on it, which is what the stamp is for. 0.7.0 changed no room and no
+book: it changed what an exit says about a stair, what the menu offers, and
+what counts as a claim (bug log §28, §29). 0.8.0 added the shortest quote a
+citation may make (forty symbols, `minQuote`) and masked the q lane of the cell
+key, which moves no cell within ±32,768.
 
 ---
 
