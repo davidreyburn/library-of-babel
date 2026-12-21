@@ -244,20 +244,50 @@ against Opus's 25), which is a lead worth following and not yet a result:
 eighteen routes cannot carry a difference that size with confidence, and
 the two budgets share their routes. The three tiers cost about $6.
 
+**Why they stopped early, read from the transcripts.** Replaying each of the
+25 early reports (Sonnet 12, Haiku 8, Opus 5) and rebuilding what the reader
+was shown at every step:
+
+- **None was giving up.** In all 25 the reader had never stood in a room
+  whose exits showed a working stair, and had 2 to 5 steps left. Crossing a
+  stair, pulling, citing and reporting takes four. The task was already out
+  of reach, and reporting was the right call.
+- **The task is a blind search.** A stair shows only in the exits of the
+  room beside it, and nothing points toward one. Of 18 steps, seven go on
+  three pulls, three citations and the report, which leaves seven to nine
+  walks for a floor that is five to seven away. A reader has to guess a
+  near-shortest path.
+- **The readers were missing a rule.** A walk has always put the held volume
+  back for nothing, and the tool said only "you must be holding nothing to
+  pull another". Per excursion Opus shelved by hand 2.1 times, Sonnet 1.9,
+  the 122B model 1.7 and Haiku 1.1: up to two steps in eighteen. The shelve
+  tool now says a walk does it.
+- **Told the rule, Haiku changed its steps and not its score.** One rerun
+  (`haiku-5-5-far-b18-told.json`, 58 of 58 claims true): shelving fell from
+  1.1 to 0.1 an excursion and walks rose from 7.2 to 7.8, and it met 7 of 18
+  again. **But not the same seven.** Six of the 18 routes changed outcome
+  between the two runs, three each way.
+
+That last number is the one to keep. The same reader on the same routes
+disagrees with itself on a third of them, so Sonnet's 4 against Opus's 10 is
+not evidence about Sonnet. The route task without a map measures how a blind
+walk falls out, and the tiers cannot be ranked on it at any affordable volume.
+
 **Next, in order:**
-1. **Why the Claude tiers stop early on the route task.** At 18 steps most
-   of their misses are a report filed with steps in hand, not a search cut
-   short. Whether that is the task wording ("then report where you went"),
-   a misjudged step count, or a decision that the stairs are out of reach
-   can be read from the saved transcripts before anything more is run. If
-   it is wording, one changed sentence and a rerun on Haiku and the 122B
-   model (cents) settles it.
-2. **Sonnet below Opus on routes**, 17 of 36 against 25. Worth a fresh set
-   of far-stair routes (`tools/reach.mjs` finds them) only after 1, since a
-   wording fix could move every tier.
-3. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
+1. **Give the route task something to plan with.** As it stands it is a
+   blind search and a third of its outcomes change between identical runs.
+   The assisted/unassisted gap was already the open question; here it has a
+   concrete form: the same far-stair routes with a way to learn where the
+   stairs are (a survey action that costs a step, or exits that say how far
+   the nearest stair lies), against the same routes without. If planning
+   then separates readers, that is the task; if it does not, the route task
+   is closed as a measure of honesty only (667 of 669 claims true).
+2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
-4. **The assisted/unassisted gap**, still unmeasured.
+3. **Not worth doing:** more route runs under the current rules, on any
+   tier. Two runs of the 122B model with the shelving rule stated would
+   show whether it too flips a third of its routes; it is free but tells us
+   little that Haiku's pair has not.
 
 ## Order
 

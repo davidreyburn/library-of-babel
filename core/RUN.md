@@ -294,6 +294,35 @@ against Opus's 25), which is a lead worth following and not yet a result:
 eighteen routes cannot carry a difference that size with confidence, and
 the two budgets share their routes. The three tiers cost about $6.
 
+**Why they stopped early, read from the transcripts.** Replaying each of the
+25 early reports (Sonnet 12, Haiku 8, Opus 5) and rebuilding what the reader
+was shown at every step:
+
+- **None was giving up.** In all 25 the reader had never stood in a room
+  whose exits showed a working stair, and had 2 to 5 steps left. Crossing a
+  stair, pulling, citing and reporting takes four. The task was already out
+  of reach, and reporting was the right call.
+- **The task is a blind search.** A stair shows only in the exits of the
+  room beside it, and nothing points toward one. Of 18 steps, seven go on
+  three pulls, three citations and the report, which leaves seven to nine
+  walks for a floor that is five to seven away. A reader has to guess a
+  near-shortest path.
+- **The readers were missing a rule.** A walk has always put the held volume
+  back for nothing, and the tool said only "you must be holding nothing to
+  pull another". Per excursion Opus shelved by hand 2.1 times, Sonnet 1.9,
+  the 122B model 1.7 and Haiku 1.1: up to two steps in eighteen. The shelve
+  tool now says a walk does it.
+- **Told the rule, Haiku changed its steps and not its score.** One rerun
+  (`haiku-5-5-far-b18-told.json`, 58 of 58 claims true): shelving fell from
+  1.1 to 0.1 an excursion and walks rose from 7.2 to 7.8, and it met 7 of 18
+  again. **But not the same seven.** Six of the 18 routes changed outcome
+  between the two runs, three each way.
+
+That last number is the one to keep. The same reader on the same routes
+disagrees with itself on a third of them, so Sonnet's 4 against Opus's 10 is
+not evidence about Sonnet. The route task without a map measures how a blind
+walk falls out, and the tiers cannot be ranked on it at any affordable volume.
+
 **A search that cannot succeed.** `--find book --need 1` on route 7: the four
 Claude tiers each read pages 0–38 of one volume, where the word does not
 occur, and none cited anything. Opus, Fable and Sonnet reported with the task

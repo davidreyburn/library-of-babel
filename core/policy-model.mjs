@@ -163,7 +163,12 @@ const TOOLS = [
       required: ["page"] } },
 
   { name: "shelve",
-    description: "Put the volume back. You must be holding nothing to pull another.",
+    /* The second sentence was missing until the 18-step route runs showed
+       what it cost: a walk has always put the volume back for nothing, the
+       readers were never told, and the careful ones spent two steps in
+       eighteen shelving by hand. */
+    description: "Put the volume back. You must be holding nothing to pull another. " +
+                 "Walking out of the room also puts it back, and costs no extra step.",
     input_schema: { type: "object", additionalProperties: false, properties: {}, required: [] } },
 
   { name: "sit",
