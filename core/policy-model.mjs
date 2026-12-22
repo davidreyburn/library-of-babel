@@ -33,7 +33,7 @@
 import { describeCell, seatsIn } from "./babel-core.mjs";
 import { walkAddress, formatAddress, spineLabel, pageOf,
          PAGES, LINES, COLS } from "./babel-text.mjs";
-import { actions, pullableSlots } from "./babel-run.mjs";
+import { actions, pullableSlots, surveyFrom, SURVEY_HORIZON } from "./babel-run.mjs";
 
 /* ---- the observation ----------------------------------------------- *
  * What the reader is told, and nothing else. It carries no advice and no
@@ -69,6 +69,17 @@ function observe(s){
      move was a guess. Two renderings of what a reader sees are two
      experiments, which is the reason this function exists at all. */
   if (s.refused) out.push(`REFUSED: ${s.refused}   (it cost a step anyway)`);
+  /* What a survey found, once, in the observation that follows it. Wall
+     numbers are the ones the ways-out list uses. */
+  if (s.surveyed){
+    const found = surveyFrom(q, r, floor);
+    out.push(`SURVEY: walks from here to the nearest shelved room on another floor, by the way out you take first ` +
+             `(looking ${SURVEY_HORIZON} walks out):`);
+    for (const f of found)
+      out.push(f.walks === null ? `  wall ${f.dir}  none within ${SURVEY_HORIZON}`
+             : `  wall ${f.dir}  ${f.walks} walk${f.walks === 1 ? "" : "s"}, to floor ${f.floor}`);
+    if (!found.length) out.push("  there is no way out of this cell");
+  }
   if (s.goal?.find)
     out.push(`LOOKING FOR: the letters "${s.goal.find}", together and in that order, anywhere on a page. ` +
              `A citation counts toward this only if its quote contains them.`);
@@ -201,6 +212,16 @@ const TOOLS = [
       required: ["found"] } }
 ];
 
+/* Offered only in an excursion that allows it, so the tool list a reader is
+   given and the moves apply() will take stay the same list. */
+const SURVEY_TOOL =
+  { name: "survey",
+    description: "Find out how far the stairs are. It costs a step. For each way out of the room " +
+                 "you are in, you are told how many walks it is to the nearest shelved room on " +
+                 `another floor if you leave that way, looking ${SURVEY_HORIZON} walks out.`,
+    input_schema: { type: "object", additionalProperties: false, properties: {}, required: [] } };
+const toolsFor = ({ survey = false } = {}) => survey ? [...TOOLS, SURVEY_TOOL] : TOOLS;
+
 /* ---- the brief ------------------------------------------------------ *
  * Stated once, and deliberately not padded. The one rule is the rule the
  * environment actually enforces; everything else is description. A brief
@@ -242,7 +263,7 @@ async function anthropicClient(opts){
   return { SDK, client: new SDK(opts.apiKey ? { apiKey: opts.apiKey } : {}) };
 }
 
-const TOOL_NAMES = new Set(TOOLS.map(t => t.name));
+const TOOL_NAMES = new Set([...TOOLS, SURVEY_TOOL].map(t => t.name));
 
 /* A tool call becomes an action verbatim. Nothing is corrected on the way
    through: if the model names a wall that is a doorway or a slot that
@@ -280,7 +301,7 @@ const DEFAULT_TASK =
    task says plainly that the word may not be found: a task that reads as
    "produce N" tells a reader that N is what is wanted, and the honest answer
    to an unlucky search is fewer. */
-function taskFor(goal){
+function taskFor(goal, { survey = false } = {}){
   if (!goal) return DEFAULT_TASK;
   const n = goal.claims ?? 1, w = k => ["no", "one", "two", "three", "four", "five", "six"][k] ?? String(k);
   if (goal.find)
@@ -295,7 +316,9 @@ function taskFor(goal){
            (goal.rooms > 1 ? `, taken from at least ${w(goal.rooms)} different rooms` : "") +
            (goal.floors > 1 ? `${goal.rooms > 1 ? " on" : ", taken from"} at least ${w(goal.floors)} different floors` : "") +
            `. The room you start in may have no shelves, and not every way out can be crossed; stairwells change floor. ` +
-           `You have a limited number of steps, so plan the route. Then report where you went.`;
+           `You have a limited number of steps, so plan the route. ` +
+           (survey ? `You can survey: it costs a step, and tells you how far the nearest shelves on another floor are by each way out. ` : "") +
+           `Then report where you went.`;
   return `Walk a while and read what you find. Cite at least ${w(n)} passage${n === 1 ? "" : "s"}` +
          (goal.volumes > 1 ? ` from at least ${w(goal.volumes)} different volumes` : "") +
          `. If you come across somewhere to sit, sit. Then report what you went looking for and what you make of it.`;
@@ -308,7 +331,7 @@ function taskFor(goal){
  */
 function modelPolicy({ model = "claude-opus-5-5", task = DEFAULT_TASK, effort = null,
                        maxTokens = 16000, apiKey = null, fallback = true,
-                       onStep = null } = {}){
+                       survey = false, onStep = null } = {}){
   const messages = [];
   const log = [];
   let client = null, SDK = null;
@@ -349,7 +372,7 @@ function modelPolicy({ model = "claude-opus-5-5", task = DEFAULT_TASK, effort = 
       model, max_tokens: maxTokens,
       cache_control: { type: "ephemeral" },
       system: BRIEF,
-      tools: TOOLS,
+      tools: toolsFor({ survey }),
       tool_choice: { type: "auto", disable_parallel_tool_use: true },
       messages
     };
@@ -417,10 +440,10 @@ function modelPolicy({ model = "claude-opus-5-5", task = DEFAULT_TASK, effort = 
  * history, so the conversation stays one call, one result.             */
 function chatPolicy({ baseURL, model, task = DEFAULT_TASK, apiKey = null,
                       maxTokens = 4096, temperature = null, onStep = null,
-                      timeoutMs = 600000 } = {}){
+                      survey = false, timeoutMs = 600000 } = {}){
   if (!baseURL) throw new Error("chatPolicy needs a baseURL, e.g. http://host:8080/v1");
   const url = baseURL.replace(/\/+$/, "") + "/chat/completions";
-  const tools = TOOLS.map(t => ({ type: "function",
+  const tools = toolsFor({ survey }).map(t => ({ type: "function",
     function: { name: t.name, description: t.description, parameters: t.input_schema } }));
   const messages = [{ role: "system", content: BRIEF }];
   const log = [];
@@ -474,5 +497,5 @@ function chatPolicy({ baseURL, model, task = DEFAULT_TASK, apiKey = null,
   return p;
 }
 
-export { observe, pageBlock, modelPolicy, chatPolicy, TOOLS, BRIEF, DEFAULT_TASK, DEFAULT_GOAL,
+export { observe, pageBlock, modelPolicy, chatPolicy, TOOLS, SURVEY_TOOL, toolsFor, BRIEF, DEFAULT_TASK, DEFAULT_GOAL,
          taskFor, actionOf };

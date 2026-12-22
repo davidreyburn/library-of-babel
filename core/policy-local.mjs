@@ -22,7 +22,7 @@
  * task be failed", not "how do these two models rank".
  * ==================================================================== */
 
-import { observe, TOOLS, BRIEF, DEFAULT_TASK, actionOf } from "./policy-model.mjs";
+import { observe, TOOLS, toolsFor, BRIEF, DEFAULT_TASK, actionOf } from "./policy-model.mjs";
 
 const DEFAULT_BASE = process.env.OPENAI_BASE_URL || "http://127.0.0.1:8081/v1";
 
@@ -44,14 +44,14 @@ const asOpenAITools = tools => tools.map(t => ({
  */
 function localPolicy({ model = "qwen", baseUrl = DEFAULT_BASE, task = DEFAULT_TASK,
                        maxTokens = 1200, temperature = 0.7, timeoutMs = 180000,
-                       onStep = null } = {}){
+                       survey = false, onStep = null } = {}){
   /* The system turn carries the brief; the first user turn carries the task
      and the first observation. After that every observation goes back as a
      `tool` message answering the call just made, so the conversation stays a
      legal tool exchange rather than a pile of user turns -- the same shape
      policy-model.mjs keeps for the same reason. */
   const messages = [{ role: "system", content: BRIEF }];
-  const tools = asOpenAITools(TOOLS);
+  const tools = asOpenAITools(toolsFor({ survey }));
   const log = [];
   let pendingId = null;
 

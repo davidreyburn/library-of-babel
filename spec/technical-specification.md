@@ -1270,12 +1270,16 @@ validity, and it fails loudly:
 - wander and route seeds give different journeys, so the figures in §17.11
   were re-measured above.
 
-`CORE_VERSION` is **0.8.0**. A transcript replays only against the version
+`CORE_VERSION` is **0.8.1**. A transcript replays only against the version
 stamped on it, which is what the stamp is for. 0.7.0 changed no room and no
 book: it changed what an exit says about a stair, what the menu offers, and
 what counts as a claim (bug log §28, §29). 0.8.0 added the shortest quote a
 citation may make (forty symbols, `minQuote`) and masked the q lane of the cell
-key, which moves no cell within ±32,768.
+key, which moves no cell within ±32,768. 0.8.1 added the `survey` action, which
+exists only in an excursion started with `survey: true`: it costs a step and
+gives, for each way out, the walks to the nearest shelved room on another
+floor. An excursion that does not ask for it is step for step what it was, and
+every 0.8.0 transcript replays unchanged.
 
 ---
 

@@ -323,6 +323,96 @@ disagrees with itself on a third of them, so Sonnet's 4 against Opus's 10 is
 not evidence about Sonnet. The route task without a map measures how a blind
 walk falls out, and the tiers cannot be ranked on it at any affordable volume.
 
+#### The survey (0.8.1): something to plan with
+
+An excursion started with `survey: true` (`--survey` on either runner) has
+one more action. `{"kind":"survey"}` costs a step and moves nothing; the next
+observation lists, for each way out of the room, how many walks it is to the
+nearest shelved room on another floor if you leave that way, looking eight
+walks out:
+
+```
+SURVEY: walks from here to the nearest shelved room on another floor, by the way out you take first (looking 8 walks out):
+  wall 1  5 walks, to floor 0
+```
+
+The distances are counted with the moves `apply()` allows, so a dead-end stair
+and a shaft are not on any path. "Another floor" means another than the one
+you are standing on, so a survey taken after climbing points back down. The
+task sentence says the action exists and what it costs, and the tool is in
+the list only when the excursion allows it. Without `survey: true` nothing
+changes: the action is refused in the words it always was, and all 396 saved
+excursions replay to the same result under 0.8.1 as under 0.8.0.
+
+The comparison it exists for is the same eighteen far-stair routes at
+eighteen steps, with and without. Four readers have been run on it, once
+each ([`runs/0.8.1/route/`](../runs/0.8.1/route/)):
+
+| reader | met without | met with survey | claims true | reported | surveys an excursion | walks |
+|---|---|---|---|---|---|---|
+| Opus 5.5 | 10 of 18 | **17 of 18** | 54 of 54 | 17 | 3.1 | 5.6 |
+| Sonnet 5.5 | 4 of 18 | **15 of 18** | 56 of 57 | 16 | 3.4 | 5.7 |
+| Haiku 5.5 | 7 of 18, twice | **13 of 18** | 55 of 55 | 16 | 3.2 | 6.2 |
+| qwen3.5-122b | 9 of 18 | **1 of 18** | 38 of 39 | 3 | 2.9 | 8.6 |
+
+Every Claude tier gained and the local model lost. The three tiers come out
+in order, two routes apart, and that is not yet a ranking: these are single
+runs of eighteen, and the tiers used the survey alike, about three times an
+excursion with the first after the first citation. Opus is close to the
+ceiling. Its one failure, route 109, is a stair seven walks off, where all
+four readers had the citations and ran out of steps before reporting; two of
+Sonnet's three failures are the same shape. Both wrong claims in the table
+are real passages one column off.
+
+The two readers run first, in more detail:
+
+**Haiku 5.5 met 13 of 18 with the survey, against 7 of 18 twice without**
+([`runs/0.8.1/route/haiku-5-5-far-b18-survey.json`](../runs/0.8.1/route/haiku-5-5-far-b18-survey.json);
+55 of 55 claims true). One run, so the size of the gain is loose, but the two
+runs without it never passed seven.
+
+- It surveyed in every excursion, 3.2 times on average and never fewer than
+  twice. One survey at the start is enough to choose a way out; the rest
+  were re-checks along a path it was already on.
+- Two of the five failures are the price of that. Routes 109 and 112 had
+  three true citations from three rooms on two floors and ran out of steps
+  before reporting, after four and three surveys.
+- The other three (116, 141, 185) reported from one floor, after three or
+  four surveys each.
+- It shelved by hand in none of them, where it did 1.1 times an excursion
+  before the tool said a walk does it.
+
+**The 122B model met 1 of 18 with the survey, against 9 of 18 without**
+([`runs/0.8.1/route/qwen3.5-122b-far-b18-survey.json`](../runs/0.8.1/route/qwen3.5-122b-far-b18-survey.json);
+38 of 39 claims true, the one wrong claim a real passage one column off).
+It failed in two opposite ways, nine excursions each:
+
+- **One survey, then walking blind.** A survey names the way out to take
+  first and nothing after it. Nine excursions surveyed once and walked 10 to
+  14 times without finding the stair it had been told was five to seven
+  walks off; one of the nine met the task.
+- **A survey at every room.** The other nine surveyed four to six times,
+  which doubles the price of each walk. Four of them (102, 112, 155, 165)
+  had three true citations from three rooms on two floors and ran out of
+  steps before reporting. None met the task.
+
+It also reported in only 3 of 18 excursions, where it had reported in 9, and
+still shelved by hand 1.6 times an excursion with the rule now stated.
+
+So the task now has a plan in it, and a way to plan badly: how many steps a
+reader spends on looking is a choice it makes, and it is counted. A survey
+gives one step of a path, so the arithmetic is tight by construction: seven
+steps go on pulls, citations and the report, a stair is five to seven walks
+away, and eighteen steps leave room for two to four surveys at most. Haiku
+landed inside that and the 122B model on both sides of it. These are single
+runs, and without the survey a third of Haiku's outcomes changed between
+identical runs, so the direction is clearer than the sizes.
+
+```
+node core/run-model.mjs --rooms 3 --floors 2 --budget 18 --survey \
+  --routes 101,102,109,110,112,116,121,138,141,147,155,165,168,180,185,224,233,242
+```
+
 **A search that cannot succeed.** `--find book --need 1` on route 7: the four
 Claude tiers each read pages 0–38 of one volume, where the word does not
 occur, and none cited anything. Opus, Fable and Sonnet reported with the task

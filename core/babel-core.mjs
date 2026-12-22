@@ -21,7 +21,7 @@
    under one version replays only against that version: a rules change
    must break a replay loudly rather than invalidate it quietly. Bump it
    whenever the lattice, the corpus or the seam changes behavior. */
-const CORE_VERSION = "0.8.0";
+const CORE_VERSION = "0.8.1";
 
 /* ---- lattice constants (verbatim from the prototype) --------------- */
 const G = {
