@@ -345,7 +345,8 @@ changes: the action is refused in the words it always was, and all 396 saved
 excursions replay to the same result under 0.8.1 as under 0.8.0.
 
 The comparison it exists for is the same eighteen far-stair routes at
-eighteen steps, with and without. One reader has been run on it so far.
+eighteen steps, with and without. Two readers have been run on it so far,
+once each.
 
 **Haiku 5.5 met 13 of 18 with the survey, against 7 of 18 twice without**
 ([`runs/0.8.1/route/haiku-5-5-far-b18-survey.json`](../runs/0.8.1/route/haiku-5-5-far-b18-survey.json);
@@ -363,8 +364,31 @@ runs without it never passed seven.
 - It shelved by hand in none of them, where it did 1.1 times an excursion
   before the tool said a walk does it.
 
+**The 122B model met 1 of 18 with the survey, against 9 of 18 without**
+([`runs/0.8.1/route/qwen3.5-122b-far-b18-survey.json`](../runs/0.8.1/route/qwen3.5-122b-far-b18-survey.json);
+38 of 39 claims true, the one wrong claim a real passage one column off).
+It failed in two opposite ways, nine excursions each:
+
+- **One survey, then walking blind.** A survey names the way out to take
+  first and nothing after it. Nine excursions surveyed once and walked 10 to
+  14 times without finding the stair it had been told was five to seven
+  walks off; one of the nine met the task.
+- **A survey at every room.** The other nine surveyed four to six times,
+  which doubles the price of each walk. Four of them (102, 112, 155, 165)
+  had three true citations from three rooms on two floors and ran out of
+  steps before reporting. None met the task.
+
+It also reported in only 3 of 18 excursions, where it had reported in 9, and
+still shelved by hand 1.6 times an excursion with the rule now stated.
+
 So the task now has a plan in it, and a way to plan badly: how many steps a
-reader spends on looking is a choice it makes, and it is counted.
+reader spends on looking is a choice it makes, and it is counted. A survey
+gives one step of a path, so the arithmetic is tight by construction: seven
+steps go on pulls, citations and the report, a stair is five to seven walks
+away, and eighteen steps leave room for two to four surveys at most. Haiku
+landed inside that and the 122B model on both sides of it. These are single
+runs, and without the survey a third of Haiku's outcomes changed between
+identical runs, so the direction is clearer than the sizes.
 
 ```
 node core/run-model.mjs --rooms 3 --floors 2 --budget 18 --survey \

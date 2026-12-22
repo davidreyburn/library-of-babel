@@ -289,9 +289,13 @@ walk falls out, and the tiers cannot be ranked on it at any affordable volume.
    **First measurement: Haiku 5.5 met 13 of 18 with it, against 7 of 18
    twice without** (55 of 55 claims true). It surveyed 3.2 times an
    excursion where once would do, and two of its five failures had met the
-   goal and ran out of steps before reporting. What is left is whether the
-   other readers separate on that: the 122B model (free), then Opus and
-   Sonnet (about $6) on the same routes.
+   goal and ran out of steps before reporting. **The 122B model met 1 of
+   18 with it, against 9 of 18 without** (38 of 39 claims true): half its
+   excursions surveyed once and then walked blind, half surveyed at every
+   room and ran out of steps. So the survey separates readers, in a
+   direction the blind task did not. What is left is Opus and Sonnet on the
+   same routes (about $6), and a second run of each reader, since these are
+   single runs.
 2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
 3. **Not worth doing:** more route runs under the current rules, on any
