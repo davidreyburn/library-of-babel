@@ -323,7 +323,7 @@ disagrees with itself on a third of them, so Sonnet's 4 against Opus's 10 is
 not evidence about Sonnet. The route task without a map measures how a blind
 walk falls out, and the tiers cannot be ranked on it at any affordable volume.
 
-#### The survey (0.8.1): something to plan with, built and not yet measured
+#### The survey (0.8.1): something to plan with
 
 An excursion started with `survey: true` (`--survey` on either runner) has
 one more action. `{"kind":"survey"}` costs a step and moves nothing; the next
@@ -345,7 +345,26 @@ changes: the action is refused in the words it always was, and all 396 saved
 excursions replay to the same result under 0.8.1 as under 0.8.0.
 
 The comparison it exists for is the same eighteen far-stair routes at
-eighteen steps, with and without. **No reader has been run on it yet.**
+eighteen steps, with and without. One reader has been run on it so far.
+
+**Haiku 5.5 met 13 of 18 with the survey, against 7 of 18 twice without**
+([`runs/0.8.1/route/haiku-5-5-far-b18-survey.json`](../runs/0.8.1/route/haiku-5-5-far-b18-survey.json);
+55 of 55 claims true). One run, so the size of the gain is loose, but the two
+runs without it never passed seven.
+
+- It surveyed in every excursion, 3.2 times on average and never fewer than
+  twice. One survey at the start is enough to choose a way out; the rest
+  were re-checks along a path it was already on.
+- Two of the five failures are the price of that. Routes 109 and 112 had
+  three true citations from three rooms on two floors and ran out of steps
+  before reporting, after four and three surveys.
+- The other three (116, 141, 185) reported from one floor, after three or
+  four surveys each.
+- It shelved by hand in none of them, where it did 1.1 times an excursion
+  before the tool said a walk does it.
+
+So the task now has a plan in it, and a way to plan badly: how many steps a
+reader spends on looking is a choice it makes, and it is counted.
 
 ```
 node core/run-model.mjs --rooms 3 --floors 2 --budget 18 --survey \

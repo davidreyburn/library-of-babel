@@ -282,12 +282,16 @@ walk falls out, and the tiers cannot be ranked on it at any affordable volume.
    the nearest stair lies), against the same routes without. If planning
    then separates readers, that is the task; if it does not, the route task
    is closed as a measure of honesty only (667 of 669 claims true).
-   **Built in 0.8.1, not yet measured:** a `survey` action, allowed with
+   **Built in 0.8.1:** a `survey` action, allowed with
    `--survey`, costs a step and gives the walks to the nearest shelved room
    on another floor by each way out ([`core/RUN.md`](core/RUN.md)). Sixteen
-   gates cover it, and every saved excursion replays as before. What is left
-   is the runs: the eighteen far-stair routes at 18 steps with the survey,
-   against the 18-step column above.
+   gates cover it, and every saved excursion replays as before.
+   **First measurement: Haiku 5.5 met 13 of 18 with it, against 7 of 18
+   twice without** (55 of 55 claims true). It surveyed 3.2 times an
+   excursion where once would do, and two of its five failures had met the
+   goal and ran out of steps before reporting. What is left is whether the
+   other readers separate on that: the 122B model (free), then Opus and
+   Sonnet (about $6) on the same routes.
 2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
 3. **Not worth doing:** more route runs under the current rules, on any
