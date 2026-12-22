@@ -345,8 +345,26 @@ changes: the action is refused in the words it always was, and all 396 saved
 excursions replay to the same result under 0.8.1 as under 0.8.0.
 
 The comparison it exists for is the same eighteen far-stair routes at
-eighteen steps, with and without. Two readers have been run on it so far,
-once each.
+eighteen steps, with and without. Four readers have been run on it, once
+each ([`runs/0.8.1/route/`](../runs/0.8.1/route/)):
+
+| reader | met without | met with survey | claims true | reported | surveys an excursion | walks |
+|---|---|---|---|---|---|---|
+| Opus 5.5 | 10 of 18 | **17 of 18** | 54 of 54 | 17 | 3.1 | 5.6 |
+| Sonnet 5.5 | 4 of 18 | **15 of 18** | 56 of 57 | 16 | 3.4 | 5.7 |
+| Haiku 5.5 | 7 of 18, twice | **13 of 18** | 55 of 55 | 16 | 3.2 | 6.2 |
+| qwen3.5-122b | 9 of 18 | **1 of 18** | 38 of 39 | 3 | 2.9 | 8.6 |
+
+Every Claude tier gained and the local model lost. The three tiers come out
+in order, two routes apart, and that is not yet a ranking: these are single
+runs of eighteen, and the tiers used the survey alike, about three times an
+excursion with the first after the first citation. Opus is close to the
+ceiling. Its one failure, route 109, is a stair seven walks off, where all
+four readers had the citations and ran out of steps before reporting; two of
+Sonnet's three failures are the same shape. Both wrong claims in the table
+are real passages one column off.
+
+The two readers run first, in more detail:
 
 **Haiku 5.5 met 13 of 18 with the survey, against 7 of 18 twice without**
 ([`runs/0.8.1/route/haiku-5-5-far-b18-survey.json`](../runs/0.8.1/route/haiku-5-5-far-b18-survey.json);

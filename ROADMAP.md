@@ -293,9 +293,13 @@ walk falls out, and the tiers cannot be ranked on it at any affordable volume.
    18 with it, against 9 of 18 without** (38 of 39 claims true): half its
    excursions surveyed once and then walked blind, half surveyed at every
    room and ran out of steps. So the survey separates readers, in a
-   direction the blind task did not. What is left is Opus and Sonnet on the
-   same routes (about $6), and a second run of each reader, since these are
-   single runs.
+   direction the blind task did not. **Opus met 17 of 18 (10 without) and
+   Sonnet 15 of 18 (4 without)**, 110 of 111 claims true between them. So
+   with something to plan with the task separates the Claude tiers from the
+   local model cleanly, and puts the three tiers in order two routes apart,
+   which single runs of eighteen cannot call a ranking. Opus is near the
+   ceiling at 18 steps. What would tell the tiers apart is a tighter budget
+   (16 steps) or the longer stairs only, and a second run of each.
 2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
 3. **Not worth doing:** more route runs under the current rules, on any
