@@ -298,8 +298,12 @@ walk falls out, and the tiers cannot be ranked on it at any affordable volume.
    with something to plan with the task separates the Claude tiers from the
    local model cleanly, and puts the three tiers in order two routes apart,
    which single runs of eighteen cannot call a ranking. Opus is near the
-   ceiling at 18 steps. What would tell the tiers apart is a tighter budget
-   (16 steps) or the longer stairs only, and a second run of each.
+   ceiling at 18 steps. **At 16 steps Haiku met 7 of 18, twice**, the two
+   runs disagreeing on 4 routes (6 on the blind task). So two steps move
+   the score by half and 16 leaves room above and below. What is left is
+   Opus and Sonnet at 16 steps on the same routes (about $6): if they hold
+   near their 18-step scores while Haiku does not, that is the tiers told
+   apart.
 2. **Sonnet against Opus on search needs hundreds of claims**, not thirty.
    Lowest priority.
 3. **Not worth doing:** more route runs under the current rules, on any

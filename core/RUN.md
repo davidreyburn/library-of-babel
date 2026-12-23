@@ -364,7 +364,19 @@ four readers had the citations and ran out of steps before reporting; two of
 Sonnet's three failures are the same shape. Both wrong claims in the table
 are real passages one column off.
 
-The two readers run first, in more detail:
+**At 16 steps Haiku met 7 of 18, twice**
+(`haiku-5-5-far-b16-survey-a.json`, `-b.json`; 50 of 53 and 53 of 53 claims
+true). Two steps fewer took it from 13 to 7, so the budget is the dial. The
+two runs disagree on 4 of the 18 routes, where the two blind runs disagreed
+on 6: less noise, not none. Between them the 22 failures are 12 reports from
+one floor, 7 that ran out short of the goal and 3 that had it and no step
+left to report. The three false claims are one excursion (route 147, run a)
+that did everything in sixteen steps and then cited each passage by its
+room's address with the wall, shelf and slot left off. The text was right
+at the page, line and column given; a room address names no volume, so none
+of the three is a claim that can be true.
+
+The two readers run first at 18 steps, in more detail:
 
 **Haiku 5.5 met 13 of 18 with the survey, against 7 of 18 twice without**
 ([`runs/0.8.1/route/haiku-5-5-far-b18-survey.json`](../runs/0.8.1/route/haiku-5-5-far-b18-survey.json);
